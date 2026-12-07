@@ -71,6 +71,14 @@ const SECTION_AI_CONTEXT = {
       'What is your availability & turnaround?',
     ],
   },
+  clients: {
+    badge: 'Ask about Collaborations',
+    prompts: [
+      'What did you edit for Yonas Moh?',
+      'Tell me about Arif Studios Production',
+      'What did you create for Janderebaw Media?',
+    ],
+  },
   journey: {
     badge: 'Ask about Journey',
     prompts: [
@@ -198,6 +206,66 @@ const LUT_PRESETS = {
 };
 
 const PORTFOLIO_CATEGORIES = ['All', 'Motion Graphics', 'Color Grading', 'Commercial & Social'];
+
+const COLLABORATORS = [
+  {
+    id: 'yonas-moh',
+    name: 'Yonas Moh',
+    badge: 'Creator & Educator',
+    badgeStyle: 'bg-amber-100/90 text-amber-800',
+    role: 'High-Retention YouTube & Shorts Editing',
+    summary: 'Long-form storytelling, 9:16 Reels/Shorts hooks & kinetic captions',
+    imageUrl: 'https://i.ytimg.com/vi/Z-octK4qABs/hqdefault.jpg',
+    fallbackUrl: 'https://www.google.com/s2/favicons?domain=khilx.academy&sz=128',
+    profileUrl: 'https://www.youtube.com/@yonasmoh',
+    initials: 'YM',
+    accentBg: 'from-orange-500 to-amber-600',
+    aiPrompt: 'Tell me about your video editing collaboration with Yonas Moh.',
+  },
+  {
+    id: 'arif-studios',
+    name: 'Arif Studios Production',
+    badge: 'Production House',
+    badgeStyle: 'bg-emerald-100/90 text-emerald-800',
+    role: 'Commercial Post-Production & Color Grading',
+    summary: 'DaVinci Resolve studio grading, sound mixing & campaign delivery',
+    customLogo: 'arif-studios',
+    imageUrl: 'https://i.ytimg.com/vi/GqF7fSBL04A/hqdefault.jpg',
+    fallbackUrl: 'https://www.google.com/s2/favicons?domain=arifstudios.com&sz=128',
+    profileUrl: 'https://www.youtube.com/@arifcinematicunivers2050',
+    initials: 'AS',
+    accentBg: 'from-emerald-600 to-teal-700',
+    aiPrompt: 'What kind of post-production and color grading work did you do with Arif Studios Production?',
+  },
+  {
+    id: 'ambalay-maps',
+    name: 'AmbaLay Maps',
+    badge: 'Mapping & Tech Platform',
+    badgeStyle: 'bg-violet-100/90 text-violet-800',
+    role: '3D Motion Graphics & Promo Direction',
+    summary: '3D landmark navigation animations & logistics tracking promos',
+    imageUrl: 'https://i.ytimg.com/vi/5de-l__Nbmo/hqdefault.jpg',
+    fallbackUrl: 'https://i.ytimg.com/vi/1XGS6LSpyno/hqdefault.jpg',
+    profileUrl: 'https://launch.et/product/ambalay-maps',
+    initials: 'AM',
+    accentBg: 'from-violet-600 to-indigo-700',
+    aiPrompt: 'Tell me about the 3D motion graphics promos you created for AmbaLay Maps.',
+  },
+  {
+    id: 'janderebaw-media',
+    name: 'Janderebaw Media',
+    badge: 'Digital Media Network',
+    badgeStyle: 'bg-fuchsia-100/90 text-fuchsia-800',
+    role: 'Visual Storytelling & Media Post-Production',
+    summary: 'Broadcast-ready pacing, motion packages & social cutdowns',
+    imageUrl: 'https://i.ytimg.com/vi/cuUCqkAbByY/hqdefault.jpg',
+    fallbackUrl: 'https://www.google.com/s2/favicons?domain=janderebaw.com&sz=128',
+    profileUrl: 'https://www.youtube.com/@janderebaw_media',
+    initials: 'JM',
+    accentBg: 'from-purple-600 to-fuchsia-700',
+    aiPrompt: 'What media post-production work did you deliver for Janderebaw Media?',
+  },
+];
 
 const PORTFOLIO_PROJECTS = [
   {
@@ -337,6 +405,7 @@ const ROLE_FIT_SKILLS = [
 const AI_SYSTEM_INSTRUCTION = `You are the AI Interview Twin for Surafiel Gejete Ganamo, a Video Editor, Colorist, and 3D Motion Graphics Designer based in Addis Ababa, Ethiopia (available for remote and studio roles worldwide).
 Ground every answer in his real background:
 - 4+ years of hands-on commercial, social, and brand multimedia production.
+- Key clients & collaborators include Yonas Moh (high-retention YouTube & 9:16 Shorts editing), Arif Studios Production (commercial post-production & DaVinci Resolve grading), AmbaLay Maps (3D landmark navigation & logistics promo animations), and Janderebaw Media (digital media storytelling & broadcast-ready post-production).
 - DaVinci Resolve Studio (node-based commercial color grading, custom brand LUTs, skin-tone isolation, HDR workflows, Fusion compositing).
 - Adobe After Effects & 3D Motion Graphics (spearheaded promotional motion scripts and 3D landmark navigation & logistics tracking animations for AmbaLay Maps).
 - Premiere Pro & CapCut Pro (high-retention 16:9 YouTube and 9:16 Reels/TikTok edits with 2-second hooks, kinetic captions, and -14 LUFS sound design).
@@ -351,6 +420,24 @@ function getCurrentTimeLabel() {
 
 function getCvAnswer(question) {
   const q = question.toLowerCase();
+  if (q.includes('yonas') || q.includes('khilx')) {
+    return {
+      text: 'For Yonas Moh (579K+ YouTube subscribers & Khilx Academy founder), I delivered high-retention long-form YouTube edits and fast-paced 9:16 Shorts engineered with 2-second visual hooks, kinetic captions, and punchy sound design.',
+      followUps: ['Tell me about AmbaLay Maps 3D', 'What is your availability & turnaround?'],
+    };
+  }
+  if (q.includes('arif')) {
+    return {
+      text: 'With Arif Studios Production, I contributed commercial post-production, DaVinci Resolve Studio color grading, broadcast-ready audio mixing, and fast-turnaround campaign deliverables.',
+      followUps: ['Walk me through your DaVinci Resolve node tree', 'What did you create for Janderebaw Media?'],
+    };
+  }
+  if (q.includes('janderebaw')) {
+    return {
+      text: 'For Janderebaw Media (380K+ subscriber digital media network), I handled visual storytelling, broadcast-ready pacing, motion graphics packaging, and multi-platform social cutdowns.',
+      followUps: ['What did you edit for Yonas Moh?', 'Tell me about AmbaLay Maps 3D'],
+    };
+  }
   if (q.includes('showreel') || q.includes('2026')) {
     return {
       text: 'My 2026 Studio Showreel highlights my best commercial edits, AmbaLay Maps 3D landmark motion graphics in After Effects, node-based DaVinci Resolve color grading transformations, and high-retention 9:16 social cuts—all mastered in 4K HDR.',
@@ -523,7 +610,7 @@ async function askGeminiTwin(historyMessages, userQuestion) {
       { role: 'user', parts: [{ text: userQuestion }] },
     ],
     systemInstruction: {
-      parts: [{ text: AI_TWIN_SYSTEM_PROMPT }],
+      parts: [{ text: AI_SYSTEM_INSTRUCTION }],
     },
     generationConfig: {
       temperature: 0.7,
@@ -566,252 +653,7 @@ async function askGeminiTwin(historyMessages, userQuestion) {
 }
 
 // ============================================================================
-// UTILITY: FORMAT SMPTE TIMECODE FROM SCROLL PROGRESS (0..1)
-// ============================================================================
-
-function formatTimecode(progress) {
-  const totalFrames = Math.round(Math.min(1, Math.max(0, progress)) * 2 * 60 * 24);
-  const frames = totalFrames % 24;
-  const totalSeconds = Math.floor(totalFrames / 24);
-  const seconds = totalSeconds % 60;
-  const minutes = Math.floor(totalSeconds / 60);
-  return `00:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}:${String(frames).padStart(2, '0')}`;
-}
-
-// ============================================================================
-// BUILT-IN CINEMATIC SUNSET SCENE: LALIBELA, ETHIOPIA (BETE GIYORGIS)
-// Always-available high-detail layered SVG for RAW LOG vs. DaVinci Graded lab.
-// Uses unique variant-prefixed SVG IDs so both split layers render cleanly.
-// ============================================================================
-
-function LalibelaSunsetScene({ variant = 'graded' }) {
-  const id = (name) => `lalibela-${name}-${variant}`;
-
-  return (
-    <svg
-      viewBox="0 0 1200 760"
-      preserveAspectRatio="xMidYMid slice"
-      className="w-full h-full block"
-      aria-label="Sunset over Bete Giyorgis rock-hewn church in Lalibela, Ethiopia"
-    >
-      <defs>
-        {/* Golden-Amber & Violet Highland Sunset Sky */}
-        <linearGradient id={id('sky')} x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#1e1338" />
-          <stop offset="24%" stopColor="#4c1d6b" />
-          <stop offset="48%" stopColor="#a83256" />
-          <stop offset="72%" stopColor="#e86f2c" />
-          <stop offset="92%" stopColor="#fbb040" />
-          <stop offset="100%" stopColor="#fde08d" />
-        </linearGradient>
-
-        {/* Glowing Sun & Atmospheric Halo */}
-        <radialGradient id={id('sunGlow')} cx="54%" cy="46%" r="36%">
-          <stop offset="0%" stopColor="#fff8d6" stopOpacity="1" />
-          <stop offset="18%" stopColor="#ffd166" stopOpacity="0.9" />
-          <stop offset="48%" stopColor="#f97316" stopOpacity="0.45" />
-          <stop offset="100%" stopColor="#7c2d12" stopOpacity="0" />
-        </radialGradient>
-
-        {/* Anamorphic Sunset Lens Flare */}
-        <linearGradient id={id('flare')} x1="0%" y1="50%" x2="100%" y2="50%">
-          <stop offset="0%" stopColor="#fbbf24" stopOpacity="0" />
-          <stop offset="35%" stopColor="#fde68a" stopOpacity="0.22" />
-          <stop offset="50%" stopColor="#ffffff" stopOpacity="0.65" />
-          <stop offset="65%" stopColor="#fb923c" stopOpacity="0.22" />
-          <stop offset="100%" stopColor="#fbbf24" stopOpacity="0" />
-        </linearGradient>
-
-        {/* Distant Ethiopian Highland Ridges */}
-        <linearGradient id={id('mtnFar')} x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#58265c" />
-          <stop offset="100%" stopColor="#2e1437" />
-        </linearGradient>
-        <linearGradient id={id('mtnMid')} x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#7c2d3b" />
-          <stop offset="100%" stopColor="#3b1624" />
-        </linearGradient>
-
-        {/* Warm Terracotta Rock-Hewn Canyon Walls */}
-        <linearGradient id={id('rockLeft')} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#b4532a" />
-          <stop offset="55%" stopColor="#6e2b1d" />
-          <stop offset="100%" stopColor="#2c100d" />
-        </linearGradient>
-        <linearGradient id={id('rockRight')} x1="100%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#9a3412" />
-          <stop offset="50%" stopColor="#5c2018" />
-          <stop offset="100%" stopColor="#230c0b" />
-        </linearGradient>
-
-        {/* Monolithic Tuff Stone for Bete Giyorgis */}
-        <linearGradient id={id('churchLit')} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#f59e42" />
-          <stop offset="45%" stopColor="#c25934" />
-          <stop offset="100%" stopColor="#6b2718" />
-        </linearGradient>
-        <linearGradient id={id('churchShadow')} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#7c2d1d" />
-          <stop offset="100%" stopColor="#32110e" />
-        </linearGradient>
-        <linearGradient id={id('roofGlow')} x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#fcd34d" />
-          <stop offset="55%" stopColor="#ea580c" />
-          <stop offset="100%" stopColor="#9a3412" />
-        </linearGradient>
-
-        {/* Subtle Cinematic Film Grain */}
-        <filter id={id('grain')}>
-          <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch" />
-          <feColorMatrix type="saturate" values="0" />
-          <feComponentTransfer>
-            <feFuncA type="linear" slope="0.06" />
-          </feComponentTransfer>
-        </filter>
-      </defs>
-
-      {/* 1. Sky Backdrop */}
-      <rect width="1200" height="760" fill={`url(#${id('sky')})`} />
-
-      {/* 2. Glowing Golden-Hour Sun & Atmospheric Halo */}
-      <ellipse cx="648" cy="348" rx="420" ry="270" fill={`url(#${id('sunGlow')})`} />
-      <circle cx="648" cy="342" r="56" fill="#fff7cc" opacity="0.95" />
-      <circle cx="648" cy="342" r="78" fill="#fbbf24" opacity="0.32" />
-
-      {/* 3. Dramatic Highland Clouds Catching Sunset Light */}
-      <g opacity="0.72">
-        <path
-          d="M-40 170 Q120 120 270 160 Q390 130 510 172 Q420 194 250 190 Q100 202 -40 185 Z"
-          fill="#7c2d5c"
-        />
-        <path
-          d="M110 176 Q250 156 410 176 Q310 188 180 186 Z"
-          fill="#fb923c"
-          opacity="0.55"
-        />
-        <path
-          d="M680 140 Q830 96 990 134 Q1110 112 1240 148 L1240 178 Q1060 168 890 174 Q760 178 680 158 Z"
-          fill="#6b2158"
-        />
-        <path
-          d="M720 156 Q880 138 1060 158 Q930 168 770 166 Z"
-          fill="#fdba74"
-          opacity="0.5"
-        />
-        <path
-          d="M280 248 Q440 222 610 246 Q740 232 880 256 Q720 268 530 266 Q380 268 280 258 Z"
-          fill="#f97316"
-          opacity="0.38"
-        />
-      </g>
-
-      {/* 4. Layered Ethiopian Highland Mountain Silhouettes (Lasta Mountains) */}
-      <path
-        d="M0 430 L120 370 L240 398 L390 338 L530 382 L680 352 L840 326 L990 368 L1120 334 L1200 356 L1200 760 L0 760 Z"
-        fill={`url(#${id('mtnFar')})`}
-      />
-      <path
-        d="M0 470 L165 412 L310 438 L465 396 L615 430 L785 388 L940 426 L1095 392 L1200 416 L1200 760 L0 760 Z"
-        fill={`url(#${id('mtnMid')})`}
-      />
-
-      {/* 5. Rock-Hewn Terracotta Canyon Pit Walls */}
-      <path
-        d="M0 455 L260 470 L325 535 L295 760 L0 760 Z"
-        fill={`url(#${id('rockLeft')})`}
-      />
-      <path
-        d="M1200 445 L930 468 L870 538 L905 760 L1200 760 Z"
-        fill={`url(#${id('rockRight')})`}
-      />
-      {/* Canyon Floor & Deep Shadow Trench */}
-      <rect x="260" y="510" width="680" height="250" fill="#1f0b0a" />
-      <path d="M270 515 L930 515 L900 570 L300 570 Z" fill="#3a1512" opacity="0.85" />
-
-      {/* Warm Rim Light on Canyon Edges */}
-      <path d="M0 455 L260 470 L325 535" fill="none" stroke="#fdba74" strokeWidth="3" opacity="0.65" />
-      <path d="M1200 445 L930 468 L870 538" fill="none" stroke="#fb923c" strokeWidth="2.5" opacity="0.5" />
-
-      {/* 6. Iconic Monolithic Cruciform Church: Bete Giyorgis (Church of Saint George) */}
-      <g>
-        {/* Stepped Plinth Base */}
-        <polygon points="410,695 790,695 815,730 385,730" fill="#3f1712" />
-        <polygon points="435,672 765,672 785,695 415,695" fill="#592018" />
-
-        {/* Left & Center Lit Monolithic Walls */}
-        <rect x="460" y="455" width="145" height="218" fill={`url(#${id('churchLit')})`} />
-        <rect x="520" y="425" width="160" height="248" fill={`url(#${id('churchLit')})`} />
-
-        {/* Right Shaded Cruciform Wing */}
-        <rect x="605" y="455" width="135" height="218" fill={`url(#${id('churchShadow')})`} />
-        <rect x="650" y="425" width="90" height="248" fill={`url(#${id('churchShadow')})`} opacity="0.85" />
-
-        {/* Horizontal Carved Stone Stringcourses */}
-        <rect x="458" y="518" width="284" height="7" fill="#451811" opacity="0.7" />
-        <rect x="458" y="588" width="284" height="7" fill="#451811" opacity="0.75" />
-        <rect x="458" y="515" width="148" height="3" fill="#fde68a" opacity="0.55" />
-        <rect x="458" y="585" width="148" height="3" fill="#fdba74" opacity="0.45" />
-
-        {/* Cruciform Roof Terrace with Nested Carved Cross Relief */}
-        <polygon points="448,455 600,404 752,455 600,486" fill={`url(#${id('roofGlow')})`} />
-        <polygon
-          points="488,452 600,416 712,452 600,476"
-          fill="none"
-          stroke="#fef3c7"
-          strokeWidth="3"
-          opacity="0.75"
-        />
-        <polygon
-          points="534,450 600,428 666,450 600,466"
-          fill="none"
-          stroke="#7c2d12"
-          strokeWidth="3"
-          opacity="0.85"
-        />
-
-        {/* Upper Ogee / Aksumite Windows */}
-        {[488, 558, 630, 692].map((x) => (
-          <g key={x}>
-            <path
-              d={`M${x} 496 L${x} 472 Q${x + 12} 458 ${x + 24} 472 L${x + 24} 496 Z`}
-              fill="#1c0908"
-            />
-            <path
-              d={`M${x + 12} 466 L${x + 12} 492 M${x + 4} 478 L${x + 20} 478`}
-              stroke="#fbbf24"
-              strokeWidth="1.5"
-              opacity="0.65"
-            />
-          </g>
-        ))}
-
-        {/* Lower Blind Aksumite Frame Windows */}
-        {[488, 558, 630, 692].map((x) => (
-          <g key={`low-${x}`}>
-            <rect x={x} y="538" width="24" height="34" fill="#210a08" stroke="#9a3412" strokeWidth="2" />
-            <rect x={x - 3} y="535" width="6" height="6" fill="#7c2d12" />
-            <rect x={x + 21} y="535" width="6" height="6" fill="#7c2d12" />
-            <rect x={x - 3} y="569" width="6" height="6" fill="#7c2d12" />
-            <rect x={x + 21} y="569" width="6" height="6" fill="#7c2d12" />
-          </g>
-        ))}
-
-        {/* Golden Rim Highlight Along Left Monolith Edge */}
-        <line x1="460" y1="455" x2="460" y2="672" stroke="#fef08a" strokeWidth="3" opacity="0.8" />
-        <line x1="520" y1="425" x2="520" y2="672" stroke="#fde047" strokeWidth="2.5" opacity="0.7" />
-      </g>
-
-      {/* 7. Subtle Anamorphic Sunset Lens Flare & Film Grain */}
-      <rect x="180" y="338" width="900" height="8" fill={`url(#${id('flare')})`} />
-      <circle cx="515" cy="390" r="18" fill="#fbbf24" opacity="0.14" />
-      <circle cx="430" cy="422" r="9" fill="#c084fc" opacity="0.18" />
-      <rect width="1200" height="760" filter={`url(#${id('grain')})`} opacity="0.55" />
-    </svg>
-  );
-}
-
-// ============================================================================
-// INTERSECTION-OBSERVER GLIDE REVEAL (ZERO SCROLL LAG)
+// ZERO-LAG INTERSECTION OBSERVER REVEAL COMPONENT
 // ============================================================================
 
 function GlideReveal({ children, className = '', delay = 0 }) {
@@ -828,7 +670,7 @@ function GlideReveal({ children, className = '', delay = 0 }) {
           observer.unobserve(el);
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -36px 0px' }
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -839,10 +681,166 @@ function GlideReveal({ children, className = '', delay = 0 }) {
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
       className={`transition-all duration-700 ease-out will-change-transform ${
-        visible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-7 scale-[0.98]'
+        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
       } ${className}`}
     >
       {children}
+    </div>
+  );
+}
+
+// ============================================================================
+// BUILT-IN LALIBELA, ETHIOPIA GOLDEN HOUR SCENE (BETE GIYORGIS)
+// ============================================================================
+
+function LalibelaSunsetScene({ variant = 'graded' }) {
+  const idPrefix = variant === 'raw' ? 'raw' : 'grd';
+  return (
+    <svg
+      viewBox="0 0 1200 720"
+      preserveAspectRatio="xMidYMid slice"
+      className="w-full h-full block"
+      aria-label="Lalibela, Ethiopia Golden Hour Sunset"
+    >
+      <defs>
+        <linearGradient id={`${idPrefix}-sky`} x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#2e1065" />
+          <stop offset="32%" stopColor="#7c2d12" />
+          <stop offset="62%" stopColor="#ea580c" />
+          <stop offset="88%" stopColor="#f59e0b" />
+          <stop offset="100%" stopColor="#fde68a" />
+        </linearGradient>
+        <radialGradient id={`${idPrefix}-sun`} cx="68%" cy="46%" r="36%">
+          <stop offset="0%" stopColor="#fffbeb" stopOpacity="1" />
+          <stop offset="22%" stopColor="#fde047" stopOpacity="0.92" />
+          <stop offset="55%" stopColor="#f97316" stopOpacity="0.45" />
+          <stop offset="100%" stopColor="#ea580c" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id={`${idPrefix}-rock`} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#9a3412" />
+          <stop offset="50%" stopColor="#7c2d12" />
+          <stop offset="100%" stopColor="#431407" />
+        </linearGradient>
+        <linearGradient id={`${idPrefix}-church`} x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#c2410c" />
+          <stop offset="55%" stopColor="#9a3412" />
+          <stop offset="100%" stopColor="#451a03" />
+        </linearGradient>
+      </defs>
+
+      {/* Golden Hour Sky */}
+      <rect width="1200" height="720" fill={`url(#${idPrefix}-sky)`} />
+      <rect width="1200" height="720" fill={`url(#${idPrefix}-sun)`} />
+
+      {/* Sun Disc */}
+      <circle cx="816" cy="330" r="64" fill="#fef3c7" opacity="0.95" />
+
+      {/* Distant Ethiopian Highland Ridges */}
+      <path
+        d="M0 440 Q180 355 370 405 T760 390 T1200 420 L1200 720 L0 720 Z"
+        fill="#581c87"
+        opacity="0.45"
+      />
+      <path
+        d="M0 485 Q240 420 490 465 T940 445 T1200 475 L1200 720 L0 720 Z"
+        fill="#7c2d12"
+        opacity="0.72"
+      />
+
+      {/* Terracotta Rock-Hewn Pit Rim */}
+      <path
+        d="M0 520 L270 500 L330 535 L870 535 L940 498 L1200 518 L1200 720 L0 720 Z"
+        fill={`url(#${idPrefix}-rock)`}
+      />
+
+      {/* Sunken Courtyard Shadow */}
+      <polygon points="340,535 860,535 810,720 390,720" fill="#270e07" opacity="0.88" />
+
+      {/* Bete Giyorgis (Monolithic Cross-Shaped Rock-Hewn Church) */}
+      <g transform="translate(600, 565)">
+        {/* Main Lower Monolith Walls */}
+        <polygon points="-135,-18 135,-18 155,140 -155,140" fill={`url(#${idPrefix}-church)`} />
+        {/* Stepped Plinth */}
+        <rect x="-152" y="105" width="304" height="16" fill="#5c1f0a" />
+        <rect x="-164" y="121" width="328" height="22" fill="#431407" />
+        {/* Iconic Greek Cross Roof Relief */}
+        <polygon points="-142,-20 142,-20 116,-58 -116,-58" fill="#ea580c" opacity="0.9" />
+        <rect x="-24" y="-52" width="48" height="28" fill="#fdba74" opacity="0.55" />
+        <rect x="-64" y="-44" width="128" height="12" fill="#fdba74" opacity="0.55" />
+        {/* Carved Ethiopian Cross Windows */}
+        {[-85, 0, 85].map((wx) => (
+          <g key={wx} transform={`translate(${wx}, 34)`}>
+            <rect x="-12" y="-22" width="24" height="44" rx="12" fill="#1c0a04" />
+            <rect x="-2" y="-15" width="4" height="30" fill="#fb923c" opacity="0.7" />
+            <rect x="-9" y="-4" width="18" height="4" fill="#fb923c" opacity="0.7" />
+          </g>
+        ))}
+      </g>
+
+      {/* Atmospheric Lens Flare & Warm Rim Highlight */}
+      <ellipse cx="816" cy="330" rx="260" ry="18" fill="#fde68a" opacity="0.22" />
+      <circle cx="520" cy="400" r="24" fill="#fed7aa" opacity="0.16" />
+      <circle cx="430" cy="430" r="10" fill="#fef08a" opacity="0.22" />
+    </svg>
+  );
+}
+
+// ============================================================================
+// PARTNER BRAND AVATAR WITH AUTOMATIC FALLBACK (NO BROKEN IMAGES)
+// ============================================================================
+
+function ArifStudiosLogo() {
+  return (
+    <div className="w-14 h-14 rounded-2xl overflow-hidden bg-[#21125B] border border-indigo-900/40 shadow-md shrink-0 flex items-center justify-center">
+      <svg
+        viewBox="0 0 100 100"
+        className="w-full h-full group-hover:scale-105 transition-transform duration-300"
+        aria-label="Arif Studios Production logo"
+      >
+        <rect width="100" height="100" fill="#21125B" />
+        {/* Main Left & Top Stylized "A" Body */}
+        <path
+          d="M46.5 19.2 C47.5 17.0 49.9 17.0 50.9 19.2 L62.0 43.6 C62.5 44.7 61.7 46.0 60.5 46.0 L49.4 46.0 C43.2 46.0 40.4 52.3 43.2 57.8 L48.3 68.4 C48.7 69.3 48.7 70.3 48.3 71.2 L44.3 79.6 C43.7 80.8 42.5 81.5 41.2 81.5 L24.2 81.5 C21.8 81.5 20.3 79.0 21.3 76.8 Z"
+          fill="#EAEAEF"
+        />
+        {/* Bottom-Right Slanted Segment */}
+        <path
+          d="M52.5 51.2 L63.2 51.2 C64.5 51.2 65.6 51.9 66.2 53.1 L77.6 76.8 C78.6 79.0 77.1 81.5 74.7 81.5 L60.4 81.5 C59.1 81.5 57.9 80.8 57.3 79.6 L48.3 60.8 C46.1 56.2 48.1 51.2 52.5 51.2 Z"
+          fill="#EAEAEF"
+        />
+      </svg>
+    </div>
+  );
+}
+
+function PartnerAvatar({ partner }) {
+  const [imgStep, setImgStep] = useState(0);
+
+  if (partner.customLogo === 'arif-studios') {
+    return <ArifStudiosLogo />;
+  }
+
+  const src = imgStep === 0 ? partner.imageUrl : imgStep === 1 ? partner.fallbackUrl : null;
+
+  if (!src) {
+    return (
+      <div
+        className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${partner.accentBg} text-white font-black text-base flex items-center justify-center shadow-md shrink-0`}
+      >
+        {partner.initials}
+      </div>
+    );
+  }
+
+  return (
+    <div className="w-14 h-14 rounded-2xl overflow-hidden border border-gray-200/80 dark:border-slate-700 bg-slate-900 shadow-md shrink-0">
+      <img
+        src={src}
+        alt={`${partner.name} photo`}
+        loading="lazy"
+        onError={() => setImgStep((prev) => prev + 1)}
+        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+      />
     </div>
   );
 }
@@ -942,6 +940,9 @@ export default function App() {
   // 1. Light Mode First Default
   const [isDark, setIsDark] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  // Full-Screen Cinematic Intro Sequence ('phrase' -> 'name' -> 'fadeout' -> 'done')
+  const [introPhase, setIntroPhase] = useState('phrase');
 
   // Direct DOM Refs for 60fps Zero-Lag Scroll Choreography
   const topProgressRef = useRef(null);
@@ -1058,6 +1059,38 @@ export default function App() {
     window.scrollTo(0, 0);
   }, []);
 
+  // Cinematic Intro Splash Timing & Scroll Lock
+  useEffect(() => {
+    if (introPhase === 'done') {
+      document.body.style.overflow = '';
+      return;
+    }
+
+    document.body.style.overflow = 'hidden';
+
+    const t1 = setTimeout(() => setIntroPhase('name'), 2600);
+    const t2 = setTimeout(() => setIntroPhase('fadeout'), 4400);
+    const t3 = setTimeout(() => {
+      setIntroPhase('done');
+      document.body.style.overflow = '';
+    }, 5100);
+
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+      clearTimeout(t3);
+      document.body.style.overflow = '';
+    };
+  }, []);
+
+  const skipIntro = () => {
+    setIntroPhase('fadeout');
+    setTimeout(() => {
+      setIntroPhase('done');
+      document.body.style.overflow = '';
+    }, 350);
+  };
+
   // Re-apply Scope Bar Heights When Switching LUT Presets
   useEffect(() => {
     const currentText = colorLabPctRef.current?.textContent || '50% GRADED';
@@ -1148,7 +1181,16 @@ export default function App() {
   // 4. SECTION-AWARE TRACKING VIA INTERSECTION OBSERVER (ZERO SCROLL LAG)
   // --------------------------------------------------------------------------
   useEffect(() => {
-    const sectionIds = ['hero', 'journey', 'color-lab', 'showcase', 'arsenal', 'role-fit', 'hire'];
+    const sectionIds = [
+      'hero',
+      'clients',
+      'journey',
+      'color-lab',
+      'showcase',
+      'arsenal',
+      'role-fit',
+      'hire',
+    ];
     const elements = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
     if (!elements.length) return;
 
@@ -1323,7 +1365,95 @@ export default function App() {
         .marquee-wrap:hover .animate-marquee-right {
           animation-play-state: paused;
         }
+        @keyframes introWordReveal {
+          0% {
+            opacity: 0;
+            transform: translateY(14px);
+            filter: blur(8px);
+          }
+          100% {
+            opacity: 1;
+            transform: translateY(0);
+            filter: blur(0px);
+          }
+        }
+        @keyframes introNameReveal {
+          0% {
+            opacity: 0;
+            transform: scale(0.96) translateY(8px);
+            filter: blur(6px);
+          }
+          100% {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            filter: blur(0px);
+          }
+        }
+        .intro-word-1 {
+          opacity: 0;
+          animation: introWordReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+        }
+        .intro-word-2 {
+          opacity: 0;
+          animation: introWordReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.65s forwards;
+        }
+        .intro-word-3 {
+          opacity: 0;
+          animation: introWordReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1.1s forwards;
+        }
+        .intro-name-in {
+          opacity: 0;
+          animation: introNameReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+        }
       `}</style>
+
+      {/* ====================================================================
+          FULL-SCREEN CINEMATIC INTRO SPLASH SCREEN
+      ==================================================================== */}
+      {introPhase !== 'done' && (
+        <div
+          onClick={skipIntro}
+          className={`fixed inset-0 z-[100] flex items-center justify-center px-6 select-none cursor-pointer transition-opacity duration-700 ease-out ${
+            introPhase === 'fadeout' ? 'opacity-0 pointer-events-none' : 'opacity-100'
+          }`}
+          style={{
+            background:
+              'radial-gradient(circle at 75% 25%, #3b0f8c 0%, #240c63 45%, #130638 100%)',
+          }}
+        >
+          <div className="text-center max-w-3xl mx-auto">
+            {introPhase === 'phrase' && (
+              <h1 className="text-2xl sm:text-4xl md:text-5xl tracking-tight text-white/95 flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+                <span className="intro-word-1 font-light text-white/80">Crafting</span>
+                <span className="intro-word-2 font-bold text-white">Cinematic</span>
+                <span className="intro-word-3 font-light text-white/80">Excellence</span>
+              </h1>
+            )}
+
+            {introPhase === 'name' && (
+              <div className="intro-name-in space-y-2.5">
+                <p className="text-2xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-white">
+                  Surafiel Ganamo
+                </p>
+                <p className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.28em] text-violet-200/75">
+                  Video Editor · Colorist · 3D Motion
+                </p>
+              </div>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              skipIntro();
+            }}
+            className="absolute bottom-8 right-8 text-xs font-medium tracking-wider uppercase text-white/50 hover:text-white/90 transition-colors"
+          >
+            Skip Intro →
+          </button>
+        </div>
+      )}
 
       {/* Top Reading Progress Bar */}
       <div className="fixed top-0 left-0 right-0 h-1 z-50 pointer-events-none">
@@ -1596,6 +1726,88 @@ export default function App() {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ====================================================================
+          TRUSTED COLLABORATIONS — BRANDS, STUDIOS & CREATORS WITH REAL PHOTOS
+      ==================================================================== */}
+      <section id="clients" className="py-16 sm:py-22 px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto">
+          <GlideReveal className="text-center max-w-2xl mx-auto mb-12">
+            <span className="text-xs font-bold uppercase tracking-widest text-violet-700">
+              Trusted Collaborations
+            </span>
+            <h2 className="mt-2 text-3xl sm:text-4xl font-black tracking-tight">
+              Brands, Studios &amp; Creators I&apos;ve Worked With
+            </h2>
+            <p className={`mt-2 text-sm sm:text-base ${mutedText}`}>
+              Click any partner card to ask my AI Interview Twin about the deliverables and
+              workflow.
+            </p>
+          </GlideReveal>
+
+          <div className="grid sm:grid-cols-2 gap-6">
+            {COLLABORATORS.map((partner, idx) => (
+              <GlideReveal key={partner.id} delay={idx * 70}>
+                <div
+                  onClick={() => {
+                    setAiOpen(true);
+                    handleAskQuestion(partner.aiPrompt);
+                  }}
+                  className={`group cursor-pointer rounded-3xl border p-6 transition-all duration-300 hover:-translate-y-1 hover:border-violet-400/80 hover:shadow-lg ${cardSurface}`}
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <PartnerAvatar partner={partner} />
+
+                    <div className="flex items-center gap-2">
+                      <span
+                        className={`px-3 py-1 rounded-full text-[11px] font-bold ${partner.badgeStyle}`}
+                      >
+                        {partner.badge}
+                      </span>
+                      <a
+                        href={partner.profileUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        title={`Visit ${partner.name}`}
+                        aria-label={`Visit ${partner.name}`}
+                        className={`p-1.5 rounded-full border transition-colors ${
+                          isDark
+                            ? 'border-slate-700 text-slate-400 hover:text-white hover:border-violet-500'
+                            : 'border-gray-200 text-gray-500 hover:text-violet-700 hover:border-violet-300'
+                        }`}
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="mt-5">
+                    <h3 className="text-xl font-extrabold group-hover:text-violet-700 transition-colors">
+                      {partner.name}
+                    </h3>
+                    <p className="mt-1 text-xs sm:text-sm font-semibold text-violet-700">
+                      {partner.role}
+                    </p>
+                    <p className={`mt-1.5 text-xs sm:text-sm leading-relaxed ${mutedText}`}>
+                      {partner.summary}
+                    </p>
+                  </div>
+
+                  <div
+                    className={`mt-5 pt-4 border-t flex items-center justify-between text-xs font-bold text-violet-700 ${subtleBorder}`}
+                  >
+                    <span className="inline-flex items-center gap-1.5">
+                      <Sparkles className="w-3.5 h-3.5" /> Ask AI Twin
+                    </span>
+                    <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  </div>
+                </div>
+              </GlideReveal>
+            ))}
           </div>
         </div>
       </section>
