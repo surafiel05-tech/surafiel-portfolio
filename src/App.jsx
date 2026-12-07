@@ -13,11 +13,7 @@ import {
   Send,
   Check,
   Maximize2,
-  Scissors,
   Palette,
-  Box,
-  Cpu,
-  MessageSquare,
   Bot,
   User,
   Copy,
@@ -25,290 +21,917 @@ import {
   Mail,
   Phone,
   GraduationCap,
-  Layers,
-  Navigation,
   Zap,
   ChevronRight,
+  ChevronDown,
   RefreshCw,
-  Activity,
-  Monitor,
-  Smartphone,
+  Clock,
+  Wand2,
+  Calendar,
+  ExternalLink,
 } from 'lucide-react';
 
 // ============================================================================
-// EXACT CV DATA — SURAFIEL GEJETE GANAMO
+// EDITABLE VIDEO & PROFILE CONFIGURATION — SURAFIEL GEJETE GANAMO
+// Replace "dQw4w9WgXcQ" with your real unlisted YouTube video IDs.
+// Always keep the "https://www.youtube.com/embed/" prefix for iframe playback.
 // ============================================================================
+
+const SHOWREEL_VIDEO_URL = 'https://www.youtube.com/embed/5de-l__Nbmo';
+const SHOWREEL_WATCH_URL = 'https://youtu.be/5de-l__Nbmo';
 
 const PROFILE = {
   name: 'Surafiel Gejete Ganamo',
-  title: 'Expert Video Editor, Colorist & Motion Graphics Designer',
+  shortName: 'Surafiel',
+  title: 'Video Editor, Colorist & 3D Motion Graphics Designer',
   location: 'Addis Ababa, Ethiopia',
   email: 'surafielgejete05@gmail.com',
   phone: '+251926427302',
   education:
-    'BSc in Electrical Engineering — Expected 2027, Addis Ababa Science and Technology University',
+    "BSc in Electrical Engineering (Expected '27) — Addis Ababa Science and Technology University (AASTU)",
   summary:
-    'With 4 years of immersive, hands-on experience in multimedia production, I transform raw concepts into visually arresting digital media—merging cinematic color grading, 3D motion graphics, and AI-driven workflows with deep hardware & rendering pipeline mastery.',
+    'With 4+ years of hands-on multimedia production experience, I transform raw footage into high-retention visual stories—combining DaVinci Resolve Studio color science, 3D motion graphics, and AI-driven workflows that cut pre-production by 40%+.',
 };
 
-const STORY_CHAPTERS = [
-  {
-    id: 'ch-1',
-    num: '01',
-    period: 'Oct 2024 – Present',
-    role: 'Senior Video Editor & Motion Designer',
-    org: 'Freelance / Consultant',
-    title: '3D Motion & AI-Accelerated Production',
-    desc: 'Spearhead end-to-end video production and 3D motion graphics for commercial clients and tech startups. On the Ambalay Maps Project, developed complex promotional motion scripts and 3D animation scenes illustrating landmark navigation and logistics tracking.',
-    bullets: [
-      'Ambalay Maps Project: 3D landmark navigation & real-time logistics visuals',
-      'Pioneered AI generative storyboards, mockups & B-roll—cutting pre-production by 40%+',
-      'Grade commercial footage in DaVinci Resolve Studio for brand-aligned cinematic looks',
+const TIMELINE_SECTIONS = [
+  { id: 'hero', code: '01', label: 'Reel', tc: '00:00:00:00' },
+  { id: 'journey', code: '02', label: 'Journey', tc: '00:00:24:00' },
+  { id: 'color-lab', code: '03', label: 'Color Lab', tc: '00:00:48:00' },
+  { id: 'showcase', code: '04', label: 'Showcase', tc: '00:01:12:00' },
+  { id: 'role-fit', code: '05', label: 'Role-Fit', tc: '00:01:36:00' },
+  { id: 'hire', code: '06', label: 'Hire', tc: '00:02:00:00' },
+];
+
+const SECTION_AI_CONTEXT = {
+  hero: {
+    badge: 'Ask about Showreel',
+    prompts: [
+      "What's in your 2026 showreel?",
+      'Tell me about AmbaLay Maps 3D',
+      'What is your availability & turnaround?',
     ],
-    badge: 'AMBALAY MAPS • 3D & AI',
+  },
+  journey: {
+    badge: 'Ask about Journey',
+    prompts: [
+      'Why hire an Electrical Engineering student?',
+      'How did you build 4+ years of editing experience?',
+      'How do you handle tight studio deadlines?',
+    ],
+  },
+  'color-lab': {
+    badge: 'Ask about Color Lab',
+    prompts: [
+      'Walk me through your DaVinci Resolve node tree',
+      'Do you create custom brand LUTs & HDR deliveries?',
+      'How do you grade RAW LOG skin tones?',
+    ],
+  },
+  showcase: {
+    badge: 'Ask about AmbaLay Maps',
+    prompts: [
+      'Tell me about AmbaLay Maps 3D',
+      'How do you edit high-retention 9:16 Shorts?',
+      'Walk me through your Commercial Color Reel',
+    ],
+  },
+  arsenal: {
+    badge: 'Ask about Tech Stack',
+    prompts: [
+      'How do you cut pre-production by 40%?',
+      'How does GPU pipeline optimization help clients?',
+      'Which NLE & motion tools do you use daily?',
+    ],
+  },
+  'role-fit': {
+    badge: 'Ask about Role-Fit',
+    prompts: [
+      'Why are you a strong fit for our team?',
+      'Can you handle both 3D motion & color grading?',
+      'What is your availability & turnaround?',
+    ],
+  },
+  hire: {
+    badge: 'Ask about Availability',
+    prompts: [
+      'What is your availability & turnaround?',
+      'Are you open to remote full-time or retainer roles?',
+      'How do we start a test edit or project brief?',
+    ],
+  },
+};
+
+const JOURNEY_MILESTONES = [
+  {
+    id: 'm1',
+    year: '2022',
+    badge: 'Phase 01',
+    title: 'Foundations & Editing Craft',
+    subtitle: 'Story Structure, Retention Pacing & Sound Design',
+    summary:
+      'Built a rock-solid foundation in narrative pacing, multi-track NLE editing, and audio mixing across Premiere Pro and CapCut Pro.',
+    workflow:
+      'Mastered J/L cuts, rhythmic visual hooks within the first 2 seconds, and clean -14 LUFS broadcast audio sweetening for creators and local brands.',
+    tools: ['Adobe Premiere Pro', 'CapCut Pro', 'Sound Design & Mixing'],
+    impact: 'Delivered 60+ polished edits with consistent repeat client retention.',
   },
   {
-    id: 'ch-2',
-    num: '02',
-    period: 'Core Specialty',
-    role: 'Cinematic Colorist & Finishing Artist',
-    org: 'DaVinci Resolve Studio (Color & Fusion)',
-    title: 'Node-Based Color Science & HDR',
-    desc: 'Establish distinct, emotionally resonant visual identities through precision color correction, custom LUT creation, and HDR finishing pipelines—turning flat RAW LOG footage into broadcast-ready cinema.',
-    bullets: [
-      'Node-based grading & Fusion compositing in DaVinci Resolve Studio',
-      'Custom brand LUT creation & calibrated HDR workflows',
-      'Hardware/GPU pipeline optimization ensuring zero rendering bottlenecks',
-    ],
-    badge: 'COLOR SCIENCE • HDR',
+    id: 'm2',
+    year: '2023',
+    badge: 'Phase 02',
+    title: 'Commercial & Social Scaling',
+    subtitle: 'High-Retention Campaigns, Thumbnails & Brand Visuals',
+    summary:
+      'Scaled into fast-turnaround agency and commercial social pipelines—delivering 16:9 YouTube stories, 9:16 Reels/TikToks, and campaign graphics.',
+    workflow:
+      'Engineered cohesive visual identities across motion and print, including conceptual mockups and high-CTR thumbnail systems.',
+    tools: ['Premiere Pro', 'Photoshop', 'Illustrator', 'Canva'],
+    impact: 'Boosted audience retention and click-through rates across multi-platform launches.',
   },
   {
-    id: 'ch-3',
-    num: '03',
-    period: 'Jun 2022 – Sep 2024',
-    role: 'Multimedia Designer & Editor',
-    org: 'Digital Agency / Independent Contractor',
-    title: 'High-Retention Social & Brand Campaigns',
-    desc: 'Executed rapid-turnaround video and graphic content for digital marketing campaigns using a hybrid workflow of Adobe Creative Cloud, CapCut Pro, and Canva—optimizing aspect ratios, pacing, and hooks for TikTok, Reels, and YouTube.',
-    bullets: [
-      'Engineered "MAP TODAY WARN EARLIER" conceptual apparel mockups & templates',
-      'Edited & graded dozens of short-form & long-form videos for maximum retention',
-      'Designed high-CTR thumbnails and visual art boosting creator engagement',
-    ],
-    badge: 'SOCIAL • APPAREL • NLE',
+    id: 'm3',
+    year: '2024 – 2025',
+    badge: 'Phase 03',
+    title: 'AI-Driven Pre-Prod & DaVinci Color Science',
+    subtitle: 'Node-Based Grading, Custom LUTs & Generative Storyboards',
+    summary:
+      'Integrated DaVinci Resolve Studio color pipelines with AI prompt engineering to align creative directors before a single frame is rendered.',
+    workflow:
+      'Built structured node trees for skin-tone isolation, HDR delivery, and reusable brand LUTs—paired with AI-generated storyboards and supplemental B-roll.',
+    tools: ['DaVinci Resolve Studio', 'Fusion', 'AI Prompt Engineering', 'HDR Workflows'],
+    impact: 'Cut pre-production storyboarding & concept alignment time by 40%+.',
+  },
+  {
+    id: 'm4',
+    year: '2025 – 2026',
+    badge: 'Phase 04',
+    title: 'AmbaLay Maps 3D Motion & AASTU Hardware Pipeline',
+    subtitle: '3D Landmark Navigation & Zero-Bottleneck GPU Rendering',
+    summary:
+      "Spearheaded 3D promotional motion graphics for AmbaLay Maps while applying BSc Electrical Engineering (AASTU '27) fluency to GPU & codec optimization.",
+    workflow:
+      'Designed 3D isometric landmark navigation and logistics tracking scenes in After Effects, backed by tuned hardware-accelerated render queues.',
+    tools: ['Adobe After Effects', '3D Motion Graphics', 'GPU & Rendering Optimization'],
+    impact: 'Elevated AmbaLay Maps visual marketing with crisp 60fps 3D product storytelling.',
   },
 ];
 
-const SHOWCASE_PROJECTS = [
+const LUT_PRESETS = {
+  crisp: {
+    label: 'Commercial Crisp',
+    desc: 'Clean neutral whites, calibrated skin tones, and punchy micro-contrast for brand spots.',
+    filter: 'contrast(1.12) saturate(1.14) brightness(1.03)',
+    scopes: { r: [62, 68, 74, 66, 72, 64], g: [66, 72, 78, 70, 76, 68], b: [72, 78, 84, 76, 80, 74] },
+  },
+  teal: {
+    label: 'Cinema Teal & Amber',
+    desc: 'Rich golden highlights and deep velvet reds separated against cool cinematic shadows.',
+    filter: 'contrast(1.18) saturate(1.25) sepia(0.14) hue-rotate(-6deg)',
+    scopes: { r: [84, 90, 78, 86, 92, 74], g: [58, 64, 60, 62, 66, 56], b: [48, 56, 70, 64, 52, 72] },
+  },
+  violet: {
+    label: 'Editorial Violet',
+    desc: 'Stylized royal purple & soft editorial roll-off tailored for tech launches and music visuals.',
+    filter: 'contrast(1.15) saturate(1.2) hue-rotate(12deg) brightness(0.98)',
+    scopes: { r: [76, 82, 70, 80, 86, 72], g: [46, 52, 48, 50, 56, 44], b: [86, 92, 88, 90, 94, 84] },
+  },
+};
+
+const PORTFOLIO_CATEGORIES = ['All', 'Motion Graphics', 'Color Grading', 'Commercial & Social'];
+
+const PORTFOLIO_PROJECTS = [
   {
     id: 'ambalay-maps',
-    num: '01',
-    title: 'Ambalay Maps — 3D Navigation & Logistics Motion Campaign',
-    category: '3D & Motion Graphics',
+    title: 'AmbaLay Maps 3D Promo',
+    category: 'Motion Graphics',
     duration: '01:15',
-    videoUrl: 'https://youtu.be/5de-l__Nbmo',
-    gradient: 'from-emerald-950 via-teal-900 to-slate-950',
-    accent: 'text-emerald-400',
-    tools: ['After Effects', 'DaVinci Resolve', '3D Motion Graphics'],
-    challenge:
-      'Translate complex landmark navigation and real-time logistics tracking into an immediately understandable, high-converting promotional video for a tech brand.',
-    workflow:
-      'Scripted promotional motion graphics, built 3D animated map layers with dynamic landmark pins and glowing route vectors, and finished with a sleek tech-clean grade.',
-    impact: [
-      'Significantly enhanced Ambalay Maps’ visual marketing strategy',
-      'Delivered crisp 3D navigation & logistics scenes ready for web and social',
-      'Established a repeatable visual language for product launches',
+    videoUrl: 'https://www.youtube.com/embed/1XGS6LSpyno',
+    watchUrl: 'https://youtu.be/1XGS6LSpyno',
+    gradient: 'from-violet-600 via-indigo-600 to-purple-900',
+    accent: 'violet',
+    tools: ['After Effects', '3D Motion Graphics', 'DaVinci Resolve'],
+    brief:
+      'Spearheaded promotional motion graphics scripts and 3D animation scenes illustrating landmark navigation and real-time logistics tracking for AmbaLay Maps.',
+    results: [
+      'Elevated brand visual marketing with dynamic 3D landmark flythroughs',
+      'Delivered crisp 60fps assets optimized for web, pitch decks, and social',
+      'Built modular After Effects templates for rapid future feature launches',
     ],
   },
   {
-    id: 'map-today',
-    num: '02',
-    title: '"MAP TODAY / WARN EARLIER" — Apparel & Campaign Visuals',
-    category: 'Graphic & Apparel Design',
-    duration: 'Campaign',
-    gradient: 'from-amber-950 via-orange-900/80 to-slate-950',
-    accent: 'text-amber-400',
-    tools: ['Adobe Photoshop', 'Adobe Illustrator', 'Canva'],
-    challenge:
-      'Create a bold, high-conversion visual awareness campaign spanning conceptual apparel mockups and structured commercial documentation.',
-    workflow:
-      'Engineered conceptual apparel mockups, high-contrast campaign typography, and cohesive commercial pitch templates.',
-    impact: [
-      'High-conversion conceptual apparel graphics with strong brand recall',
-      'Unified visual identity across merchandise and commercial docs',
-      'Rapid iteration from concept to production-ready assets',
-    ],
-  },
-  {
-    id: 'resolve-suite',
-    num: '03',
-    title: 'DaVinci Resolve Studio — Commercial Color Grading Suite',
-    category: 'Color Science & HDR',
-    duration: '00:45',
-    gradient: 'from-cyan-950 via-slate-900 to-emerald-950',
-    accent: 'text-cyan-400',
+    id: 'commercial-color',
+    title: 'Commercial Color Reel',
+    category: 'Color Grading',
+    duration: '00:54',
+    videoUrl: 'https://www.youtube.com/embed/Z-octK4qABs',
+    watchUrl: 'https://youtu.be/Z-octK4qABs',
+    gradient: 'from-teal-600 via-emerald-600 to-cyan-900',
+    accent: 'emerald',
     tools: ['DaVinci Resolve Studio', 'Custom LUTs', 'HDR Workflows'],
-    challenge:
-      'Unify multi-camera commercial footage into a cohesive, emotionally compelling cinematic look aligned with client branding.',
-    workflow:
-      'Built clean node trees for primary balancing, skin-tone isolation, halation, custom LUT creation, and HDR delivery.',
-    impact: [
-      'Consistent broadcast-grade color across diverse lighting conditions',
-      'Reusable brand LUTs accelerating repeat client deliveries',
-      'Zero export bottlenecks via GPU-optimized render pipelines',
+    brief:
+      'Node-based commercial color grading transforming flat RAW LOG camera footage into distinct, brand-aligned cinematic visuals with calibrated skin tones.',
+    results: [
+      'Consistent broadcast-grade color across multi-camera studio shoots',
+      'Custom reusable brand LUTs for rapid repeat client deliveries',
+      'GPU-optimized render pipelines with zero export bottlenecks',
     ],
   },
   {
-    id: 'ai-pipeline',
-    num: '04',
-    title: 'AI Generative Pre-Production Pipeline (-40% Turnaround)',
-    category: 'AI & Emerging Tech',
-    duration: 'Workflow',
-    gradient: 'from-indigo-950 via-violet-950 to-slate-950',
-    accent: 'text-indigo-400',
-    tools: ['AI Prompt Engineering', 'Text-to-Video/Image', 'Premiere Pro'],
-    challenge:
-      'Eliminate slow traditional storyboarding and stock-footage bottlenecks in fast-paced commercial production cycles.',
-    workflow:
-      'Pioneered AI generative tools to rapidly craft visual storyboards, conceptual mockups, and supplemental B-roll before principal editing.',
-    impact: [
-      'Cut pre-production turnaround time by over 40%',
-      'Faster creative director alignment before heavy 3D rendering',
-      'Expanded visual possibilities on lean startup budgets',
+    id: 'social-cuts',
+    title: 'High-Retention Social Cuts',
+    category: 'Commercial & Social',
+    duration: '00:45',
+    isShort: true,
+    videoUrl: 'https://www.youtube.com/embed/-641EpcA1us',
+    watchUrl: 'https://youtube.com/shorts/-641EpcA1us',
+    gradient: 'from-fuchsia-600 via-violet-700 to-slate-900',
+    accent: 'fuchsia',
+    tools: ['Premiere Pro', 'CapCut Pro', 'Sound Design'],
+    brief:
+      'Rapid-turnaround 9:16 Reels/TikToks and 16:9 YouTube edits engineered with 2-second visual hooks, kinetic captions, and punchy SFX risers.',
+    results: [
+      'Significantly improved 3-second hook hold and average watch duration',
+      'Cohesive kinetic typography and broadcast-ready -14 LUFS audio mix',
+      'Reliable agency-speed turnaround for weekly content calendars',
     ],
   },
   {
-    id: 'social-retention',
-    num: '05',
-    title: 'High-Retention Social & YouTube Editing (TikTok / Reels / YT)',
-    category: 'Short & Long-Form NLE',
-    duration: '00:58',
-    gradient: 'from-slate-900 via-emerald-900/75 to-cyan-950',
-    accent: 'text-emerald-300',
-    tools: ['Premiere Pro', 'CapCut Pro', 'Photoshop Thumbnails'],
-    challenge:
-      'Capture attention in the first 2 seconds and sustain watch time across TikTok, Instagram Reels, and YouTube.',
-    workflow:
-      'Hybrid Adobe Creative Cloud + CapCut Pro workflow combining rhythmic pacing, sound design, 9:16/16:9 adaptation, and high-CTR thumbnails.',
-    impact: [
-      'Increased click-through rates and audience engagement for creators',
-      'Rapid-turnaround delivery for high-frequency marketing calendars',
-      'Cohesive audio mixing and dynamic kinetic captions',
+    id: 'ai-concept-spot',
+    title: 'AI-Assisted Concept Spot',
+    category: 'Motion Graphics',
+    duration: '01:02',
+    videoUrl: 'https://www.youtube.com/embed/WEkWTGnO9yY',
+    watchUrl: 'https://youtu.be/WEkWTGnO9yY',
+    gradient: 'from-amber-500 via-orange-600 to-rose-800',
+    accent: 'amber',
+    tools: ['AI Prompt Engineering', 'After Effects', 'Premiere Pro'],
+    brief:
+      'End-to-end commercial concept spot combining AI-generated storyboards and supplemental B-roll with After Effects compositing and Resolve grading.',
+    results: [
+      'Cut pre-production concept & storyboard turnaround by 40%+',
+      'Aligned creative stakeholders visually before committing shoot budgets',
+      'Blended generative frames seamlessly with live-action color science',
     ],
   },
 ];
 
-const MARQUEE_ROW_1 = [
-  'DaVinci Resolve Studio (Color & Fusion)',
-  'Adobe Premiere Pro',
-  'Adobe After Effects',
-  'CapCut Pro',
-  'Adobe Photoshop',
-  'Adobe Illustrator',
+const ARSENAL_ROW_1 = [
+  { name: 'DaVinci Resolve Studio', note: 'Node-based commercial color grading, custom LUTs & HDR finishing.' },
+  { name: 'Fusion', note: 'Node-based VFX compositing, clean-ups, and 3D camera tracking inside Resolve.' },
+  { name: 'Adobe After Effects', note: '3D landmark motion graphics, kinetic typography & UI animations.' },
+  { name: 'Premiere Pro', note: '4+ years of multi-track commercial, YouTube, and documentary editing.' },
+  { name: 'CapCut Pro', note: 'High-velocity 9:16 social cuts, auto-captions & trend-ready pacing.' },
 ];
 
-const MARQUEE_ROW_2 = [
-  'Canva',
-  'Adobe Express',
-  'AI Prompt Engineering',
-  'GPU & Rendering Pipeline Optimization',
-  'HDR Workflows',
-  'Sound Design & Mixing',
+const ARSENAL_ROW_2 = [
+  { name: 'AI Prompt Engineering', note: 'Generative storyboards, concept mockups & B-roll cutting pre-prod by 40%+.' },
+  { name: 'HDR Workflows', note: 'Calibrated wide-gamut delivery for modern OLED, YouTube HDR & broadcast.' },
+  { name: 'GPU & Rendering Pipeline Optimization', note: 'AASTU Electrical Engineering fluency—zero codec or export bottlenecks.' },
+  { name: 'Sound Design', note: 'SFX risers, dialogue cleanup, and -14 LUFS loudness-normalized mixes.' },
+  { name: 'Canva', note: 'Rapid social templates, pitch decks, and collaborative brand kits.' },
 ];
 
 const ROLE_FIT_SKILLS = [
   {
     id: 'resolve',
-    label: 'DaVinci Resolve Color Grading & HDR',
+    label: 'DaVinci Resolve Studio (Color & Fusion)',
     weight: 18,
-    proof: 'Node-based commercial grading, custom LUT creation & Fusion compositing.',
+    proof: 'Node-based commercial grading, custom LUT creation, and HDR workflows.',
   },
   {
     id: 'ae3d',
-    label: 'After Effects & 3D Motion Graphics',
+    label: 'Adobe After Effects & 3D Motion Graphics',
     weight: 18,
-    proof: 'Spearheaded Ambalay Maps 3D landmark navigation & logistics scenes.',
+    proof: 'Spearheaded AmbaLay Maps 3D landmark navigation & logistics animations.',
   },
   {
-    id: 'social',
-    label: 'Fast Social Turnaround (TikTok / Reels / YT)',
-    weight: 16,
-    proof: '2+ years agency/contractor rapid delivery with Premiere Pro & CapCut Pro.',
+    id: 'premiere',
+    label: 'Premiere Pro & High-Retention Pacing',
+    weight: 17,
+    proof: '4+ years editing long-form YouTube and commercial stories with sound design.',
   },
   {
     id: 'ai',
-    label: 'AI-Accelerated Pre-Production',
+    label: 'AI-Accelerated Pre-Production (-40% Time)',
     weight: 16,
-    proof: 'Cut pre-production time by 40%+ using AI storyboards, mockups & B-roll.',
+    proof: 'Pioneered AI storyboards, mockups, and B-roll to align teams faster.',
+  },
+  {
+    id: 'social',
+    label: 'Rapid Social Turnaround (CapCut Pro / Canva)',
+    weight: 16,
+    proof: 'Fast-turnaround agency delivery for TikTok, Instagram Reels & thumbnails.',
   },
   {
     id: 'gpu',
-    label: 'Hardware / GPU & Rendering Optimization',
-    weight: 16,
-    proof: 'BSc Electrical Engineering (AASTU ’27) background—zero pipeline bottlenecks.',
-  },
-  {
-    id: 'design',
-    label: 'Graphic, Thumbnail & Apparel Design',
-    weight: 16,
-    proof: 'Engineered "MAP TODAY WARN EARLIER" apparel mockups & high-CTR thumbnails.',
+    label: 'Hardware / GPU Pipeline Optimization',
+    weight: 15,
+    proof: "BSc Electrical Engineering (AASTU '27) background—zero rendering bottlenecks.",
   },
 ];
 
-const RECRUITER_CHIPS = [
-  'Tell me about Ambalay Maps',
-  'How do you cut pre-production by 40%?',
-  'Why hire an Electrical Engineering student as a Video Editor?',
-  'Walk me through your Resolve & AE workflow',
-  'What are your strongest commercial results?',
-];
-
 // ============================================================================
-// UTILITY FUNCTIONS: CLAMP, LERP, SMPTE TIMECODE, LOCAL CV FALLBACK
+// CV-GROUNDED AI TWIN RESPONSE ENGINE (GEMINI API + SEAMLESS LOCAL FALLBACK)
 // ============================================================================
 
-const clamp = (val, min, max) => Math.max(min, Math.min(max, val));
+const AI_SYSTEM_INSTRUCTION = `You are the AI Interview Twin for Surafiel Gejete Ganamo, a Video Editor, Colorist, and 3D Motion Graphics Designer based in Addis Ababa, Ethiopia (available for remote and studio roles worldwide).
+Ground every answer in his real background:
+- 4+ years of hands-on commercial, social, and brand multimedia production.
+- DaVinci Resolve Studio (node-based commercial color grading, custom brand LUTs, skin-tone isolation, HDR workflows, Fusion compositing).
+- Adobe After Effects & 3D Motion Graphics (spearheaded promotional motion scripts and 3D landmark navigation & logistics tracking animations for AmbaLay Maps).
+- Premiere Pro & CapCut Pro (high-retention 16:9 YouTube and 9:16 Reels/TikTok edits with 2-second hooks, kinetic captions, and -14 LUFS sound design).
+- AI-Driven Pre-Production (text-to-image/video storyboards, conceptual mockups, and supplemental B-roll cutting pre-production time by 40%+).
+- 4th-year BSc Electrical Engineering student at Addis Ababa Science and Technology University (AASTU, Expected '27) — giving him deep GPU, codec, and rendering pipeline optimization fluency with zero export bottlenecks.
+- Contact: surafielgejete05@gmail.com | +251926427302.
+Keep responses concise (2-4 sentences), confident, friendly, and tailored for recruiters and creative directors. Speak in first person as Surafiel's AI Twin.`;
 
-function formatSMPTE(progress) {
-  const totalFrames = Math.floor(clamp(progress, 0, 1) * 24 * 120); // 2-minute timeline @ 24fps
+function getCurrentTimeLabel() {
+  return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+}
+
+function getCvAnswer(question) {
+  const q = question.toLowerCase();
+  if (q.includes('showreel') || q.includes('2026')) {
+    return {
+      text: 'My 2026 Studio Showreel highlights my best commercial edits, AmbaLay Maps 3D landmark motion graphics in After Effects, node-based DaVinci Resolve color grading transformations, and high-retention 9:16 social cuts—all mastered in 4K HDR.',
+      followUps: ['Tell me about AmbaLay Maps 3D', 'Walk me through your DaVinci Resolve node tree'],
+    };
+  }
+  if (q.includes('ambalay') || q.includes('3d') || q.includes('motion')) {
+    return {
+      text: 'For AmbaLay Maps, I spearheaded promotional motion graphics scripts and 3D animation concepts in After Effects—designing dynamic 3D landmark navigation and logistics tracking scenes that significantly elevated their visual marketing.',
+      followUps: ['How do you cut pre-production by 40%?', 'Walk me through your DaVinci Resolve node tree'],
+    };
+  }
+  if (q.includes('40%') || q.includes('ai') || q.includes('pre-prod')) {
+    return {
+      text: 'I use AI prompt engineering (text-to-image and text-to-video) to build visual storyboards, conceptual mockups, and supplemental B-roll before heavy editing begins—aligning creative directors immediately and cutting pre-production time by 40%+.',
+      followUps: ['Tell me about AmbaLay Maps 3D', 'Why hire an Electrical Engineering student?'],
+    };
+  }
+  if (q.includes('resolve') || q.includes('color') || q.includes('grade') || q.includes('lut') || q.includes('node')) {
+    return {
+      text: 'I grade in DaVinci Resolve Studio using structured node trees for primary balancing, skin-tone isolation, custom brand LUTs, and HDR finishing—turning flat RAW LOG camera footage into consistent, broadcast-ready cinema.',
+      followUps: ['Tell me about AmbaLay Maps 3D', 'What is your availability & turnaround?'],
+    };
+  }
+  if (q.includes('electrical') || q.includes('engineering') || q.includes('gpu') || q.includes('aastu')) {
+    return {
+      text: "Pursuing my BSc in Electrical Engineering at AASTU (Expected '27) gives me deep fluency in GPU acceleration, codecs, and rendering pipelines—meaning zero export crashes or workflow bottlenecks under tight deadlines.",
+      followUps: ['How do you cut pre-production by 40%?', 'Walk me through your DaVinci Resolve node tree'],
+    };
+  }
+  if (q.includes('availab') || q.includes('turnaround') || q.includes('hire') || q.includes('rate') || q.includes('retainer')) {
+    return {
+      text: 'I am currently available for remote full-time roles, agency retainers, and project-based commercial edits. Typical turnaround is 1–2 days for high-retention social cuts and 3–5 days for full 3D motion or commercial spots. Reach me at surafielgejete05@gmail.com!',
+      followUps: ["What's in your 2026 showreel?", 'Why are you a strong fit for our team?'],
+    };
+  }
+  if (q.includes('fit') || q.includes('selected skills') || q.includes('team')) {
+    return {
+      text: 'I bring an end-to-end post-production pipeline under one roof: Premiere Pro & CapCut Pro retention pacing, After Effects 3D motion graphics, DaVinci Resolve Studio color science, AI-accelerated pre-production (-40% time), and AASTU Electrical Engineering hardware reliability.',
+      followUps: ['What is your availability & turnaround?', 'Tell me about AmbaLay Maps 3D'],
+    };
+  }
+  return {
+    text: 'Across 4+ years of production in Addis Ababa & remote studio work, I handle end-to-end editing in Premiere Pro & CapCut Pro, 3D motion in After Effects (AmbaLay Maps), cinematic grading in DaVinci Resolve Studio, and AI-accelerated pre-production.',
+    followUps: ['Tell me about AmbaLay Maps 3D', 'How do you cut pre-production by 40%?'],
+  };
+}
+
+async function fetchGeminiTwinReply(historyMessages, userQuestion) {
+  const apiKey = '';
+  const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+  const contents = [
+    ...historyMessages.slice(-6).map((m) => ({
+      role: m.role === 'user' ? 'user' : 'model',
+      parts: [{ text: m.text }],
+    })),
+    { role: 'user', parts: [{ text: userQuestion }] },
+  ];
+
+  const payload = {
+    contents,
+    systemInstruction: {
+      parts: [{ text: AI_SYSTEM_INSTRUCTION }],
+    },
+  };
+
+  const delays = [1000, 2000];
+  for (let attempt = 0; attempt <= delays.length; attempt++) {
+    try {
+      const response = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (!response.ok) {
+        if (attempt < delays.length && (response.status === 429 || response.status >= 500)) {
+          await new Promise((r) => setTimeout(r, delays[attempt]));
+          continue;
+        }
+        return null;
+      }
+      const result = await response.json();
+      const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (text && text.trim()) {
+        return text.trim();
+      }
+      return null;
+    } catch {
+      if (attempt < delays.length) {
+        await new Promise((r) => setTimeout(r, delays[attempt]));
+        continue;
+      }
+      return null;
+    }
+  }
+  return null;
+}
+
+function getSmartFallbackAnswer(question) {
+  const q = question.toLowerCase();
+
+  if (/^(hi|hello|hey|yo|greetings|good morning|good afternoon|good evening)\b/.test(q.trim())) {
+    return {
+      text: "Hey there! Welcome to Surafiel's portfolio. I'm his AI Interview Twin — feel free to ask me anything about his 4+ years of video editing, DaVinci Resolve color grading, AmbaLay Maps 3D motion graphics, or availability for your next project.",
+      followUps: ['Tell me about AmbaLay Maps', 'What is your availability & turnaround?'],
+    };
+  }
+  if (q.includes('ambalay') || q.includes('3d') || q.includes('after effects') || q.includes('motion')) {
+    return {
+      text: 'For AmbaLay Maps, Surafiel spearheaded promotional motion graphics scripts and 3D animation scenes in Adobe After Effects — designing dynamic 3D landmark navigation and real-time logistics tracking visuals that elevated their brand marketing. You can watch the breakdown in the Showcase section above!',
+      followUps: ['How do you cut pre-prod by 40%?', "What's your DaVinci Resolve workflow?"],
+    };
+  }
+  if (q.includes('40%') || q.includes('ai') || q.includes('pre-prod') || q.includes('storyboard')) {
+    return {
+      text: 'Surafiel integrates AI prompt engineering (text-to-image and text-to-video) into pre-production to build visual storyboards, concept mockups, and supplemental B-roll before heavy editing begins — aligning creative directors early and cutting pre-production time by 40%+.',
+      followUps: ['Tell me about AmbaLay Maps', 'Why does Electrical Engineering help?'],
+    };
+  }
+  if (q.includes('resolve') || q.includes('color') || q.includes('grade') || q.includes('lut') || q.includes('hdr') || q.includes('fusion')) {
+    return {
+      text: 'Surafiel grades in DaVinci Resolve Studio using structured node trees for primary balancing, skin-tone isolation, custom reusable brand LUTs, Fusion compositing, and HDR finishing — transforming flat RAW LOG footage into broadcast-ready cinema. Try scrolling through the Color Lab above to see it live!',
+      followUps: ['Tell me about AmbaLay Maps', 'What is your availability & turnaround?'],
+    };
+  }
+  if (q.includes('social') || q.includes('reel') || q.includes('tiktok') || q.includes('short') || q.includes('capcut') || q.includes('premiere')) {
+    return {
+      text: 'For social and YouTube creators, Surafiel edits high-retention 9:16 Reels/TikToks and 16:9 videos in Premiere Pro and CapCut Pro — engineered with 2-second visual hooks, kinetic captions, punchy SFX risers, and -14 LUFS loudness-normalized audio.',
+      followUps: ['What is your availability & turnaround?', "What's your DaVinci Resolve workflow?"],
+    };
+  }
+  if (q.includes('electrical') || q.includes('engineering') || q.includes('gpu') || q.includes('aastu') || q.includes('university')) {
+    return {
+      text: 'As a 4th-year Electrical Engineering undergraduate at AASTU, Surafiel brings systems thinking and deep fluency in GPU acceleration, codecs, and rendering pipelines — meaning clean proxy workflows, technical precision, and zero export bottlenecks under tight deadlines.',
+      followUps: ['What is your availability & turnaround?', 'How do you cut pre-prod by 40%?'],
+    };
+  }
+  if (q.includes('price') || q.includes('rate') || q.includes('cost') || q.includes('turnaround') || q.includes('availab') || q.includes('schedule') || q.includes('hire') || q.includes('book') || q.includes('contact')) {
+    return {
+      text: 'Surafiel is available for remote freelance projects, monthly retainers, and flexible part-time/project-based roles that respect his AASTU university schedule. Standard turnaround is ~2 days for Social Reels and ~4–6 days for Commercial/3D campaigns — you can test exact timelines in the Estimator below or reach him at surafielgejete05@gmail.com.',
+      followUps: ['Tell me about AmbaLay Maps', "What's your DaVinci Resolve workflow?"],
+    };
+  }
+  if (q.includes('experience') || q.includes('year') || q.includes('background') || q.includes('stack') || q.includes('skill')) {
+    return {
+      text: 'Surafiel has 4+ years of multimedia production experience (since 2022) across DaVinci Resolve Studio, Adobe After Effects (3D motion), Premiere Pro, CapCut Pro, Photoshop, Illustrator, and AI-assisted pre-production — delivering commercial promos, color reels, and high-retention social cuts.',
+      followUps: ['Tell me about AmbaLay Maps', 'How do you cut pre-prod by 40%?'],
+    };
+  }
+
+  return {
+    text: "Great question! Across 4+ years of production, Surafiel combines Premiere Pro & CapCut Pro storytelling, DaVinci Resolve Studio color science, After Effects 3D motion (like AmbaLay Maps), and AI-accelerated pre-production (-40% time). He's available for remote freelance, retainers, and flexible project-based roles — feel free to ask about any specific workflow or project!",
+    followUps: ['Tell me about AmbaLay Maps', 'What is your availability & turnaround?'],
+  };
+}
+
+async function askGeminiTwin(historyMessages, userQuestion) {
+  const apiKey = '';
+  const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+  const recentHistory = historyMessages.slice(-8).map((msg) => ({
+    role: msg.role === 'user' ? 'user' : 'model',
+    parts: [{ text: msg.text }],
+  }));
+
+  const payload = {
+    contents: [
+      ...recentHistory,
+      { role: 'user', parts: [{ text: userQuestion }] },
+    ],
+    systemInstruction: {
+      parts: [{ text: AI_TWIN_SYSTEM_PROMPT }],
+    },
+    generationConfig: {
+      temperature: 0.7,
+      maxOutputTokens: 320,
+    },
+  };
+
+  const delays = [1000, 2000];
+  for (let attempt = 0; attempt <= delays.length; attempt++) {
+    try {
+      const response = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      if (response.ok) {
+        const result = await response.json();
+        const replyText = result?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+        if (replyText) {
+          const fallbackMeta = getSmartFallbackAnswer(userQuestion);
+          return { text: replyText, followUps: fallbackMeta.followUps, viaGemini: true };
+        }
+      }
+
+      if (response.status !== 429 && response.status < 500) {
+        break;
+      }
+    } catch {
+      // Network or key-free production fallback handled cleanly below
+    }
+
+    if (attempt < delays.length) {
+      await new Promise((resolve) => setTimeout(resolve, delays[attempt]));
+    }
+  }
+
+  const fallback = getSmartFallbackAnswer(userQuestion);
+  return { ...fallback, viaGemini: false };
+}
+
+// ============================================================================
+// UTILITY: FORMAT SMPTE TIMECODE FROM SCROLL PROGRESS (0..1)
+// ============================================================================
+
+function formatTimecode(progress) {
+  const totalFrames = Math.round(Math.min(1, Math.max(0, progress)) * 2 * 60 * 24);
   const frames = totalFrames % 24;
   const totalSeconds = Math.floor(totalFrames / 24);
   const seconds = totalSeconds % 60;
   const minutes = Math.floor(totalSeconds / 60);
-  const pad = (n) => String(n).padStart(2, '0');
-  return `00:${pad(minutes)}:${pad(seconds)}:${pad(frames)}`;
+  return `00:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}:${String(frames).padStart(2, '0')}`;
 }
 
-function getLocalCvAnswer(question) {
-  const q = question.toLowerCase();
-  if (q.includes('ambalay') || q.includes('3d')) {
-    return {
-      text: 'On the Ambalay Maps Project (Oct 2024 – Present), Surafiel spearheaded the promotional motion graphics scripts and 3D animation concepts. He designed dynamic 3D scenes illustrating landmark navigation and real-time logistics tracking, significantly elevating Ambalay Maps’ visual marketing strategy.',
-      followUps: ['Walk me through your Resolve & AE workflow', 'How do you cut pre-production by 40%?'],
-    };
-  }
-  if (q.includes('40%') || q.includes('ai') || q.includes('pre-production')) {
-    return {
-      text: 'Surafiel pioneers AI generative tools (text-to-image and text-to-video prompt engineering) to build visual storyboards, conceptual mockups, and supplemental B-roll upfront. This aligns creative teams immediately and cuts pre-production time by over 40%.',
-      followUps: ['Why hire an Electrical Engineering student as a Video Editor?', 'Tell me about Ambalay Maps'],
-    };
-  }
-  if (q.includes('electrical') || q.includes('engineering') || q.includes('gpu') || q.includes('hardware')) {
-    return {
-      text: 'Studying BSc in Electrical Engineering at Addis Ababa Science and Technology University (Expected 2027) gives Surafiel deep technical fluency in rendering pipelines, codecs, color science, and hardware/GPU optimization—meaning zero workflow bottlenecks and rock-solid delivery under tight deadlines.',
-      followUps: ['What are your strongest commercial results?', 'Walk me through your Resolve & AE workflow'],
-    };
-  }
-  if (q.includes('resolve') || q.includes('ae') || q.includes('workflow') || q.includes('color')) {
-    return {
-      text: 'Surafiel runs a seamless cinema-to-social pipeline: rapid assembly and retention pacing in Adobe Premiere Pro or CapCut Pro, 3D motion & compositing in After Effects, and node-based cinematic color grading, custom LUTs, and HDR finishing in DaVinci Resolve Studio.',
-      followUps: ['Tell me about Ambalay Maps', 'What are your strongest commercial results?'],
-    };
-  }
-  return {
-    text: 'Across 4 years of hands-on production, Surafiel’s strongest commercial results include leading 3D promotional motion for Ambalay Maps, cutting pre-production time by 40%+ with AI workflows, engineering the "MAP TODAY WARN EARLIER" apparel campaign, and boosting creator CTR & engagement across TikTok, Reels, and YouTube.',
-    followUps: ['Tell me about Ambalay Maps', 'How do you cut pre-production by 40%?'],
+// ============================================================================
+// BUILT-IN CINEMATIC SUNSET SCENE: LALIBELA, ETHIOPIA (BETE GIYORGIS)
+// Always-available high-detail layered SVG for RAW LOG vs. DaVinci Graded lab.
+// Uses unique variant-prefixed SVG IDs so both split layers render cleanly.
+// ============================================================================
+
+function LalibelaSunsetScene({ variant = 'graded' }) {
+  const id = (name) => `lalibela-${name}-${variant}`;
+
+  return (
+    <svg
+      viewBox="0 0 1200 760"
+      preserveAspectRatio="xMidYMid slice"
+      className="w-full h-full block"
+      aria-label="Sunset over Bete Giyorgis rock-hewn church in Lalibela, Ethiopia"
+    >
+      <defs>
+        {/* Golden-Amber & Violet Highland Sunset Sky */}
+        <linearGradient id={id('sky')} x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#1e1338" />
+          <stop offset="24%" stopColor="#4c1d6b" />
+          <stop offset="48%" stopColor="#a83256" />
+          <stop offset="72%" stopColor="#e86f2c" />
+          <stop offset="92%" stopColor="#fbb040" />
+          <stop offset="100%" stopColor="#fde08d" />
+        </linearGradient>
+
+        {/* Glowing Sun & Atmospheric Halo */}
+        <radialGradient id={id('sunGlow')} cx="54%" cy="46%" r="36%">
+          <stop offset="0%" stopColor="#fff8d6" stopOpacity="1" />
+          <stop offset="18%" stopColor="#ffd166" stopOpacity="0.9" />
+          <stop offset="48%" stopColor="#f97316" stopOpacity="0.45" />
+          <stop offset="100%" stopColor="#7c2d12" stopOpacity="0" />
+        </radialGradient>
+
+        {/* Anamorphic Sunset Lens Flare */}
+        <linearGradient id={id('flare')} x1="0%" y1="50%" x2="100%" y2="50%">
+          <stop offset="0%" stopColor="#fbbf24" stopOpacity="0" />
+          <stop offset="35%" stopColor="#fde68a" stopOpacity="0.22" />
+          <stop offset="50%" stopColor="#ffffff" stopOpacity="0.65" />
+          <stop offset="65%" stopColor="#fb923c" stopOpacity="0.22" />
+          <stop offset="100%" stopColor="#fbbf24" stopOpacity="0" />
+        </linearGradient>
+
+        {/* Distant Ethiopian Highland Ridges */}
+        <linearGradient id={id('mtnFar')} x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#58265c" />
+          <stop offset="100%" stopColor="#2e1437" />
+        </linearGradient>
+        <linearGradient id={id('mtnMid')} x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#7c2d3b" />
+          <stop offset="100%" stopColor="#3b1624" />
+        </linearGradient>
+
+        {/* Warm Terracotta Rock-Hewn Canyon Walls */}
+        <linearGradient id={id('rockLeft')} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#b4532a" />
+          <stop offset="55%" stopColor="#6e2b1d" />
+          <stop offset="100%" stopColor="#2c100d" />
+        </linearGradient>
+        <linearGradient id={id('rockRight')} x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#9a3412" />
+          <stop offset="50%" stopColor="#5c2018" />
+          <stop offset="100%" stopColor="#230c0b" />
+        </linearGradient>
+
+        {/* Monolithic Tuff Stone for Bete Giyorgis */}
+        <linearGradient id={id('churchLit')} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#f59e42" />
+          <stop offset="45%" stopColor="#c25934" />
+          <stop offset="100%" stopColor="#6b2718" />
+        </linearGradient>
+        <linearGradient id={id('churchShadow')} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#7c2d1d" />
+          <stop offset="100%" stopColor="#32110e" />
+        </linearGradient>
+        <linearGradient id={id('roofGlow')} x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="#fcd34d" />
+          <stop offset="55%" stopColor="#ea580c" />
+          <stop offset="100%" stopColor="#9a3412" />
+        </linearGradient>
+
+        {/* Subtle Cinematic Film Grain */}
+        <filter id={id('grain')}>
+          <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch" />
+          <feColorMatrix type="saturate" values="0" />
+          <feComponentTransfer>
+            <feFuncA type="linear" slope="0.06" />
+          </feComponentTransfer>
+        </filter>
+      </defs>
+
+      {/* 1. Sky Backdrop */}
+      <rect width="1200" height="760" fill={`url(#${id('sky')})`} />
+
+      {/* 2. Glowing Golden-Hour Sun & Atmospheric Halo */}
+      <ellipse cx="648" cy="348" rx="420" ry="270" fill={`url(#${id('sunGlow')})`} />
+      <circle cx="648" cy="342" r="56" fill="#fff7cc" opacity="0.95" />
+      <circle cx="648" cy="342" r="78" fill="#fbbf24" opacity="0.32" />
+
+      {/* 3. Dramatic Highland Clouds Catching Sunset Light */}
+      <g opacity="0.72">
+        <path
+          d="M-40 170 Q120 120 270 160 Q390 130 510 172 Q420 194 250 190 Q100 202 -40 185 Z"
+          fill="#7c2d5c"
+        />
+        <path
+          d="M110 176 Q250 156 410 176 Q310 188 180 186 Z"
+          fill="#fb923c"
+          opacity="0.55"
+        />
+        <path
+          d="M680 140 Q830 96 990 134 Q1110 112 1240 148 L1240 178 Q1060 168 890 174 Q760 178 680 158 Z"
+          fill="#6b2158"
+        />
+        <path
+          d="M720 156 Q880 138 1060 158 Q930 168 770 166 Z"
+          fill="#fdba74"
+          opacity="0.5"
+        />
+        <path
+          d="M280 248 Q440 222 610 246 Q740 232 880 256 Q720 268 530 266 Q380 268 280 258 Z"
+          fill="#f97316"
+          opacity="0.38"
+        />
+      </g>
+
+      {/* 4. Layered Ethiopian Highland Mountain Silhouettes (Lasta Mountains) */}
+      <path
+        d="M0 430 L120 370 L240 398 L390 338 L530 382 L680 352 L840 326 L990 368 L1120 334 L1200 356 L1200 760 L0 760 Z"
+        fill={`url(#${id('mtnFar')})`}
+      />
+      <path
+        d="M0 470 L165 412 L310 438 L465 396 L615 430 L785 388 L940 426 L1095 392 L1200 416 L1200 760 L0 760 Z"
+        fill={`url(#${id('mtnMid')})`}
+      />
+
+      {/* 5. Rock-Hewn Terracotta Canyon Pit Walls */}
+      <path
+        d="M0 455 L260 470 L325 535 L295 760 L0 760 Z"
+        fill={`url(#${id('rockLeft')})`}
+      />
+      <path
+        d="M1200 445 L930 468 L870 538 L905 760 L1200 760 Z"
+        fill={`url(#${id('rockRight')})`}
+      />
+      {/* Canyon Floor & Deep Shadow Trench */}
+      <rect x="260" y="510" width="680" height="250" fill="#1f0b0a" />
+      <path d="M270 515 L930 515 L900 570 L300 570 Z" fill="#3a1512" opacity="0.85" />
+
+      {/* Warm Rim Light on Canyon Edges */}
+      <path d="M0 455 L260 470 L325 535" fill="none" stroke="#fdba74" strokeWidth="3" opacity="0.65" />
+      <path d="M1200 445 L930 468 L870 538" fill="none" stroke="#fb923c" strokeWidth="2.5" opacity="0.5" />
+
+      {/* 6. Iconic Monolithic Cruciform Church: Bete Giyorgis (Church of Saint George) */}
+      <g>
+        {/* Stepped Plinth Base */}
+        <polygon points="410,695 790,695 815,730 385,730" fill="#3f1712" />
+        <polygon points="435,672 765,672 785,695 415,695" fill="#592018" />
+
+        {/* Left & Center Lit Monolithic Walls */}
+        <rect x="460" y="455" width="145" height="218" fill={`url(#${id('churchLit')})`} />
+        <rect x="520" y="425" width="160" height="248" fill={`url(#${id('churchLit')})`} />
+
+        {/* Right Shaded Cruciform Wing */}
+        <rect x="605" y="455" width="135" height="218" fill={`url(#${id('churchShadow')})`} />
+        <rect x="650" y="425" width="90" height="248" fill={`url(#${id('churchShadow')})`} opacity="0.85" />
+
+        {/* Horizontal Carved Stone Stringcourses */}
+        <rect x="458" y="518" width="284" height="7" fill="#451811" opacity="0.7" />
+        <rect x="458" y="588" width="284" height="7" fill="#451811" opacity="0.75" />
+        <rect x="458" y="515" width="148" height="3" fill="#fde68a" opacity="0.55" />
+        <rect x="458" y="585" width="148" height="3" fill="#fdba74" opacity="0.45" />
+
+        {/* Cruciform Roof Terrace with Nested Carved Cross Relief */}
+        <polygon points="448,455 600,404 752,455 600,486" fill={`url(#${id('roofGlow')})`} />
+        <polygon
+          points="488,452 600,416 712,452 600,476"
+          fill="none"
+          stroke="#fef3c7"
+          strokeWidth="3"
+          opacity="0.75"
+        />
+        <polygon
+          points="534,450 600,428 666,450 600,466"
+          fill="none"
+          stroke="#7c2d12"
+          strokeWidth="3"
+          opacity="0.85"
+        />
+
+        {/* Upper Ogee / Aksumite Windows */}
+        {[488, 558, 630, 692].map((x) => (
+          <g key={x}>
+            <path
+              d={`M${x} 496 L${x} 472 Q${x + 12} 458 ${x + 24} 472 L${x + 24} 496 Z`}
+              fill="#1c0908"
+            />
+            <path
+              d={`M${x + 12} 466 L${x + 12} 492 M${x + 4} 478 L${x + 20} 478`}
+              stroke="#fbbf24"
+              strokeWidth="1.5"
+              opacity="0.65"
+            />
+          </g>
+        ))}
+
+        {/* Lower Blind Aksumite Frame Windows */}
+        {[488, 558, 630, 692].map((x) => (
+          <g key={`low-${x}`}>
+            <rect x={x} y="538" width="24" height="34" fill="#210a08" stroke="#9a3412" strokeWidth="2" />
+            <rect x={x - 3} y="535" width="6" height="6" fill="#7c2d12" />
+            <rect x={x + 21} y="535" width="6" height="6" fill="#7c2d12" />
+            <rect x={x - 3} y="569" width="6" height="6" fill="#7c2d12" />
+            <rect x={x + 21} y="569" width="6" height="6" fill="#7c2d12" />
+          </g>
+        ))}
+
+        {/* Golden Rim Highlight Along Left Monolith Edge */}
+        <line x1="460" y1="455" x2="460" y2="672" stroke="#fef08a" strokeWidth="3" opacity="0.8" />
+        <line x1="520" y1="425" x2="520" y2="672" stroke="#fde047" strokeWidth="2.5" opacity="0.7" />
+      </g>
+
+      {/* 7. Subtle Anamorphic Sunset Lens Flare & Film Grain */}
+      <rect x="180" y="338" width="900" height="8" fill={`url(#${id('flare')})`} />
+      <circle cx="515" cy="390" r="18" fill="#fbbf24" opacity="0.14" />
+      <circle cx="430" cy="422" r="9" fill="#c084fc" opacity="0.18" />
+      <rect width="1200" height="760" filter={`url(#${id('grain')})`} opacity="0.55" />
+    </svg>
+  );
+}
+
+// ============================================================================
+// INTERSECTION-OBSERVER GLIDE REVEAL (ZERO SCROLL LAG)
+// ============================================================================
+
+function GlideReveal({ children, className = '', delay = 0 }) {
+  const ref = useRef(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.unobserve(el);
+        }
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -36px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      style={{ transitionDelay: `${delay}ms` }}
+      className={`transition-all duration-700 ease-out will-change-transform ${
+        visible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-7 scale-[0.98]'
+      } ${className}`}
+    >
+      {children}
+    </div>
+  );
+}
+
+// ============================================================================
+// 3D MOUSE-TRACKING TILT PROJECT CARD (DIRECT DOM REF — ZERO RE-RENDERS)
+// ============================================================================
+
+function TiltProjectCard({ project, isDark, cardSurface, mutedText, onOpen }) {
+  const cardRef = useRef(null);
+  const glowRef = useRef(null);
+
+  const handleMouseMove = (e) => {
+    const el = cardRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const rotateY = (x / rect.width - 0.5) * 10;
+    const rotateX = (0.5 - y / rect.height) * 10;
+    el.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
+    if (glowRef.current) {
+      glowRef.current.style.opacity = '1';
+      glowRef.current.style.background = `radial-gradient(280px circle at ${x}px ${y}px, rgba(109, 40, 217, 0.22), transparent 70%)`;
+    }
   };
+
+  const handleMouseLeave = () => {
+    if (cardRef.current) {
+      cardRef.current.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+    }
+    if (glowRef.current) {
+      glowRef.current.style.opacity = '0';
+    }
+  };
+
+  return (
+    <div
+      ref={cardRef}
+      onClick={() => onOpen(project)}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className={`relative group cursor-pointer rounded-3xl border overflow-hidden transition-transform duration-200 ease-out will-change-transform ${cardSurface}`}
+    >
+      <div
+        ref={glowRef}
+        className="pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-300"
+      />
+
+      <div
+        className={`relative h-52 bg-gradient-to-br ${project.gradient} p-6 flex flex-col justify-between text-white`}
+      >
+        <div className="flex items-center justify-between text-xs font-semibold">
+          <span className="px-2.5 py-1 rounded-full bg-black/35 backdrop-blur-xs border border-white/15">
+            {project.category}
+          </span>
+          <span className="px-2.5 py-1 rounded-full bg-black/35 font-mono">
+            {project.duration}
+          </span>
+        </div>
+
+        <div className="flex items-center justify-between">
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold bg-white/15 backdrop-blur-xs px-3.5 py-1.5 rounded-full group-hover:bg-white group-hover:text-violet-700 transition-colors">
+            <Play className="w-3.5 h-3.5 fill-current" /> Watch Breakdown
+          </span>
+          <Maximize2 className="w-4 h-4 opacity-80 group-hover:scale-110 transition-transform" />
+        </div>
+      </div>
+
+      <div className="relative z-20 p-6">
+        <h3 className="text-lg sm:text-xl font-extrabold group-hover:text-violet-700 transition-colors">
+          {project.title}
+        </h3>
+        <p className={`mt-2 text-sm leading-relaxed ${mutedText}`}>{project.brief}</p>
+        <div className="mt-4 flex flex-wrap gap-1.5">
+          {project.tools.map((tool) => (
+            <span
+              key={tool}
+              className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold ${
+                isDark ? 'bg-slate-800 text-slate-300' : 'bg-gray-100 text-gray-700'
+              }`}
+            >
+              {tool}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
 }
 
 // ============================================================================
@@ -316,279 +939,300 @@ function getLocalCvAnswer(question) {
 // ============================================================================
 
 export default function App() {
-  // Theme & Navigation
-  const [darkMode, setDarkMode] = useState(false);
+  // 1. Light Mode First Default
+  const [isDark, setIsDark] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Scroll Choreography State (driven by requestAnimationFrame)
-  const [scrollState, setScrollState] = useState({
-    scrollY: 0,
-    smoothY: 0,
-    pageProgress: 0,
-    velocity: 0,
-    heroProgress: 0,
-    storyProgress: 0,
-    horizontalProgress: 0,
-    ctaProgress: 0,
-    activeChapter: '00 // INTRO REEL',
-  });
-  const [reducedMotion, setReducedMotion] = useState(false);
+  // Direct DOM Refs for 60fps Zero-Lag Scroll Choreography
+  const topProgressRef = useRef(null);
+  const heroStageRef = useRef(null);
+  const parallaxLeftRef = useRef(null);
+  const parallaxRightRef = useRef(null);
+  const journeySectionRef = useRef(null);
+  const journeySpineRef = useRef(null);
+  const nlePlayheadRef = useRef(null);
+  const nleFillRef = useRef(null);
+  const nleTimecodeRef = useRef(null);
+  const nleTrackRef = useRef(null);
+  const isScrubbingNleRef = useRef(false);
 
-  // Section Refs
-  const heroRef = useRef(null);
-  const storyRef = useRef(null);
-  const horizontalRef = useRef(null);
-  const ctaRef = useRef(null);
-
-  // Manual Color Grading Override (Chapter 02)
-  const [manualSliderPos, setManualSliderPos] = useState(null);
+  // Scroll-Driven DaVinci Resolve Color Grading Lab Refs & State
+  const colorLabSectionRef = useRef(null);
+  const sliderContainerRef = useRef(null);
+  const colorLabRawRef = useRef(null);
+  const colorLabHandleRef = useRef(null);
+  const colorLabPctRef = useRef(null);
+  const scopeBarsRef = useRef([]);
+  const isDraggingSliderRef = useRef(false);
+  const isManualColorOverrideRef = useRef(false);
+  const [isManualColorMode, setIsManualColorMode] = useState(false);
   const [lutPreset, setLutPreset] = useState('teal');
-  const sliderBoxRef = useRef(null);
-  const draggingSliderRef = useRef(false);
+  const [lalibelaImgHidden, setLalibelaImgHidden] = useState(false);
 
-  // Modals
+  // Journey Interactive Milestone Selection
+  const [expandedMilestone, setExpandedMilestone] = useState('m4');
+
+  // Showcase Category Filter & Safe Modals
+  const [activeCategory, setActiveCategory] = useState('All');
+  const [activeProject, setActiveProject] = useState(null);
   const [showreelOpen, setShowreelOpen] = useState(false);
-  const [selectedProject, setSelectedProject] = useState(null);
 
-  // Role-Fit Matcher State
-  const [checkedSkills, setCheckedSkills] = useState(['resolve', 'ae3d', 'social', 'ai']);
+  // Technical Arsenal Interactive Highlight
+  const [selectedTool, setSelectedTool] = useState(ARSENAL_ROW_1[0]);
 
-  // Hiring Team Q&A State
+  // Role-Fit Matcher
+  const [checkedSkills, setCheckedSkills] = useState(['resolve', 'ae3d', 'premiere', 'ai']);
+
+  // Floating, Section-Aware AI Interview Twin State
+  const [aiOpen, setAiOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('hero');
+  const [isAiThinking, setIsAiThinking] = useState(false);
   const [qaMessages, setQaMessages] = useState([
     {
       role: 'assistant',
-      text: "Hello! I'm Surafiel's AI Interview Twin. Click any recruiter question below or ask your own to inspect his 4 years of video editing, DaVinci Resolve grading, 3D motion, and AI workflows.",
-      followUps: ['Tell me about Ambalay Maps', 'How do you cut pre-production by 40%?'],
+      text: "Hi! I'm Surafiel's AI Interview Twin. Ask me anything about his 4+ years in video editing, DaVinci Resolve grading, AmbaLay Maps 3D motion, or availability—I adapt to whichever section you're viewing!",
+      time: getCurrentTimeLabel(),
+      followUps: ["What's in your 2026 showreel?", 'Tell me about AmbaLay Maps 3D'],
     },
   ]);
   const [qaInput, setQaInput] = useState('');
-  const [qaLoading, setQaLoading] = useState(false);
-  const chatEndRef = useRef(null);
+  const chatContainerRef = useRef(null);
 
-  // Contact & Copy State
+  // Project Scope Estimator & Contact Form
+  const [estType, setEstType] = useState('commercial');
+  const [estSpeed, setEstSpeed] = useState('standard');
+  const [estAddons, setEstAddons] = useState({ color: true, motion3d: true, aiPreProd: false });
   const [copiedField, setCopiedField] = useState('');
-  const [interviewForm, setInterviewForm] = useState({
-    name: '',
-    company: '',
-    email: '',
-    message: '',
-  });
-  const [interviewSent, setInterviewSent] = useState(false);
+  const [contactForm, setContactForm] = useState({ name: '', company: '', email: '', message: '' });
+  const [formSubmitted, setFormSubmitted] = useState(false);
 
-  // --------------------------------------------------------------------------
-  // CONTINUOUS SCROLL PHYSICS ENGINE (requestAnimationFrame)
-  // --------------------------------------------------------------------------
+  // Helper: Apply Color Lab Wipe & Live RGB Scope Bars via Direct DOM Refs
+  const applyColorLabWipe = useCallback(
+    (pct) => {
+      const clamped = Math.min(94, Math.max(6, pct));
+      if (colorLabRawRef.current) {
+        colorLabRawRef.current.style.clipPath = `inset(0 ${clamped.toFixed(1)}% 0 0)`;
+      }
+      if (colorLabHandleRef.current) {
+        colorLabHandleRef.current.style.left = `${(100 - clamped).toFixed(1)}%`;
+      }
+      if (colorLabPctRef.current) {
+        colorLabPctRef.current.textContent = `${Math.round(clamped)}% GRADED`;
+      }
 
+      // Animate RGB Parade Scope Bars dynamically based on graded percentage
+      const ratio = clamped / 100;
+      const preset = LUT_PRESETS[lutPreset] || LUT_PRESETS.teal;
+      const allTargets = [...preset.scopes.r, ...preset.scopes.g, ...preset.scopes.b];
+      scopeBarsRef.current.forEach((bar, idx) => {
+        if (!bar) return;
+        const rawFlatHeight = 36 + (idx % 3) * 5;
+        const gradedHeight = allTargets[idx] || 65;
+        const currentH = rawFlatHeight + (gradedHeight - rawFlatHeight) * ratio;
+        bar.style.height = `${Math.round(currentH)}%`;
+      });
+    },
+    [lutPreset]
+  );
+
+  // Manual Drag / Touch Handler for Color Lab Split Slider
+  const updateSliderFromClientX = useCallback(
+    (clientX) => {
+      const container = sliderContainerRef.current;
+      if (!container) return;
+      const rect = container.getBoundingClientRect();
+      const rawPctFromLeft = ((clientX - rect.left) / rect.width) * 100;
+      const gradedPct = 100 - rawPctFromLeft;
+      isManualColorOverrideRef.current = true;
+      setIsManualColorMode(true);
+      applyColorLabWipe(gradedPct);
+    },
+    [applyColorLabWipe]
+  );
+
+  // Lock Initial Load to Top Hero Section
   useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setReducedMotion(mq.matches);
-    const onChange = (e) => setReducedMotion(e.matches);
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
   }, []);
 
+  // Re-apply Scope Bar Heights When Switching LUT Presets
+  useEffect(() => {
+    const currentText = colorLabPctRef.current?.textContent || '50% GRADED';
+    const currentPct = parseInt(currentText, 10);
+    applyColorLabWipe(Number.isNaN(currentPct) ? 50 : currentPct);
+  }, [lutPreset, applyColorLabWipe]);
+
+  // 60fps Passive Scroll & Drag Choreography (Direct DOM Refs — Zero Re-Renders)
   useEffect(() => {
     let rafId = null;
-    let currentSmoothY = window.scrollY;
-    let lastSmoothY = window.scrollY;
 
-    const getSectionProgress = (el, stickyMode = false) => {
-      if (!el) return 0;
-      const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight || 1;
-      if (stickyMode) {
-        const scrollable = Math.max(1, rect.height - vh);
-        return clamp(-rect.top / scrollable, 0, 1);
-      }
-      return clamp((vh - rect.top) / (vh + rect.height), 0, 1);
-    };
+    const updateOnScroll = () => {
+      rafId = null;
+      const scrollY = window.scrollY || 0;
+      const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, scrollY / docHeight));
 
-    const tick = () => {
-      const rawY = window.scrollY;
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-
-      // Smooth lerp toward raw scrollY
-      currentSmoothY += (rawY - currentSmoothY) * (reducedMotion ? 1 : 0.12);
-      const rawVelocity = currentSmoothY - lastSmoothY;
-      lastSmoothY = currentSmoothY;
-      const clampedVel = reducedMotion ? 0 : clamp(rawVelocity, -45, 45);
-
-      const pageProgress = clamp(currentSmoothY / maxScroll, 0, 1);
-      const heroProgress = getSectionProgress(heroRef.current, false);
-      const storyProgress = getSectionProgress(storyRef.current, true);
-      const horizontalProgress = getSectionProgress(horizontalRef.current, true);
-      const ctaProgress = getSectionProgress(ctaRef.current, false);
-
-      // Determine active chapter label for NLE HUD
-      let activeChapter = '00 // KINETIC HERO';
-      if (pageProgress > 0.86) activeChapter = '05 // SCHEDULE INTERVIEW';
-      else if (pageProgress > 0.68) activeChapter = '04 // HIRING Q&A & FIT';
-      else if (pageProgress > 0.56) activeChapter = '03 // TECHNICAL ARSENAL';
-      else if (horizontalProgress > 0.02 && horizontalProgress < 0.99)
-        activeChapter = '02 // HORIZONTAL SHOWCASE';
-      else if (storyProgress > 0.02 && storyProgress < 0.99) {
-        if (storyProgress < 0.34) activeChapter = '01A // AMBALAY MAPS 3D & AI';
-        else if (storyProgress < 0.67) activeChapter = '01B // DAVINCI COLOR SCIENCE';
-        else activeChapter = '01C // SOCIAL & APPAREL NLE';
+      if (topProgressRef.current) {
+        topProgressRef.current.style.width = `${(progress * 100).toFixed(2)}%`;
       }
 
-      setScrollState((prev) => {
-        // Avoid unnecessary re-renders when completely idle
-        if (
-          Math.abs(prev.smoothY - currentSmoothY) < 0.08 &&
-          Math.abs(prev.velocity - clampedVel) < 0.05 &&
-          prev.activeChapter === activeChapter
-        ) {
-          return prev;
-        }
-        return {
-          scrollY: rawY,
-          smoothY: currentSmoothY,
-          pageProgress,
-          velocity: clampedVel,
-          heroProgress,
-          storyProgress,
-          horizontalProgress,
-          ctaProgress,
-          activeChapter,
-        };
-      });
+      if (heroStageRef.current) {
+        const heroProgress = Math.min(1, scrollY / 420);
+        const tilt = 12 * (1 - heroProgress);
+        const scale = 0.96 + 0.04 * heroProgress;
+        heroStageRef.current.style.transform = `perspective(1200px) rotateX(${tilt.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+      }
 
-      rafId = window.requestAnimationFrame(tick);
+      if (parallaxLeftRef.current) {
+        parallaxLeftRef.current.style.transform = `translateY(${(-scrollY * 0.08).toFixed(1)}px)`;
+      }
+      if (parallaxRightRef.current) {
+        parallaxRightRef.current.style.transform = `translateY(${(scrollY * 0.06).toFixed(1)}px)`;
+      }
+
+      if (journeySectionRef.current && journeySpineRef.current) {
+        const rect = journeySectionRef.current.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const spineProgress = Math.min(
+          1,
+          Math.max(0, (vh * 0.7 - rect.top) / Math.max(1, rect.height - vh * 0.2))
+        );
+        journeySpineRef.current.style.height = `${(spineProgress * 100).toFixed(1)}%`;
+      }
+
+      if (colorLabSectionRef.current && !isManualColorOverrideRef.current) {
+        const rect = colorLabSectionRef.current.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const labProgress = Math.min(
+          1,
+          Math.max(0, (vh * 0.82 - rect.top) / Math.max(1, rect.height * 0.75))
+        );
+        const wipePct = 8 + labProgress * 84;
+        applyColorLabWipe(wipePct);
+      }
     };
 
-    rafId = window.requestAnimationFrame(tick);
+    const onScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateOnScroll);
+      }
+    };
+
+    const onMouseMove = (e) => {
+      if (isDraggingSliderRef.current) {
+        updateSliderFromClientX(e.clientX);
+      }
+    };
+
+    const onMouseUp = () => {
+      isDraggingSliderRef.current = false;
+    };
+
+    updateOnScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('mousemove', onMouseMove);
+    window.addEventListener('mouseup', onMouseUp);
+
     return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('mouseup', onMouseUp);
     };
-  }, [reducedMotion]);
+  }, [applyColorLabWipe, updateSliderFromClientX]);
 
   // --------------------------------------------------------------------------
-  // MANUAL COLOR GRADING SLIDER HANDLERS
+  // 4. SECTION-AWARE TRACKING VIA INTERSECTION OBSERVER (ZERO SCROLL LAG)
   // --------------------------------------------------------------------------
+  useEffect(() => {
+    const sectionIds = ['hero', 'journey', 'color-lab', 'showcase', 'arsenal', 'role-fit', 'hire'];
+    const elements = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+    if (!elements.length) return;
 
-  const updateManualSlider = useCallback((clientX) => {
-    if (!sliderBoxRef.current) return;
-    const rect = sliderBoxRef.current.getBoundingClientRect();
-    const pct = clamp(((clientX - rect.left) / rect.width) * 100, 4, 96);
-    setManualSliderPos(pct);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { threshold: 0.25, rootMargin: '-15% 0px -35% 0px' }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
   }, []);
 
+  // --------------------------------------------------------------------------
+  // 5. INTERNAL-ONLY CHAT AUTO-SCROLL (NEVER JUMPS THE MAIN PAGE)
+  // --------------------------------------------------------------------------
   useEffect(() => {
-    const onUp = () => {
-      draggingSliderRef.current = false;
-    };
-    window.addEventListener('mouseup', onUp);
-    return () => window.removeEventListener('mouseup', onUp);
-  }, []);
-
-  // Auto-scroll Q&A chat
-  useEffect(() => {
-    if (chatEndRef.current) {
-      chatEndRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (aiOpen && chatContainerRef.current) {
+      chatContainerRef.current.scrollTop = chatContainerRef.current.scrollHeight;
     }
-  }, [qaMessages, qaLoading]);
+  }, [qaMessages, isAiThinking, aiOpen]);
 
-  // --------------------------------------------------------------------------
-  // GEMINI API HIRING TEAM Q&A (WITH EXPONENTIAL BACKOFF + LOCAL FALLBACK)
-  // --------------------------------------------------------------------------
+  // Helpers
+  const scrollToSection = (id) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
-  const askInterviewTwin = async (questionText) => {
+  const handleAskQuestion = async (questionText) => {
     const trimmed = questionText.trim();
-    if (!trimmed || qaLoading) return;
+    if (!trimmed || isAiThinking) return;
 
-    setQaMessages((prev) => [...prev, { role: 'user', text: trimmed }]);
+    const userMsg = { role: 'user', text: trimmed, time: getCurrentTimeLabel() };
+    const updatedHistory = [...qaMessages, userMsg];
+    setQaMessages(updatedHistory);
     setQaInput('');
-    setQaLoading(true);
+    setIsAiThinking(true);
 
-    const systemPrompt = `You are the AI Interview Twin for Surafiel Gejete Ganamo, Expert Video Editor, Colorist & Motion Graphics Designer in Addis Ababa, Ethiopia.
-Answer the hiring manager's question concisely (2-4 crisp sentences), confidently, and strictly grounded in Surafiel's CV:
-- 4 years hands-on multimedia production experience.
-- Oct 2024–Present: Senior Video Editor & Motion Designer (Freelance/Consultant). Ambalay Maps Project (3D promotional motion graphics scripts, landmark navigation & logistics tracking). Pioneers AI generative tools for storyboards, mockups, B-roll cutting pre-production time by over 40%. Grades commercial footage in DaVinci Resolve Studio.
-- Jun 2022–Sep 2024: Multimedia Designer & Editor (Digital Agency / Independent Contractor). Rapid-turnaround TikTok/Reels/YouTube edits & high-CTR thumbnails using Adobe Creative Cloud, CapCut Pro, Canva. Engineered "MAP TODAY WARN EARLIER" conceptual apparel mockups & commercial documentation templates.
-- Technical Arsenal: DaVinci Resolve Studio (Color & Fusion), Adobe Premiere Pro, Adobe After Effects, CapCut Pro, Canva, Adobe Express, Adobe Photoshop, Adobe Illustrator, AI Prompt Engineering, Rendering Pipeline & GPU Optimization, HDR Workflows, Sound Design & Mixing.
-- Education: BSc in Electrical Engineering (Expected 2027), Addis Ababa Science and Technology University.
-- Contact: surafielgejete05@gmail.com | +251926427302.`;
-
-    const apiKey = '';
-    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-
-    const fetchWithRetry = async (retries = 2, delay = 800) => {
-      for (let i = 0; i <= retries; i++) {
-        try {
-          const response = await fetch(apiUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: trimmed }] }],
-              systemInstruction: { parts: [{ text: systemPrompt }] },
-            }),
-          });
-          if (!response.ok) throw new Error('API Error');
-          const data = await response.json();
-          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (text) return text;
-          throw new Error('Empty');
-        } catch {
-          if (i === retries) return null;
-          await new Promise((res) => setTimeout(res, delay * Math.pow(2, i)));
-        }
-      }
-      return null;
-    };
-
-    const geminiText = await fetchWithRetry();
-    const fallback = getLocalCvAnswer(trimmed);
+    const fallback = getCvAnswer(trimmed);
+    const geminiText = await fetchGeminiTwinReply(qaMessages, trimmed);
 
     setQaMessages((prev) => [
       ...prev,
       {
         role: 'assistant',
         text: geminiText || fallback.text,
+        time: getCurrentTimeLabel(),
         followUps: fallback.followUps,
       },
     ]);
-    setQaLoading(false);
+    setIsAiThinking(false);
   };
 
-  // --------------------------------------------------------------------------
-  // DERIVED CHOREOGRAPHY VALUES
-  // --------------------------------------------------------------------------
+  const handleResetChat = () => {
+    setQaMessages([
+      {
+        role: 'assistant',
+        text: "Chat reset! I'm Surafiel's AI Interview Twin. Ask me anything about his showreel, DaVinci Resolve color grading, AmbaLay Maps 3D work, or availability.",
+        time: getCurrentTimeLabel(),
+        followUps: SECTION_AI_CONTEXT[activeSection]?.prompts?.slice(0, 2) || [
+          "What's in your 2026 showreel?",
+          'Tell me about AmbaLay Maps 3D',
+        ],
+      },
+    ]);
+    setIsAiThinking(false);
+  };
 
-  const { smoothY, pageProgress, velocity, storyProgress, horizontalProgress, ctaProgress } =
-    scrollState;
-
-  // Hero Split Typography & 3D Tilt
-  const heroSplitX = reducedMotion ? 0 : clamp(smoothY * 0.32, 0, 260);
-  const heroCardScale = reducedMotion ? 1 : clamp(0.92 + (smoothY / 600) * 0.08, 0.92, 1.02);
-  const heroCardTilt = reducedMotion ? 0 : clamp(8 - (smoothY / 420) * 8, 0, 8);
-
-  // Story Stage Active Chapter (0, 1, 2)
-  const activeStoryIndex = storyProgress < 0.34 ? 0 : storyProgress < 0.67 ? 1 : 2;
-  const ch1Local = clamp(storyProgress / 0.34, 0, 1);
-  const ch2Local = clamp((storyProgress - 0.34) / 0.33, 0, 1);
-  const ch3Local = clamp((storyProgress - 0.67) / 0.33, 0, 1);
-
-  // Color Grading Wipe: auto-scrubs with scroll unless user manually drags it
-  const effectiveColorWipe =
-    manualSliderPos !== null ? manualSliderPos : clamp(14 + ch2Local * 76, 10, 90);
-
-  // Horizontal Showcase translation & velocity skew
-  const horizontalShiftPct = reducedMotion ? 0 : horizontalProgress * 62;
-  const velocitySkew = reducedMotion ? 0 : clamp(velocity * 0.14, -4.5, 4.5);
-
-  // Dual Marquee scroll-driven offsets
-  const marqueeOffset1 = reducedMotion ? 0 : -((smoothY * 0.25) % 900);
-  const marqueeOffset2 = reducedMotion ? 0 : -450 + ((smoothY * 0.22) % 900);
-
-  // Final CTA Scale (0.90 -> 1.0)
-  const ctaScale = reducedMotion ? 1 : clamp(0.9 + ctaProgress * 0.12, 0.9, 1);
-
-  // Role Fit Score
-  const matchScore = ROLE_FIT_SKILLS.reduce(
-    (sum, s) => (checkedSkills.includes(s.id) ? sum + s.weight : sum),
-    0
-  );
+  const handleAskAboutSelectedSkills = () => {
+    const selectedLabels = ROLE_FIT_SKILLS.filter((s) => checkedSkills.includes(s.id)).map(
+      (s) => s.label
+    );
+    const prompt =
+      selectedLabels.length > 0
+        ? `Our team is looking for: ${selectedLabels.join(', ')}. Why is Surafiel a strong fit for these selected skills?`
+        : 'Why is Surafiel a strong fit for our video production team?';
+    setAiOpen(true);
+    handleAskQuestion(prompt);
+  };
 
   const toggleSkill = (id) => {
     setCheckedSkills((prev) =>
@@ -596,637 +1240,359 @@ Answer the hiring manager's question concisely (2-4 crisp sentences), confidentl
     );
   };
 
-  const copyText = (val, key) => {
-    if (navigator.clipboard) navigator.clipboard.writeText(val).catch(() => {});
-    setCopiedField(key);
+  const copyToClipboard = (value, field) => {
+    if (navigator.clipboard) navigator.clipboard.writeText(value).catch(() => {});
+    setCopiedField(field);
     setTimeout(() => setCopiedField(''), 2000);
   };
 
-  const lutThemes = {
-    teal: {
-      label: 'Commercial Teal & Amber',
-      bg: 'from-amber-500 via-orange-600 to-teal-950',
-      glow: 'rgba(251,191,36,0.72)',
-    },
-    tech: {
-      label: 'Ambalay Tech Clean',
-      bg: 'from-emerald-500 via-cyan-700 to-slate-950',
-      glow: 'rgba(16,185,129,0.68)',
-    },
-    cinema: {
-      label: 'Moody HDR Film',
-      bg: 'from-indigo-600 via-slate-800 to-zinc-950',
-      glow: 'rgba(129,140,248,0.65)',
-    },
-  };
+  const filteredProjects =
+    activeCategory === 'All'
+      ? PORTFOLIO_PROJECTS
+      : PORTFOLIO_PROJECTS.filter((p) => p.category === activeCategory);
 
-  // Theme Tokens
-  const bgPage = darkMode ? 'bg-[#06090F] text-slate-100' : 'bg-[#F8FAFC] text-slate-900';
-  const cardBg = darkMode
-    ? 'bg-slate-900/80 border-slate-800'
-    : 'bg-white border-slate-200 shadow-sm';
-  const muted = darkMode ? 'text-slate-400' : 'text-slate-600';
-  const borderCol = darkMode ? 'border-slate-800/90' : 'border-slate-200';
+  const matchScore = ROLE_FIT_SKILLS.reduce(
+    (sum, s) => (checkedSkills.includes(s.id) ? sum + s.weight : sum),
+    0
+  );
+
+  // Instant Project Scope Estimator Calculation
+  const estimatorSummary = (() => {
+    let days = estType === 'social' ? 2 : estType === 'commercial' ? 4 : 6;
+    if (estAddons.motion3d) days += 2;
+    if (estAddons.color) days += 1;
+    if (estAddons.aiPreProd) days = Math.max(2, Math.round(days * 0.65));
+    if (estSpeed === 'rush') days = Math.max(1, Math.ceil(days * 0.6));
+
+    const deliverables = [
+      estType === 'social'
+        ? '9:16 Reels/TikTok Master + Kinetic Captions'
+        : estType === 'commercial'
+        ? '4K 16:9 Commercial Master + 9:16 Cutdown'
+        : 'Full Campaign Suite (16:9 + 9:16 + Stills)',
+      estAddons.color ? 'DaVinci Resolve Studio Color Grade & Custom LUT' : 'Clean Rec.709 Color Balance',
+      estAddons.motion3d ? 'After Effects 3D Motion Graphics & Titles' : 'Clean 2D Lower Thirds',
+      estAddons.aiPreProd ? 'AI Storyboard & Concept Pre-Viz (-40% Pre-Prod)' : null,
+    ].filter(Boolean);
+
+    return { days, deliverables };
+  })();
+
+  // Theme Surfaces
+  const cardSurface = isDark
+    ? 'bg-slate-900/90 border-slate-800 text-slate-100'
+    : 'bg-white/90 border-gray-200/80 text-gray-900 shadow-sm';
+  const mutedText = isDark ? 'text-slate-400' : 'text-[#4B5563]';
+  const subtleBorder = isDark ? 'border-slate-800' : 'border-gray-200/80';
 
   return (
-    <div className={`min-h-screen font-sans antialiased transition-colors duration-300 ${bgPage}`}>
+    <div
+      className={`min-h-screen font-sans antialiased pb-24 transition-colors duration-300 ${
+        isDark ? 'bg-slate-950 text-slate-100' : 'pastel-saas-bg text-[#111827]'
+      }`}
+    >
+      {/* Inline Keyframes & Pastel Mesh Background */}
+      <style>{`
+        .pastel-saas-bg {
+          background-color: #F9FAFB;
+          background-image:
+            radial-gradient(circle at 16% 18%, rgba(209, 250, 229, 0.58) 0%, transparent 42%),
+            radial-gradient(circle at 84% 16%, rgba(237, 233, 254, 0.72) 0%, transparent 44%),
+            radial-gradient(circle at 50% 62%, rgba(237, 233, 254, 0.42) 0%, transparent 50%),
+            radial-gradient(circle at 18% 88%, rgba(209, 250, 229, 0.48) 0%, transparent 45%);
+        }
+        @keyframes marqueeLeft {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+        @keyframes marqueeRight {
+          0% { transform: translateX(-50%); }
+          100% { transform: translateX(0); }
+        }
+        .animate-marquee-left {
+          display: flex;
+          width: max-content;
+          animation: marqueeLeft 28s linear infinite;
+        }
+        .animate-marquee-right {
+          display: flex;
+          width: max-content;
+          animation: marqueeRight 32s linear infinite;
+        }
+        .marquee-wrap:hover .animate-marquee-left,
+        .marquee-wrap:hover .animate-marquee-right {
+          animation-play-state: paused;
+        }
+      `}</style>
+
+      {/* Top Reading Progress Bar */}
+      <div className="fixed top-0 left-0 right-0 h-1 z-50 pointer-events-none">
+        <div
+          ref={topProgressRef}
+          className="h-full bg-gradient-to-r from-violet-700 via-purple-500 to-emerald-400"
+          style={{ width: '0%' }}
+        />
+      </div>
+
       {/* ====================================================================
-          1. STICKY GLASS NAVIGATION
+          FLOATING GLASSMORPHIC PILL NAVBAR
       ==================================================================== */}
-      <header
-        className={`fixed top-0 inset-x-0 z-40 border-b backdrop-blur-xl transition-colors ${
-          darkMode ? 'bg-[#06090F]/75 border-slate-800/80' : 'bg-white/80 border-slate-200'
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <a href="#reel" className="flex items-center gap-2.5 group">
-            <span className="w-8 h-8 rounded-lg bg-emerald-500 text-slate-950 font-black text-sm flex items-center justify-center shadow-lg shadow-emerald-500/25">
+      <header className="fixed top-4 inset-x-0 z-40 px-4 sm:px-6">
+        <div
+          className={`max-w-5xl mx-auto rounded-full border backdrop-blur-md px-4 sm:px-6 h-14 flex items-center justify-between transition-colors ${
+            isDark
+              ? 'bg-slate-900/90 border-slate-800 shadow-lg'
+              : 'bg-white/90 border-gray-200/80 shadow-sm'
+          }`}
+        >
+          <button
+            onClick={() => scrollToSection('hero')}
+            className="flex items-center gap-2 font-extrabold tracking-tight"
+          >
+            <span className="w-7 h-7 rounded-full bg-violet-700 text-white text-xs font-black flex items-center justify-center">
               SG
             </span>
-            <span className="font-black tracking-tight text-lg">
-              SURAFIEL<span className="text-emerald-400">.</span>
+            <span className="text-sm sm:text-base">
+              Surafiel<span className="text-violet-700">.</span>
             </span>
-          </a>
+          </button>
 
-          <nav className="hidden md:flex items-center gap-6 text-sm font-semibold">
-            {[
-              { label: 'Reel', href: '#reel' },
-              { label: 'Journey', href: '#journey' },
-              { label: 'Showcase', href: '#showcase' },
-              { label: 'Arsenal', href: '#arsenal' },
-              { label: 'Ask AI', href: '#ask-ai' },
-              { label: 'Hire Me', href: '#hire-me' },
-            ].map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className={`transition-colors hover:text-emerald-400 ${
-                  darkMode ? 'text-slate-300' : 'text-slate-600'
+          <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
+            {TIMELINE_SECTIONS.slice(1).map((item) => (
+              <button
+                key={item.id}
+                onClick={() => scrollToSection(item.id)}
+                className={`transition-colors hover:text-violet-700 ${
+                  isDark ? 'text-slate-300' : 'text-gray-600'
                 }`}
               >
                 {item.label}
-              </a>
+              </button>
             ))}
+            <button
+              onClick={() => setAiOpen(true)}
+              className="inline-flex items-center gap-1.5 text-violet-700 dark:text-violet-400 font-semibold hover:opacity-80 transition-opacity"
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              Ask AI
+            </button>
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <button
-              onClick={() => setDarkMode(!darkMode)}
-              aria-label="Toggle Studio Theme"
-              className={`p-2 rounded-xl border transition-colors ${
-                darkMode
-                  ? 'bg-slate-900 border-slate-800 text-amber-400 hover:bg-slate-800'
-                  : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-100'
+              onClick={() => setIsDark(!isDark)}
+              aria-label="Toggle Light or Dark Studio Mode"
+              className={`p-2 rounded-full border transition-colors ${
+                isDark
+                  ? 'bg-slate-800 border-slate-700 text-amber-400 hover:bg-slate-700'
+                  : 'bg-gray-50 border-gray-200 text-gray-700 hover:bg-gray-100'
               }`}
             >
-              {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
 
-            <a
-              href="#hire-me"
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition-transform hover:scale-[1.03]"
+            <button
+              onClick={() => scrollToSection('hire')}
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-violet-700 hover:bg-violet-800 text-white font-semibold text-xs sm:text-sm shadow-sm transition-colors"
             >
               Book Interview
-            </a>
+            </button>
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className={`md:hidden p-2 rounded-xl border ${borderCol}`}
-              aria-label="Menu"
+              className={`md:hidden p-2 rounded-full border ${subtleBorder}`}
+              aria-label="Toggle Menu"
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
           </div>
         </div>
 
         {mobileMenuOpen && (
-          <div className={`md:hidden border-t px-4 py-4 space-y-2 ${borderCol}`}>
-            {['Reel', 'Journey', 'Showcase', 'Arsenal', 'Ask AI', 'Hire Me'].map((label) => (
-              <a
-                key={label}
-                href={`#${label.toLowerCase().replace(' ', '-')}`}
-                onClick={() => setMobileMenuOpen(false)}
-                className="block py-2 text-sm font-bold hover:text-emerald-400"
+          <div
+            className={`md:hidden max-w-5xl mx-auto mt-2 rounded-2xl border p-3 space-y-1 backdrop-blur-md ${
+              isDark
+                ? 'bg-slate-900/95 border-slate-800'
+                : 'bg-white/95 border-gray-200 shadow-lg'
+            }`}
+          >
+            {TIMELINE_SECTIONS.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => {
+                  scrollToSection(item.id);
+                  setMobileMenuOpen(false);
+                }}
+                className="w-full text-left py-2 px-3 rounded-xl text-sm font-semibold hover:bg-violet-50 hover:text-violet-700"
               >
-                {label}
-              </a>
+                {item.code} · {item.label}
+              </button>
             ))}
+            <button
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setAiOpen(true);
+              }}
+              className="w-full text-left py-2 px-3 rounded-xl text-sm font-semibold text-violet-700 hover:bg-violet-50 flex items-center gap-2"
+            >
+              <Sparkles className="w-4 h-4" /> Ask AI Twin
+            </button>
           </div>
         )}
       </header>
 
       {/* ====================================================================
-          2. KINETIC PARALLAX HERO (CONTINUOUS SCROLL-SPLIT TYPOGRAPHY & 3D DEPTH)
+          01. HERO SECTION WITH SCROLL-REACTIVE 3D STAGE & OFFSET PARALLAX CHIPS
       ==================================================================== */}
-      <section
-        id="reel"
-        ref={heroRef}
-        className="relative pt-28 pb-20 lg:pt-32 lg:pb-28 overflow-hidden"
-      >
-        {/* Ambient Studio Radial Glow */}
-        <div
-          className="pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 w-[900px] h-[420px] rounded-full blur-[130px] opacity-25 bg-gradient-to-r from-emerald-500 via-cyan-500 to-amber-500"
-          style={{ transform: `translate3d(-50%, ${smoothY * 0.15}px, 0)` }}
-        />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          {/* Status Pill */}
-          <div className="flex justify-center mb-6">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold border border-emerald-500/35 bg-emerald-500/10 text-emerald-400">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              {PROFILE.title} • {PROFILE.location}
-            </div>
+      <section id="hero" className="pt-28 pb-16 sm:pt-36 sm:pb-24 px-4 sm:px-6 overflow-x-clip">
+        <div className="max-w-5xl mx-auto text-center">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border bg-white/90 border-gray-200/80 shadow-xs mb-6">
+            <span className="px-2 py-0.5 rounded-full bg-violet-700 text-white text-[11px] font-bold">
+              Available
+            </span>
+            <span className="text-xs font-medium text-gray-700">
+              Remote &amp; Studio Roles • {PROFILE.location}
+            </span>
           </div>
 
-          {/* Oversized Scroll-Split Kinetic Display Typography */}
-          <div className="text-center select-none overflow-hidden py-2">
-            <h1
-              className="text-5xl sm:text-7xl lg:text-[108px] font-black tracking-tighter leading-[0.9] will-change-transform"
-              style={{
-                transform: `translate3d(${-heroSplitX}px, 0, 0) skewX(${velocitySkew * 0.4}deg)`,
-              }}
-            >
-              SURAFIEL
-            </h1>
-            <h1
-              className="text-5xl sm:text-7xl lg:text-[108px] font-black tracking-tighter leading-[0.9] text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-cyan-300 to-amber-300 will-change-transform"
-              style={{
-                transform: `translate3d(${heroSplitX}px, 0, 0) skewX(${-velocitySkew * 0.4}deg)`,
-              }}
-            >
-              GANAMO
-            </h1>
-          </div>
+          <h1
+            className={`text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.06] ${
+              isDark ? 'text-white' : 'text-[#111827]'
+            }`}
+          >
+            Turn Raw Footage Into{' '}
+            <span className="text-violet-700">Unforgettable</span> Visual Stories.
+          </h1>
 
-          <p className={`max-w-2xl mx-auto text-center mt-5 text-sm sm:text-base lg:text-lg ${muted}`}>
+          <p className={`mt-5 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed ${mutedText}`}>
+            I&apos;m <strong className={isDark ? 'text-white' : 'text-gray-900'}>{PROFILE.name}</strong> —{' '}
             {PROFILE.summary}
           </p>
 
-          {/* Hero CTAs */}
-          <div className="flex flex-wrap items-center justify-center gap-3.5 mt-7">
-            <a
-              href="#ask-ai"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold text-sm sm:text-base shadow-xl shadow-emerald-500/25 transition-transform hover:-translate-y-0.5"
-            >
-              <Sparkles className="w-4 h-4" />
-              Interview My AI Twin
-            </a>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
             <button
               onClick={() => setShowreelOpen(true)}
-              className={`inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base border transition-transform hover:-translate-y-0.5 ${
-                darkMode
-                  ? 'bg-slate-900 border-slate-700 hover:bg-slate-800 text-white'
-                  : 'bg-white border-slate-300 hover:bg-slate-100 text-slate-900'
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-violet-700 hover:bg-violet-800 text-white font-semibold text-sm sm:text-base shadow-md shadow-violet-700/20 transition-all hover:-translate-y-0.5"
+            >
+              <Play className="w-4 h-4 fill-white" />
+              Watch Showreel
+            </button>
+            <button
+              onClick={() => setAiOpen(true)}
+              className={`inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base border transition-all hover:-translate-y-0.5 ${
+                isDark
+                  ? 'bg-slate-900 border-slate-700 text-white hover:bg-slate-800'
+                  : 'bg-white border-gray-200 text-gray-900 hover:bg-gray-50 shadow-xs'
               }`}
             >
-              <Play className="w-4 h-4 text-emerald-400 fill-emerald-400" />
-              Watch Showreel
+              <Sparkles className="w-4 h-4 text-violet-700" />
+              Interview My AI Twin
             </button>
           </div>
 
-         {/* Centerpiece 3D-Tilting Showreel Preview + Multi-Depth Parallax Badges */}
-<div className="relative">
-  <div
-    onClick={() => setShowreelOpen(true)}
-    className="cursor-pointer rounded-3xl border border-slate-700/80 bg-slate-900/90 p-3 sm:p-4 shadow-2xl will-change-transform"
-    style={{
-      transform: `perspective(1200px) rotateX(${heroCardTilt}deg) scale(${heroCardScale})`,
-    }}
+          {/* 3D Scroll-Reactive Showreel Stage + Offset Parallax Metric Chips */}
+          <div className="relative mt-14 sm:mt-16 xl:px-14">
+            {/* Left Parallax Chips (Positioned cleanly outside/offset on xl screens) */}
+            <div
+              ref={parallaxLeftRef}
+              className="hidden xl:flex flex-col gap-3 absolute -left-16 top-16 z-20 will-change-transform"
             >
-              <div className="relative aspect-video rounded-2xl overflow-hidden bg-gradient-to-br from-slate-950 via-emerald-950/90 to-cyan-950 flex flex-col justify-between p-5 sm:p-7">
-                <div className="flex items-center justify-between text-[11px] font-mono text-emerald-300">
-                  <span className="px-2.5 py-1 rounded bg-black/60 border border-emerald-500/30">
-                    ● LIVE STUDIO REEL • 4K HDR
+              <div className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl border shadow-md backdrop-blur-md ${cardSurface}`}>
+                <div className="w-8 h-8 rounded-xl bg-violet-100 text-violet-700 flex items-center justify-center">
+                  <Film className="w-4 h-4" />
+                </div>
+                <div className="text-left">
+                  <p className="text-xs font-extrabold">4+ Years Exp</p>
+                  <p className={`text-[10px] ${mutedText}`}>Commercial &amp; Social</p>
+                </div>
+              </div>
+              <div className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl border shadow-md backdrop-blur-md ${cardSurface}`}>
+                <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                  <Zap className="w-4 h-4" />
+                </div>
+                <div className="text-left">
+                  <p className="text-xs font-extrabold">40%+ Faster AI Pre-Prod</p>
+                  <p className={`text-[10px] ${mutedText}`}>Storyboards &amp; B-Roll</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Parallax Chips (Positioned cleanly outside/offset on xl screens) */}
+            <div
+              ref={parallaxRightRef}
+              className="hidden xl:flex flex-col gap-3 absolute -right-16 bottom-12 z-20 will-change-transform"
+            >
+              <div className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl border shadow-md backdrop-blur-md ${cardSurface}`}>
+                <div className="w-8 h-8 rounded-xl bg-violet-100 text-violet-700 flex items-center justify-center">
+                  <Palette className="w-4 h-4" />
+                </div>
+                <div className="text-left">
+                  <p className="text-xs font-extrabold">DaVinci Resolve Studio</p>
+                  <p className={`text-[10px] ${mutedText}`}>Color Science &amp; Fusion</p>
+                </div>
+              </div>
+              <div className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl border shadow-md backdrop-blur-md ${cardSurface}`}>
+                <div className="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+                  <GraduationCap className="w-4 h-4" />
+                </div>
+                <div className="text-left">
+                  <p className="text-xs font-extrabold">BSc Electrical Eng. &apos;27</p>
+                  <p className={`text-[10px] ${mutedText}`}>AASTU • GPU Mastery</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Centerpiece 3D-Tilting Showreel Card */}
+            <div
+              ref={heroStageRef}
+              onClick={() => setShowreelOpen(true)}
+              className={`cursor-pointer group rounded-3xl border p-2.5 sm:p-4 shadow-2xl will-change-transform transition-colors ${
+                isDark ? 'bg-slate-900 border-slate-700' : 'bg-white border-gray-200/90'
+              }`}
+              style={{ transform: 'perspective(1200px) rotateX(12deg) scale(0.96)' }}
+            >
+              <div className="relative aspect-video rounded-2xl overflow-hidden bg-gradient-to-br from-slate-900 via-violet-950 to-indigo-950 flex flex-col justify-between p-5 sm:p-8 text-white">
+                <div className="flex items-center justify-between text-[11px] font-mono">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-xs border border-white/15">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    2026 STUDIO SHOWREEL • 4K HDR
                   </span>
-                  <span className="text-slate-300">24.00 FPS • RESOLVE + AE</span>
+                  <span className="text-violet-200 hidden sm:inline">
+                    24.00 FPS • RESOLVE + AFTER EFFECTS
+                  </span>
                 </div>
 
-                <div className="flex flex-col items-center justify-center my-auto text-center">
-                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-emerald-500 text-slate-950 flex items-center justify-center shadow-2xl shadow-emerald-500/40 hover:scale-110 transition-transform">
-                    <Play className="w-7 h-7 sm:w-8 sm:h-8 fill-slate-950 ml-1" />
+                <div className="my-auto flex flex-col items-center justify-center text-center">
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-violet-600 group-hover:bg-violet-500 text-white flex items-center justify-center shadow-2xl shadow-violet-600/40 transition-transform group-hover:scale-110">
+                    <Play className="w-7 h-7 sm:w-8 sm:h-8 fill-white ml-1" />
                   </div>
-                  <p className="mt-3 text-sm sm:text-base font-bold text-white">
-                    Click to Launch Interactive Showreel Breakdown
+                  <p className="mt-4 text-sm sm:text-base font-bold">
+                    Click to Launch Commercial, 3D Motion &amp; Color Reel
+                  </p>
+                  <p className="text-xs text-violet-200/80 mt-1">
+                    Scroll down to watch the stage straighten into focus
                   </p>
                 </div>
 
-                <div className="grid grid-cols-12 gap-1.5 h-2">
-                  <div className="col-span-4 rounded bg-emerald-500" />
-                  <div className="col-span-3 rounded bg-cyan-400" />
-                  <div className="col-span-5 rounded bg-amber-400" />
+                <div className="grid grid-cols-12 gap-1.5 h-1.5 opacity-85">
+                  <div className="col-span-5 rounded-full bg-violet-400" />
+                  <div className="col-span-3 rounded-full bg-emerald-400" />
+                  <div className="col-span-4 rounded-full bg-amber-400" />
                 </div>
               </div>
             </div>
 
-            {/* 4 Multi-Depth Floating Parallax Stat Badges */}
-            <div
-              className="hidden lg:flex items-center gap-2.5 absolute -left-12 top-12 px-4 py-2.5 rounded-2xl bg-slate-900/95 border border-slate-700 shadow-2xl will-change-transform"
-              style={{ transform: `translate3d(0, ${-smoothY * 0.14}px, 0)` }}
-            >
-              <Film className="w-5 h-5 text-emerald-400" />
-              <div>
-                <p className="text-xs font-extrabold text-white">4+ Years Experience</p>
-                <p className="text-[10px] text-slate-400">Commercial &amp; Social</p>
-              </div>
-            </div>
-
-            <div
-              className="hidden lg:flex items-center gap-2.5 absolute -right-12 top-16 px-4 py-2.5 rounded-2xl bg-slate-900/95 border border-slate-700 shadow-2xl will-change-transform"
-              style={{ transform: `translate3d(0, ${-smoothY * 0.22}px, 0)` }}
-            >
-              <Zap className="w-5 h-5 text-amber-400" />
-              <div>
-                <p className="text-xs font-extrabold text-white">40%+ Faster AI Pre-Prod</p>
-                <p className="text-[10px] text-slate-400">Storyboards &amp; B-Roll</p>
-              </div>
-            </div>
-
-            <div
-              className="hidden lg:flex items-center gap-2.5 absolute -left-8 bottom-10 px-4 py-2.5 rounded-2xl bg-slate-900/95 border border-slate-700 shadow-2xl will-change-transform"
-              style={{ transform: `translate3d(0, ${smoothY * 0.08}px, 0)` }}
-            >
-              <Palette className="w-5 h-5 text-cyan-400" />
-              <div>
-                <p className="text-xs font-extrabold text-white">DaVinci Resolve Studio</p>
-                <p className="text-[10px] text-slate-400">Color Science &amp; Fusion</p>
-              </div>
-            </div>
-
-            <div
-              className="hidden lg:flex items-center gap-2.5 absolute -right-8 bottom-8 px-4 py-2.5 rounded-2xl bg-slate-900/95 border border-slate-700 shadow-2xl will-change-transform"
-              style={{ transform: `translate3d(0, ${smoothY * 0.12}px, 0)` }}
-            >
-              <GraduationCap className="w-5 h-5 text-indigo-400" />
-              <div>
-                <p className="text-xs font-extrabold text-white">BSc Electrical Eng. &apos;27</p>
-                <p className="text-[10px] text-slate-400">GPU &amp; Pipeline Mastery</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ====================================================================
-          3. PINNED STICKY SCROLL-SCRUBBED STORY STAGE ("THE CRAFT IN MOTION")
-      ==================================================================== */}
-      <section
-        id="journey"
-        ref={storyRef}
-        className={`relative border-y ${borderCol} lg:min-h-[260vh]`}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
-          <div className="mb-12">
-            <span className="text-xs font-bold uppercase tracking-widest text-emerald-400">
-              Scroll-Scrubbed Career &amp; Craft
-            </span>
-            <h2 className="mt-2 text-3xl sm:text-5xl font-black tracking-tight">
-              The Craft in Motion
-            </h2>
-          </div>
-
-          <div className="grid lg:grid-cols-12 gap-10 items-start">
-            {/* Left Scrolling Narrative Chapters */}
-            <div className="lg:col-span-5 space-y-10 lg:space-y-44 lg:pb-32">
-              {STORY_CHAPTERS.map((ch, idx) => {
-                const isActive = activeStoryIndex === idx;
-                return (
-                  <div
-                    key={ch.id}
-                    className={`rounded-3xl border p-6 sm:p-7 transition-all duration-500 ${
-                      isActive
-                        ? darkMode
-                          ? 'bg-slate-900 border-emerald-500/60 shadow-2xl shadow-emerald-500/10 scale-[1.01]'
-                          : 'bg-white border-emerald-500 shadow-xl scale-[1.01]'
-                        : darkMode
-                        ? 'bg-slate-900/40 border-slate-800/70 opacity-65'
-                        : 'bg-white/70 border-slate-200 opacity-70'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-[11px] font-extrabold">
-                        CHAPTER {ch.num} • {ch.period}
-                      </span>
-                    </div>
-                    <h3 className="text-2xl font-extrabold">{ch.title}</h3>
-                    <p className="text-xs font-bold text-emerald-400 mt-1">
-                      {ch.role} — {ch.org}
-                    </p>
-                    <p className={`mt-3 text-sm leading-relaxed ${muted}`}>{ch.desc}</p>
-                    <ul className="mt-4 space-y-2">
-                      {ch.bullets.map((b, i) => (
-                        <li key={i} className="flex items-start gap-2 text-xs sm:text-sm">
-                          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                          <span>{b}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Right Pinned Interactive Studio Monitor */}
-            <div className="lg:col-span-7 lg:sticky lg:top-24">
-              <div className="rounded-3xl border border-slate-800 bg-slate-950 text-white p-4 sm:p-6 shadow-2xl overflow-hidden">
-                {/* Monitor Top Bar */}
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-800">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-                    <span className="text-xs font-mono font-bold text-emerald-400">
-                      {STORY_CHAPTERS[activeStoryIndex].badge}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2 text-[11px] font-mono text-slate-400">
-                    <span>SCROLL PROGRESS:</span>
-                    <span className="text-white font-bold">
-                      {Math.round(storyProgress * 100)}%
-                    </span>
-                  </div>
-                </div>
-
-                {/* MONITOR VIEW 1: AMBALAY MAPS 3D ROUTE & MOTION KEYFRAME VISUALIZER */}
-                {activeStoryIndex === 0 && (
-                  <div className="space-y-4">
-                    <div className="relative aspect-video rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden flex items-center justify-center">
-                      {/* 3D Perspective Grid */}
-                      <div
-                        className="absolute inset-0 opacity-35"
-                        style={{
-                          backgroundImage:
-                            'linear-gradient(to right, rgba(16,185,129,0.45) 1px, transparent 1px), linear-gradient(to bottom, rgba(16,185,129,0.45) 1px, transparent 1px)',
-                          backgroundSize: '34px 34px',
-                          transform: `perspective(480px) rotateX(58deg) translateY(${
-                            ch1Local * 35
-                          }px) scale(1.45)`,
-                        }}
-                      />
-                      <svg viewBox="0 0 600 320" className="relative z-10 w-full h-full">
-                        <path
-                          d="M 70 240 Q 200 95, 320 165 T 530 85"
-                          fill="none"
-                          stroke="#10B981"
-                          strokeWidth="4"
-                          strokeDasharray="620"
-                          strokeDashoffset={Math.max(0, 620 - ch1Local * 620)}
-                        />
-                        <circle cx="70" cy="240" r="7" fill="#10B981" />
-                        <text x="84" y="244" fill="#E2E8F0" fontSize="11" fontWeight="bold">
-                          ADDIS ABABA HUB
-                        </text>
-                        <circle cx="320" cy="165" r="7" fill="#38BDF8" />
-                        <text x="334" y="169" fill="#BAE6FD" fontSize="11" fontWeight="bold">
-                          3D LANDMARK NODE
-                        </text>
-                        <circle cx="530" cy="85" r="8" fill="#FBBF24" />
-                        <text x="410" y="68" fill="#FDE68A" fontSize="11" fontWeight="bold">
-                          LOGISTICS TRACKED
-                        </text>
-                      </svg>
-                      <div className="absolute bottom-3 left-3 px-3 py-1 rounded-lg bg-black/75 border border-emerald-500/30 text-[11px] font-mono text-emerald-300 flex items-center gap-1.5">
-                        <Navigation className="w-3.5 h-3.5" />
-                        AMBALAY_MAPS_3D_CAMERA.AEP • KEYFRAME {Math.round(ch1Local * 100)}%
-                      </div>
-                    </div>
-                    <div className="grid grid-cols-3 gap-2 text-center text-[11px] font-mono">
-                      <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-                        <span className="text-emerald-400 font-bold block">-40% TIME</span>
-                        AI Storyboards
-                      </div>
-                      <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-                        <span className="text-cyan-400 font-bold block">3D ROUTE</span>
-                        After Effects
-                      </div>
-                      <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-                        <span className="text-amber-400 font-bold block">4K GRADE</span>
-                        Resolve Studio
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {/* MONITOR VIEW 2: SCROLL-SCRUBBED + DRAGGABLE COLOR GRADING WIPE */}
-                {activeStoryIndex === 1 && (
-                  <div className="space-y-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-xs text-slate-400">
-                        Auto-scrubs with scroll — or drag manually:
-                      </span>
-                      <div className="flex flex-wrap gap-1.5">
-                        {Object.entries(lutThemes).map(([key, val]) => (
-                          <button
-                            key={key}
-                            onClick={() => setLutPreset(key)}
-                            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors ${
-                              lutPreset === key
-                                ? 'bg-emerald-500 text-slate-950 border-emerald-500'
-                                : 'bg-slate-900 border-slate-700 text-slate-300 hover:border-slate-500'
-                            }`}
-                          >
-                            {val.label}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div
-                      ref={sliderBoxRef}
-                      onMouseDown={(e) => {
-                        draggingSliderRef.current = true;
-                        updateManualSlider(e.clientX);
-                      }}
-                      onMouseMove={(e) => {
-                        if (draggingSliderRef.current) updateManualSlider(e.clientX);
-                      }}
-                      onTouchStart={(e) => updateManualSlider(e.touches[0].clientX)}
-                      onTouchMove={(e) => updateManualSlider(e.touches[0].clientX)}
-                      className="relative aspect-video rounded-2xl overflow-hidden cursor-ew-resize select-none border border-slate-700"
-                    >
-                      {/* Graded Side */}
-                      <div className={`absolute inset-0 bg-gradient-to-br ${lutThemes[lutPreset].bg}`}>
-                        <div
-                          className="absolute inset-0"
-                          style={{
-                            background: `radial-gradient(circle at 28% 35%, ${lutThemes[lutPreset].glow}, transparent 58%)`,
-                          }}
-                        />
-                        <svg viewBox="0 0 800 450" className="absolute inset-0 w-full h-full" preserveAspectRatio="none">
-                          <circle cx="230" cy="145" r="55" fill="#FDE047" opacity="0.9" />
-                          <path d="M0 320 L180 205 L360 285 L540 165 L710 265 L800 215 L800 450 L0 450 Z" fill="#0F172A" opacity="0.82" />
-                          <path d="M0 365 L240 265 L450 340 L650 245 L800 315 L800 450 L0 450 Z" fill="#020617" />
-                        </svg>
-                        <span className="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-emerald-500 text-slate-950 text-[11px] font-extrabold">
-                          AFTER: {lutThemes[lutPreset].label}
-                        </span>
-                      </div>
-
-                      {/* Raw LOG Side */}
-                      <div
-                        className="absolute inset-0 overflow-hidden"
-                        style={{ clipPath: `inset(0 ${100 - effectiveColorWipe}% 0 0)` }}
-                      >
-                        <div
-                          className={`absolute inset-0 bg-gradient-to-br ${lutThemes[lutPreset].bg} filter grayscale-[82%] contrast-[56%] brightness-[112%] saturate-[35%]`}
-                        >
-                          <svg viewBox="0 0 800 450" className="absolute inset-0 w-full h-full" preserveAspectRatio="none">
-                            <circle cx="230" cy="145" r="55" fill="#FDE047" opacity="0.9" />
-                            <path d="M0 320 L180 205 L360 285 L540 165 L710 265 L800 215 L800 450 L0 450 Z" fill="#0F172A" opacity="0.82" />
-                            <path d="M0 365 L240 265 L450 340 L650 245 L800 315 L800 450 L0 450 Z" fill="#020617" />
-                          </svg>
-                        </div>
-                        <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-slate-900/90 text-slate-200 text-[11px] font-bold">
-                          BEFORE: RAW LOG
-                        </span>
-                      </div>
-
-                      {/* Wipe Handle */}
-                      <div
-                        className="absolute top-0 bottom-0 w-0.5 bg-white z-20"
-                        style={{ left: `${effectiveColorWipe}%` }}
-                      >
-                        <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-white text-slate-950 border-2 border-emerald-500 shadow-xl flex items-center justify-center">
-                          <Sliders className="w-4 h-4" />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {/* MONITOR VIEW 3: MULTI-TRACK NLE TIMELINE + 9:16 & 16:9 PREVIEW */}
-                {activeStoryIndex === 2 && (
-                  <div className="space-y-4">
-                    <div className="grid grid-cols-12 gap-3">
-                      <div className="col-span-8 rounded-xl bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-950 border border-slate-800 p-4 flex flex-col justify-between">
-                        <div className="flex items-center justify-between text-[10px] font-mono text-emerald-400">
-                          <span className="inline-flex items-center gap-1">
-                            <Monitor className="w-3 h-3" /> 16:9 YOUTUBE MASTER
-                          </span>
-                          <span>HIGH-CTR THUMBNAIL</span>
-                        </div>
-                        <p className="text-sm font-extrabold text-white my-4">
-                          &ldquo;MAP TODAY / WARN EARLIER&rdquo; Campaign &amp; Creator Cuts
-                        </p>
-                        <span className="text-[10px] font-mono text-slate-400">
-                          Premiere Pro • Photoshop • Illustrator
-                        </span>
-                      </div>
-
-                      <div className="col-span-4 rounded-xl bg-gradient-to-b from-amber-950/90 via-slate-900 to-slate-950 border border-amber-500/30 p-3 flex flex-col justify-between text-center">
-                        <span className="inline-flex items-center justify-center gap-1 text-[10px] font-mono text-amber-300">
-                          <Smartphone className="w-3 h-3" /> 9:16 REELS
-                        </span>
-                        <span className="text-xs font-black text-white">RETENTION HOOK</span>
-                        <span className="text-[10px] text-amber-400 font-bold">CapCut Pro</span>
-                      </div>
-                    </div>
-
-                    {/* Scroll-Scrubbed Multi-Track NLE */}
-                    <div className="relative rounded-xl bg-slate-900 border border-slate-800 p-3.5 overflow-hidden">
-                      <div
-                        className="absolute top-0 bottom-0 w-0.5 bg-emerald-400 z-20"
-                        style={{ left: `${clamp(8 + ch3Local * 84, 8, 92)}%` }}
-                      >
-                        <div className="w-2.5 h-2.5 -ml-[4px] bg-emerald-400 rounded-b" />
-                      </div>
-                      <div className="space-y-2 text-[10px] font-mono">
-                        <div className="flex items-center gap-2">
-                          <span className="w-6 text-slate-500">V3</span>
-                          <div className="flex-1 h-6 rounded bg-amber-600/80 px-2 flex items-center">
-                            Apparel Mockups &amp; Kinetic Captions
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <span className="w-6 text-slate-500">V2</span>
-                          <div className="flex-1 h-6 rounded bg-emerald-600/80 px-2 flex items-center">
-                            B-Roll + Retention Pattern Interrupts
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <span className="w-6 text-slate-500">A1</span>
-                          <div className="flex-1 h-6 rounded bg-cyan-700/80 px-2 flex items-center">
-                            SFX Risers + Broadcast Audio Mix (-14 LUFS)
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ====================================================================
-          4. SCROLL-DRIVEN HORIZONTAL GLIDE SHOWCASE (PINNED HORIZONTAL TRACK)
-      ==================================================================== */}
-      <section id="showcase" ref={horizontalRef} className="relative lg:h-[240vh]">
-        <div className="lg:sticky lg:top-0 lg:h-screen flex flex-col justify-center overflow-hidden py-16 lg:py-0">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-emerald-400">
-                Vertical Scroll → Horizontal Glide
-              </span>
-              <h2 className="mt-1 text-3xl sm:text-5xl font-black tracking-tight">
-                Featured Case Studies
-              </h2>
-            </div>
-            <p className={`text-xs sm:text-sm font-mono ${muted}`}>
-              Click any card to open full breakdown
-            </p>
-          </div>
-
-          {/* Desktop Scroll-Driven Horizontal Track / Mobile Swipe Rail */}
-          <div className="w-full overflow-x-auto lg:overflow-visible px-4 sm:px-6 lg:px-12 pb-4">
-            <div
-              className="flex gap-6 w-max will-change-transform"
-              style={{
-                transform: `translate3d(-${horizontalShiftPct}%, 0, 0) skewX(${velocitySkew}deg)`,
-              }}
-            >
-              {SHOWCASE_PROJECTS.map((proj) => (
-                <div
-                  key={proj.id}
-                  onClick={() => setSelectedProject(proj)}
-                  className={`w-[320px] sm:w-[400px] lg:w-[430px] shrink-0 rounded-3xl border overflow-hidden cursor-pointer group transition-transform duration-300 hover:-translate-y-2 ${cardBg}`}
-                >
-                  <div
-                    className={`h-52 bg-gradient-to-br ${proj.gradient} p-6 flex flex-col justify-between relative overflow-hidden`}
-                  >
-                    <div className="flex items-center justify-between z-10">
-                      <span className="px-2.5 py-1 rounded-md bg-black/55 text-white text-[11px] font-bold">
-                        {proj.num} • {proj.category}
-                      </span>
-                      <span className="px-2.5 py-1 rounded-md bg-black/55 text-emerald-300 text-[11px] font-mono">
-                        {proj.duration}
-                      </span>
-                    </div>
-                    <div className="z-10 flex items-center justify-between">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-white/90 group-hover:text-emerald-300">
-                        Inspect Breakdown <Maximize2 className="w-3.5 h-3.5" />
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="p-6">
-                    <h3 className="text-lg sm:text-xl font-extrabold leading-snug group-hover:text-emerald-400 transition-colors">
-                      {proj.title}
-                    </h3>
-                    <p className={`mt-2 text-xs sm:text-sm line-clamp-2 ${muted}`}>
-                      {proj.challenge}
-                    </p>
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {proj.tools.map((t) => (
-                        <span
-                          key={t}
-                          className={`px-2.5 py-1 rounded-md text-[11px] font-semibold ${
-                            darkMode ? 'bg-slate-800 text-slate-300' : 'bg-slate-100 text-slate-700'
-                          }`}
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
+            {/* Responsive Metric Chips (Below Stage on < xl screens) */}
+            <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-2.5 xl:hidden">
+              {[
+                { label: '4+ Years Exp', sub: 'Commercial & Social' },
+                { label: '40%+ Faster AI', sub: 'Pre-Production' },
+                { label: 'DaVinci Resolve', sub: 'Color & Fusion' },
+                { label: "AASTU Eng. '27", sub: 'GPU Pipeline' },
+              ].map((m) => (
+                <div key={m.label} className={`p-3 rounded-2xl border text-left ${cardSurface}`}>
+                  <p className="text-xs font-extrabold">{m.label}</p>
+                  <p className={`text-[11px] ${mutedText}`}>{m.sub}</p>
                 </div>
               ))}
             </div>
@@ -1235,324 +1601,798 @@ Answer the hiring manager's question concisely (2-4 crisp sentences), confidentl
       </section>
 
       {/* ====================================================================
-          5. DUAL-DIRECTION SCROLL-VELOCITY MARQUEE (TECHNICAL ARSENAL)
+          02. SCROLL-DRAWN CAREER TIMELINE ("THE JOURNEY")
       ==================================================================== */}
-      <section
-        id="arsenal"
-        className={`py-16 border-y overflow-hidden space-y-4 ${borderCol} ${
-          darkMode ? 'bg-slate-950/70' : 'bg-white'
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 flex items-center justify-between">
-          <span className="text-xs font-bold uppercase tracking-widest text-emerald-400">
-            Technical Arsenal &amp; Core Competencies
-          </span>
-          <span className={`text-xs font-mono ${muted}`}>SCROLL-REACTIVE VELOCITY</span>
-        </div>
-
-        {/* Row 1: Glides Left */}
-        <div
-          className="flex gap-4 w-max will-change-transform"
-          style={{
-            transform: `translate3d(${marqueeOffset1}px, 0, 0) skewX(${velocitySkew * 0.6}deg)`,
-          }}
-        >
-          {[...MARQUEE_ROW_1, ...MARQUEE_ROW_1, ...MARQUEE_ROW_1].map((item, idx) => (
-            <span
-              key={idx}
-              className={`px-5 py-2.5 rounded-2xl border text-sm font-extrabold whitespace-nowrap flex items-center gap-2 ${
-                darkMode
-                  ? 'bg-slate-900 border-slate-800 text-slate-200'
-                  : 'bg-slate-50 border-slate-200 text-slate-800'
-              }`}
-            >
-              <span className="w-2 h-2 rounded-full bg-emerald-400" />
-              {item}
+      <section id="journey" ref={journeySectionRef} className="py-20 sm:py-28 px-4 sm:px-6">
+        <div className="max-w-5xl mx-auto">
+          <GlideReveal className="text-center max-w-2xl mx-auto mb-14">
+            <span className="text-xs font-bold uppercase tracking-widest text-violet-700">
+              02 · The Journey
             </span>
-          ))}
-        </div>
+            <h2 className="mt-2 text-3xl sm:text-4xl font-black tracking-tight">
+              Scroll-Drawn Career &amp; Production Timeline
+            </h2>
+            <p className={`mt-2 text-sm sm:text-base ${mutedText}`}>
+              Watch the timeline spine draw as you scroll. Click any milestone to inspect the
+              behind-the-scenes workflow and measurable impact.
+            </p>
+          </GlideReveal>
 
-        {/* Row 2: Glides Right */}
-        <div
-          className="flex gap-4 w-max will-change-transform"
-          style={{
-            transform: `translate3d(${marqueeOffset2}px, 0, 0) skewX(${-velocitySkew * 0.6}deg)`,
-          }}
-        >
-          {[...MARQUEE_ROW_2, ...MARQUEE_ROW_2, ...MARQUEE_ROW_2].map((item, idx) => (
-            <span
-              key={idx}
-              className={`px-5 py-2.5 rounded-2xl border text-sm font-extrabold whitespace-nowrap flex items-center gap-2 ${
-                darkMode
-                  ? 'bg-slate-900 border-slate-800 text-cyan-300'
-                  : 'bg-slate-50 border-slate-200 text-slate-800'
+          <div className="relative">
+            <div
+              className={`absolute left-5 sm:left-1/2 sm:-translate-x-1/2 top-0 bottom-0 w-1 rounded-full ${
+                isDark ? 'bg-slate-800' : 'bg-gray-200'
               }`}
-            >
-              <span className="w-2 h-2 rounded-full bg-amber-400" />
-              {item}
-            </span>
-          ))}
+            />
+            <div
+              ref={journeySpineRef}
+              className="absolute left-5 sm:left-1/2 sm:-translate-x-1/2 top-0 w-1 rounded-full bg-gradient-to-b from-violet-700 via-purple-500 to-emerald-400 shadow-[0_0_16px_rgba(109,40,217,0.5)] will-change-[height]"
+              style={{ height: '0%' }}
+            />
+
+            <div className="space-y-10">
+              {JOURNEY_MILESTONES.map((item, idx) => {
+                const isExpanded = expandedMilestone === item.id;
+                const isLeft = idx % 2 === 0;
+                return (
+                  <GlideReveal key={item.id} delay={idx * 80}>
+                    <div
+                      className={`relative flex flex-col sm:flex-row items-start ${
+                        isLeft ? 'sm:flex-row' : 'sm:flex-row-reverse'
+                      }`}
+                    >
+                      <button
+                        onClick={() => setExpandedMilestone(isExpanded ? '' : item.id)}
+                        aria-label={`Inspect ${item.title}`}
+                        className={`absolute left-5 sm:left-1/2 -translate-x-1/2 mt-6 w-5 h-5 rounded-full border-4 z-10 transition-transform duration-300 ${
+                          isExpanded
+                            ? 'bg-emerald-400 border-violet-700 scale-125 shadow-lg shadow-violet-600/40'
+                            : 'bg-white border-violet-700 hover:scale-110'
+                        }`}
+                      />
+
+                      <div
+                        className={`w-full sm:w-[46%] pl-14 sm:pl-0 ${
+                          isLeft ? 'sm:pr-10' : 'sm:pl-10'
+                        }`}
+                      >
+                        <div
+                          onClick={() => setExpandedMilestone(isExpanded ? '' : item.id)}
+                          className={`cursor-pointer rounded-3xl border p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 ${
+                            isExpanded
+                              ? isDark
+                                ? 'bg-slate-900 border-violet-500/70 shadow-xl shadow-violet-900/20'
+                                : 'bg-white border-violet-400 shadow-lg shadow-violet-200/50'
+                              : cardSurface
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-2 mb-2">
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-violet-100 text-violet-700 text-xs font-bold">
+                              {item.year}
+                            </span>
+                            <span className={`text-xs font-semibold flex items-center gap-1 ${mutedText}`}>
+                              {isExpanded ? 'Hide Breakdown' : 'Inspect Workflow'}
+                              <ChevronDown
+                                className={`w-3.5 h-3.5 transition-transform duration-300 ${
+                                  isExpanded ? 'rotate-180 text-violet-700' : ''
+                                }`}
+                              />
+                            </span>
+                          </div>
+
+                          <h3 className="text-lg sm:text-xl font-extrabold">{item.title}</h3>
+                          <p className="text-xs font-semibold text-violet-700 mt-0.5">
+                            {item.subtitle}
+                          </p>
+                          <p className={`mt-2.5 text-sm leading-relaxed ${mutedText}`}>
+                            {item.summary}
+                          </p>
+
+                          {isExpanded && (
+                            <div
+                              className={`mt-4 pt-4 border-t space-y-3 text-xs sm:text-sm ${subtleBorder}`}
+                            >
+                              <div>
+                                <span className="font-bold uppercase tracking-wider text-[11px] text-violet-700">
+                                  Behind-the-Scenes Workflow
+                                </span>
+                                <p className={`mt-1 leading-relaxed ${mutedText}`}>
+                                  {item.workflow}
+                                </p>
+                              </div>
+                              <div className="flex flex-wrap gap-1.5">
+                                {item.tools.map((t) => (
+                                  <span
+                                    key={t}
+                                    className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold ${
+                                      isDark
+                                        ? 'bg-slate-800 text-slate-200'
+                                        : 'bg-violet-50 text-violet-800'
+                                    }`}
+                                  >
+                                    {t}
+                                  </span>
+                                ))}
+                              </div>
+                              <div className="flex items-start gap-2 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-semibold text-xs">
+                                <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-500" />
+                                <span>{item.impact}</span>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </GlideReveal>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </section>
 
       {/* ====================================================================
-          6. INTERACTIVE HIRING TEAM Q&A + LIVE ROLE-FIT MATCHER
+          03. SCROLL-DRIVEN DAVINCI RESOLVE COLOR GRADING LAB & LIVE RGB SCOPES
       ==================================================================== */}
-      <section id="ask-ai" className="py-20 lg:py-28">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-wider">
-              <Bot className="w-3.5 h-3.5" /> Built for Recruiters &amp; Creative Directors
+      <section id="color-lab" ref={colorLabSectionRef} className="py-20 sm:py-28 px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto">
+          <GlideReveal className="text-center max-w-2xl mx-auto mb-10">
+            <span className="text-xs font-bold uppercase tracking-widest text-violet-700">
+              03 · Interactive Color Lab
             </span>
-            <h2 className="mt-3 text-3xl sm:text-5xl font-black tracking-tight">
-              Role-Fit Matcher &amp; AI Interview Twin
+            <h2 className="mt-2 text-3xl sm:text-4xl font-black tracking-tight">
+              Scroll-Driven DaVinci Resolve Grading Suite
             </h2>
+            <p className={`mt-2 text-sm sm:text-base ${mutedText}`}>
+              Scroll down to watch the RAW LOG → DaVinci Graded wipe sweep across the frame and
+              animate the RGB Parade scopes, or grab the handle to inspect manually.
+            </p>
+          </GlideReveal>
+
+          <GlideReveal>
+            <div className={`rounded-3xl border p-5 sm:p-8 ${cardSurface}`}>
+              <div className="grid lg:grid-cols-12 gap-8 items-center">
+                {/* Left Controls + Live RGB Scopes */}
+                <div className="lg:col-span-5 space-y-5">
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-violet-100 text-violet-700 text-xs font-bold">
+                        <Palette className="w-3.5 h-3.5" /> Node-Based Color Science
+                      </span>
+                      <span
+                        ref={colorLabPctRef}
+                        className="text-[11px] font-mono font-bold text-violet-700"
+                      >
+                        50% GRADED
+                      </span>
+                    </div>
+                    <p className="mt-2.5 text-[11px] font-mono font-semibold text-violet-700/90">
+                      Lalibela, Ethiopia — Golden Hour (RAW LOG → DaVinci Wide Gamut)
+                    </p>
+                    <h3 className="mt-1.5 text-2xl font-extrabold">
+                      {LUT_PRESETS[lutPreset].label}
+                    </h3>
+                    <p className={`mt-1.5 text-sm leading-relaxed ${mutedText}`}>
+                      {LUT_PRESETS[lutPreset].desc}
+                    </p>
+                  </div>
+
+                  {/* LUT Preset Buttons */}
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <p className="text-xs font-bold uppercase tracking-wider text-violet-700">
+                        Select DaVinci LUT Preset
+                      </p>
+                      {isManualColorMode && (
+                        <button
+                          onClick={() => {
+                            isManualColorOverrideRef.current = false;
+                            setIsManualColorMode(false);
+                          }}
+                          className="text-[11px] font-semibold text-violet-700 hover:underline flex items-center gap-1"
+                        >
+                          <RefreshCw className="w-3 h-3" /> Sync to Scroll
+                        </button>
+                      )}
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {Object.entries(LUT_PRESETS).map(([key, preset]) => (
+                        <button
+                          key={key}
+                          onClick={() => setLutPreset(key)}
+                          className={`px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${
+                            lutPreset === key
+                              ? 'bg-violet-700 text-white border-violet-700 shadow-sm'
+                              : isDark
+                              ? 'bg-slate-800 border-slate-700 text-slate-300 hover:border-slate-600'
+                              : 'bg-gray-50 border-gray-200 text-gray-700 hover:bg-gray-100'
+                          }`}
+                        >
+                          {preset.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Animated RGB Waveform / Parade Scope Bars */}
+                  <div
+                    className={`rounded-2xl border p-4 ${
+                      isDark ? 'bg-slate-950 border-slate-800' : 'bg-gray-950 border-gray-800 text-white'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-3">
+                      <span>RGB PARADE SCOPE (SCROLL-REACTIVE)</span>
+                      <span className="text-emerald-400">REC.709 / HDR</span>
+                    </div>
+                    <div className="grid grid-cols-3 gap-3 h-24 items-end">
+                      {[
+                        { channel: 'R', color: 'bg-rose-500', offset: 0 },
+                        { channel: 'G', color: 'bg-emerald-400', offset: 6 },
+                        { channel: 'B', color: 'bg-sky-400', offset: 12 },
+                      ].map((ch) => (
+                        <div key={ch.channel} className="flex items-end gap-1 h-full">
+                          {[0, 1, 2, 3, 4, 5].map((i) => (
+                            <div
+                              key={i}
+                              ref={(el) => {
+                                scopeBarsRef.current[ch.offset + i] = el;
+                              }}
+                              className={`flex-1 rounded-t ${ch.color} opacity-90 transition-[height] duration-150`}
+                              style={{ height: '55%' }}
+                            />
+                          ))}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right Scroll-Driven Split Slider: Lalibela, Ethiopia Golden Hour */}
+                <div className="lg:col-span-7">
+                  <div
+                    ref={sliderContainerRef}
+                    onMouseDown={(e) => {
+                      isDraggingSliderRef.current = true;
+                      updateSliderFromClientX(e.clientX);
+                    }}
+                    onTouchStart={(e) => updateSliderFromClientX(e.touches[0].clientX)}
+                    onTouchMove={(e) => updateSliderFromClientX(e.touches[0].clientX)}
+                    className="relative h-[460px] sm:h-[540px] w-full rounded-2xl overflow-hidden cursor-ew-resize select-none border border-gray-200/80 shadow-xl bg-slate-900"
+                  >
+                    {/* Graded Layer (Full Frame) */}
+                    <div className="absolute inset-0">
+                      <div
+                        className="w-full h-full transition-[filter] duration-300"
+                        style={{ filter: LUT_PRESETS[lutPreset].filter }}
+                      >
+                        <LalibelaSunsetScene variant="graded" />
+                      </div>
+                      {!lalibelaImgHidden && (
+                        <img
+                          src="/images/lalibela-sunset.jpg"
+                          alt="Lalibela, Ethiopia Sunset — DaVinci Resolve Graded"
+                          onError={() => setLalibelaImgHidden(true)}
+                          className="absolute inset-0 w-full h-full object-cover transition-[filter] duration-300"
+                          style={{ filter: LUT_PRESETS[lutPreset].filter }}
+                          draggable={false}
+                        />
+                      )}
+                      <span className="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-violet-700/95 text-white text-[11px] font-bold shadow-xs z-10">
+                        GRADED: {LUT_PRESETS[lutPreset].label}
+                      </span>
+                    </div>
+
+                    {/* RAW LOG Flat Layer (Clipped from Right by Scroll/Drag) */}
+                    <div
+                      ref={colorLabRawRef}
+                      className="absolute inset-0 overflow-hidden will-change-[clip-path]"
+                      style={{ clipPath: 'inset(0 50% 0 0)' }}
+                    >
+                      <div className="w-full h-full filter saturate-[0.38] contrast-[0.78] brightness-[1.06] sepia-[0.08]">
+                        <LalibelaSunsetScene variant="raw" />
+                      </div>
+                      {!lalibelaImgHidden && (
+                        <img
+                          src="/images/lalibela-sunset.jpg"
+                          alt="Lalibela, Ethiopia Sunset — RAW LOG Flat"
+                          onError={() => setLalibelaImgHidden(true)}
+                          className="absolute inset-0 w-full h-full object-cover filter saturate-[0.38] contrast-[0.78] brightness-[1.06] sepia-[0.08]"
+                          draggable={false}
+                        />
+                      )}
+                      <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-gray-900/90 text-gray-200 text-[11px] font-bold z-10">
+                        BEFORE: RAW LOG FLAT
+                      </span>
+                    </div>
+
+                    {/* Bottom Footage Metadata Bar */}
+                    <div className="pointer-events-none absolute bottom-3 inset-x-3 z-10 flex items-center justify-between text-[10px] sm:text-[11px] font-mono text-white/90 bg-black/45 backdrop-blur-xs px-3 py-1.5 rounded-lg border border-white/10">
+                      <span>Lalibela, Ethiopia — Golden Hour (RAW LOG → DaVinci Wide Gamut)</span>
+                      <span className="hidden sm:inline text-amber-300">24 FPS • 12-BIT</span>
+                    </div>
+
+                    {/* Vertical Wipe Handle */}
+                    <div
+                      ref={colorLabHandleRef}
+                      className="absolute top-0 bottom-0 w-0.5 bg-white z-20 will-change-[left]"
+                      style={{ left: '50%' }}
+                    >
+                      <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-white text-violet-700 border-2 border-violet-700 shadow-xl flex items-center justify-center">
+                        <Sliders className="w-4 h-4" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </GlideReveal>
+        </div>
+      </section>
+
+      {/* ====================================================================
+          04. INTERACTIVE 3D-TILT PROJECT SHOWCASE + CATEGORY FILTERS
+      ==================================================================== */}
+      <section id="showcase" className="py-20 sm:py-28 px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto">
+          <GlideReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-widest text-violet-700">
+                04 · Selected Showcase
+              </span>
+              <h2 className="mt-1 text-3xl sm:text-4xl font-black tracking-tight">
+                Interactive 3D Case Studies
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {PORTFOLIO_CATEGORIES.map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setActiveCategory(cat)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
+                    activeCategory === cat
+                      ? 'bg-violet-700 text-white border-violet-700 shadow-xs'
+                      : isDark
+                      ? 'bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700'
+                      : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50'
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </GlideReveal>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            {filteredProjects.map((project, idx) => (
+              <GlideReveal key={project.id} delay={idx * 75}>
+                <TiltProjectCard
+                  project={project}
+                  isDark={isDark}
+                  cardSurface={cardSurface}
+                  mutedText={mutedText}
+                  onOpen={setActiveProject}
+                />
+              </GlideReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ====================================================================
+          DUAL-ROW INFINITE TOOL MARQUEE ("TECHNICAL ARSENAL")
+      ==================================================================== */}
+      <section id="arsenal" className="py-12 overflow-hidden">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-widest text-violet-700">
+              Technical Arsenal
+            </span>
+            <p className={`text-xs sm:text-sm ${mutedText}`}>
+              Hover to pause • Click any tool to inspect how I use it in production
+            </p>
+          </div>
+          {selectedTool && (
+            <div className={`px-3.5 py-2 rounded-xl border text-xs font-medium ${cardSurface}`}>
+              <strong className="text-violet-700">{selectedTool.name}:</strong>{' '}
+              <span className={mutedText}>{selectedTool.note}</span>
+            </div>
+          )}
+        </div>
+
+        <div className="marquee-wrap space-y-3">
+          <div className="animate-marquee-left gap-3">
+            {[...ARSENAL_ROW_1, ...ARSENAL_ROW_1, ...ARSENAL_ROW_1].map((tool, i) => {
+              const active = selectedTool?.name === tool.name;
+              return (
+                <button
+                  key={`r1-${i}`}
+                  onClick={() => setSelectedTool(tool)}
+                  className={`mx-1.5 px-4 py-2.5 rounded-full border text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors ${
+                    active
+                      ? 'bg-violet-700 text-white border-violet-700 shadow-sm'
+                      : isDark
+                      ? 'bg-slate-900 border-slate-800 text-slate-200 hover:border-violet-500'
+                      : 'bg-white border-gray-200 text-gray-800 hover:border-violet-400 shadow-xs'
+                  }`}
+                >
+                  ● {tool.name}
+                </button>
+              );
+            })}
           </div>
 
-          <div className="grid lg:grid-cols-12 gap-8 items-start">
-            {/* Left Column: Interactive Role-Fit Checklist */}
-            <div className={`lg:col-span-5 rounded-3xl border p-6 sm:p-7 space-y-5 ${cardBg}`}>
-              <div className="flex items-start justify-between gap-4">
+          <div className="animate-marquee-right gap-3">
+            {[...ARSENAL_ROW_2, ...ARSENAL_ROW_2, ...ARSENAL_ROW_2].map((tool, i) => {
+              const active = selectedTool?.name === tool.name;
+              return (
+                <button
+                  key={`r2-${i}`}
+                  onClick={() => setSelectedTool(tool)}
+                  className={`mx-1.5 px-4 py-2.5 rounded-full border text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors ${
+                    active
+                      ? 'bg-violet-700 text-white border-violet-700 shadow-sm'
+                      : isDark
+                      ? 'bg-slate-900 border-slate-800 text-slate-200 hover:border-emerald-500'
+                      : 'bg-white border-gray-200 text-gray-800 hover:border-violet-400 shadow-xs'
+                  }`}
+                >
+                  ◆ {tool.name}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ====================================================================
+          05. STANDALONE INTERACTIVE ROLE-FIT MATCHER SECTION
+      ==================================================================== */}
+      <section id="role-fit" className="py-20 sm:py-28 px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto">
+          <GlideReveal className="text-center max-w-2xl mx-auto mb-10">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-100 text-violet-700 text-xs font-bold uppercase tracking-wider">
+              <CheckCircle2 className="w-3.5 h-3.5" /> 05 · Built for Hiring Teams
+            </span>
+            <h2 className="mt-3 text-3xl sm:text-4xl font-black tracking-tight">
+              Interactive Role-Fit Matcher
+            </h2>
+            <p className={`mt-2 text-sm sm:text-base ${mutedText}`}>
+              Check the skills your studio or agency needs to calculate an instant CV match score
+              and send your tailored checklist straight to my floating AI Interview Twin.
+            </p>
+          </GlideReveal>
+
+          <div className="grid lg:grid-cols-12 gap-6 items-start">
+            {/* Left/Main Interactive Skill Checklist Grid */}
+            <GlideReveal className={`lg:col-span-8 rounded-3xl border p-6 sm:p-8 ${cardSurface}`}>
+              <div className="flex items-center justify-between gap-3 mb-5">
                 <div>
-                  <h3 className="text-xl font-extrabold">Live Role-Fit Matcher</h3>
-                  <p className={`text-xs mt-1 ${muted}`}>
-                    Check the skills your team is hiring for to see instant CV proof.
+                  <h3 className="text-lg font-extrabold">Select Required Production Skills</h3>
+                  <p className={`text-xs mt-0.5 ${mutedText}`}>
+                    Click any card to toggle and reveal verified CV proof.
                   </p>
                 </div>
-                <div className="text-right shrink-0">
-                  <span className="text-3xl font-black text-emerald-400">{matchScore}%</span>
-                  <span className={`block text-[10px] font-bold uppercase ${muted}`}>Match</span>
-                </div>
+                <span className="px-3 py-1 rounded-full bg-violet-100 text-violet-700 text-xs font-bold">
+                  {checkedSkills.length} / {ROLE_FIT_SKILLS.length} Selected
+                </span>
               </div>
 
-              {/* Animated Match Meter */}
-              <div className="h-2.5 rounded-full bg-slate-800 overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-gradient-to-r from-emerald-500 via-cyan-400 to-amber-400 transition-all duration-500"
-                  style={{ width: `${matchScore}%` }}
-                />
-              </div>
-
-              <div className="space-y-2.5">
+              <div className="grid sm:grid-cols-2 gap-3.5">
                 {ROLE_FIT_SKILLS.map((skill) => {
                   const active = checkedSkills.includes(skill.id);
                   return (
                     <label
                       key={skill.id}
-                      className={`block p-3.5 rounded-2xl border cursor-pointer transition-all ${
+                      className={`block p-4 rounded-2xl border cursor-pointer transition-all ${
                         active
-                          ? 'border-emerald-500/60 bg-emerald-500/10'
-                          : darkMode
+                          ? isDark
+                            ? 'border-violet-500/70 bg-violet-950/40 shadow-sm'
+                            : 'border-violet-300 bg-violet-50/75 shadow-xs'
+                          : isDark
                           ? 'border-slate-800 hover:border-slate-700'
-                          : 'border-slate-200 hover:border-slate-300'
+                          : 'border-gray-200 hover:bg-gray-50'
                       }`}
                     >
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-2.5">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex items-start gap-2.5">
                           <input
                             type="checkbox"
                             checked={active}
                             onChange={() => toggleSkill(skill.id)}
-                            className="w-4 h-4 accent-emerald-500 rounded"
+                            className="w-4 h-4 mt-0.5 accent-violet-700 rounded shrink-0"
                           />
-                          <span className="text-sm font-bold">{skill.label}</span>
+                          <span className="text-xs sm:text-sm font-bold leading-snug">
+                            {skill.label}
+                          </span>
                         </div>
                         <CheckCircle2
-                          className={`w-4 h-4 shrink-0 ${
-                            active ? 'text-emerald-400' : 'text-slate-600'
+                          className={`w-4 h-4 shrink-0 mt-0.5 ${
+                            active ? 'text-violet-700' : 'text-gray-300'
                           }`}
                         />
                       </div>
-                      {active && (
-                        <p className={`mt-1.5 pl-6 text-xs ${muted}`}>{skill.proof}</p>
-                      )}
+                      <p className={`mt-2 pl-6 text-xs leading-relaxed ${mutedText}`}>
+                        {skill.proof}
+                      </p>
                     </label>
                   );
                 })}
               </div>
-            </div>
+            </GlideReveal>
 
-            {/* Right Column: Live Interactive Hiring Q&A Chat */}
-            <div className={`lg:col-span-7 rounded-3xl border overflow-hidden shadow-2xl ${cardBg}`}>
-              <div className={`p-4 sm:p-5 border-b ${borderCol}`}>
-                <p className={`text-[11px] font-bold uppercase tracking-wider mb-2.5 ${muted}`}>
-                  One-Click Recruiter Questions:
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {RECRUITER_CHIPS.map((chip) => (
-                    <button
-                      key={chip}
-                      onClick={() => askInterviewTwin(chip)}
-                      disabled={qaLoading}
-                      className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-all hover:-translate-y-0.5 ${
-                        darkMode
-                          ? 'bg-slate-950 border-slate-800 text-slate-200 hover:border-emerald-500/60 hover:text-emerald-300'
-                          : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-emerald-500'
-                      }`}
-                    >
-                      {chip}
-                    </button>
-                  ))}
+            {/* Right Live Match Score Gauge & AI Twin Bridge */}
+            <GlideReveal
+              delay={100}
+              className={`lg:col-span-4 rounded-3xl border p-6 sm:p-8 flex flex-col justify-between space-y-6 ${cardSurface}`}
+            >
+              <div className="text-center space-y-4">
+                <span className="text-xs font-bold uppercase tracking-widest text-violet-700">
+                  Live Role-Fit Gauge
+                </span>
+
+                {/* Circular Match Gauge */}
+                <div className="relative w-36 h-36 mx-auto flex items-center justify-center">
+                  <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120">
+                    <circle
+                      cx="60"
+                      cy="60"
+                      r="52"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="10"
+                      className={isDark ? 'text-slate-800' : 'text-gray-100'}
+                    />
+                    <circle
+                      cx="60"
+                      cy="60"
+                      r="52"
+                      fill="none"
+                      stroke="url(#roleFitGrad)"
+                      strokeWidth="10"
+                      strokeLinecap="round"
+                      strokeDasharray={326.7}
+                      strokeDashoffset={326.7 - (326.7 * matchScore) / 100}
+                      className="transition-all duration-500 ease-out"
+                    />
+                    <defs>
+                      <linearGradient id="roleFitGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stopColor="#6D28D9" />
+                        <stop offset="100%" stopColor="#10B981" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                  <div className="absolute inset-0 flex flex-col items-center justify-center">
+                    <span className="text-3xl font-black text-violet-700">{matchScore}%</span>
+                    <span className={`text-[10px] font-bold uppercase ${mutedText}`}>CV Match</span>
+                  </div>
                 </div>
+
+                <p className={`text-xs sm:text-sm leading-relaxed ${mutedText}`}>
+                  {matchScore >= 75
+                    ? 'Strong end-to-end match! Surafiel covers your editing, color, motion, and pipeline needs.'
+                    : matchScore > 0
+                    ? 'Solid alignment on selected skills—click below to ask his AI Twin for tailored project examples.'
+                    : 'Select skills on the left to evaluate role alignment.'}
+                </p>
               </div>
 
-              <div className="p-4 sm:p-6 h-[340px] overflow-y-auto space-y-4">
-                {qaMessages.map((msg, idx) => (
-                  <div
-                    key={idx}
-                    className={`flex items-start gap-3 ${
-                      msg.role === 'user' ? 'justify-end' : 'justify-start'
-                    }`}
-                  >
-                    {msg.role === 'assistant' && (
-                      <div className="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0">
-                        <Bot className="w-4 h-4" />
-                      </div>
-                    )}
-                    <div
-                      className={`max-w-[82%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
-                        msg.role === 'user'
-                          ? 'bg-emerald-500 text-slate-950 font-semibold'
-                          : darkMode
-                          ? 'bg-slate-950 border border-slate-800 text-slate-200'
-                          : 'bg-slate-100 text-slate-800'
-                      }`}
-                    >
-                      <p>{msg.text}</p>
-                      {msg.followUps && (
-                        <div className="mt-2.5 pt-2 border-t border-slate-700/40 flex flex-wrap gap-1.5">
-                          {msg.followUps.map((f) => (
-                            <button
-                              key={f}
-                              onClick={() => askInterviewTwin(f)}
-                              className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20"
-                            >
-                              {f} <ChevronRight className="w-3 h-3" />
-                            </button>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                    {msg.role === 'user' && (
-                      <div className="w-8 h-8 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0">
-                        <User className="w-4 h-4" />
-                      </div>
-                    )}
-                  </div>
-                ))}
-                {qaLoading && (
-                  <div className="text-xs font-mono text-emerald-400 animate-pulse">
-                    Surafiel&apos;s AI Twin is answering...
-                  </div>
-                )}
-                <div ref={chatEndRef} />
-              </div>
-
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  askInterviewTwin(qaInput);
-                }}
-                className={`p-4 border-t flex items-center gap-2 ${borderCol}`}
-              >
-                <input
-                  type="text"
-                  value={qaInput}
-                  onChange={(e) => setQaInput(e.target.value)}
-                  placeholder="Ask any interview question about Surafiel..."
-                  className={`flex-1 px-4 py-3 rounded-xl text-sm border focus:outline-none focus:border-emerald-500 ${
-                    darkMode
-                      ? 'bg-slate-950 border-slate-800 text-white placeholder-slate-500'
-                      : 'bg-slate-50 border-slate-200 text-slate-900'
-                  }`}
-                />
+              <div className="space-y-2.5">
                 <button
-                  type="submit"
-                  disabled={qaLoading || !qaInput.trim()}
-                  className="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 disabled:opacity-50 text-slate-950 font-extrabold text-sm inline-flex items-center gap-1.5"
+                  onClick={handleAskAboutSelectedSkills}
+                  className="w-full py-3.5 px-4 rounded-xl bg-violet-700 hover:bg-violet-800 text-white font-semibold text-xs sm:text-sm shadow-md shadow-violet-700/20 flex items-center justify-center gap-2 transition-all hover:-translate-y-0.5"
                 >
-                  <Send className="w-4 h-4" />
-                  <span className="hidden sm:inline">Ask</span>
+                  <Sparkles className="w-4 h-4" />
+                  Ask AI Twin about selected skills
                 </button>
-              </form>
-            </div>
+                <button
+                  onClick={() => scrollToSection('hire')}
+                  className={`w-full py-3 px-4 rounded-xl border font-semibold text-xs sm:text-sm transition-colors ${
+                    isDark
+                      ? 'bg-slate-950 border-slate-800 text-slate-200 hover:bg-slate-800'
+                      : 'bg-gray-50 border-gray-200 text-gray-800 hover:bg-gray-100'
+                  }`}
+                >
+                  Book Interview Directly
+                </button>
+              </div>
+            </GlideReveal>
           </div>
         </div>
       </section>
 
       {/* ====================================================================
-          7. SCROLL-EXPANDING FINAL CTA & DIRECT CONTACT CARD
+          06. INTERACTIVE PROJECT ESTIMATOR & INTERVIEW BOOKING
       ==================================================================== */}
-      <section id="hire-me" ref={ctaRef} className="pb-28 pt-6 px-4 sm:px-6 lg:px-8">
-        <div
-          className="max-w-6xl mx-auto rounded-[2rem] bg-slate-900 border border-slate-800 text-white p-7 sm:p-12 shadow-2xl will-change-transform"
-          style={{ transform: `scale(${ctaScale})` }}
-        >
-          <div className="grid lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-6 space-y-6">
-              <span className="text-xs font-bold uppercase tracking-widest text-emerald-400">
-                Ready for Immediate Impact
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-black tracking-tight">
-                Let&apos;s Elevate Your Visual Brand Together.
-              </h2>
-              <p className="text-sm text-slate-400 leading-relaxed">
-                {PROFILE.education}
-              </p>
+      <section id="hire" className="py-20 sm:py-28 px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto">
+          <GlideReveal className="text-center max-w-2xl mx-auto mb-10">
+            <span className="text-xs font-bold uppercase tracking-widest text-violet-700">
+              06 · Scope &amp; Hire
+            </span>
+            <h2 className="mt-2 text-3xl sm:text-4xl font-black tracking-tight">
+              Interactive Project Estimator &amp; Interview Booking
+            </h2>
+          </GlideReveal>
 
-              <div className="space-y-3">
-                <button
-                  onClick={() => copyText(PROFILE.email, 'email')}
-                  className="w-full flex items-center justify-between p-3.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-emerald-500/50 transition-colors"
-                >
-                  <span className="flex items-center gap-3 text-sm font-medium truncate">
-                    <Mail className="w-4 h-4 text-emerald-400 shrink-0" />
-                    {PROFILE.email}
-                  </span>
-                  {copiedField === 'email' ? (
-                    <Check className="w-4 h-4 text-emerald-400" />
-                  ) : (
-                    <Copy className="w-4 h-4 text-slate-400" />
-                  )}
-                </button>
+          <div className="grid lg:grid-cols-12 gap-6 items-start">
+            {/* Project Scope Estimator */}
+            <GlideReveal className={`lg:col-span-6 rounded-3xl border p-6 sm:p-8 space-y-6 ${cardSurface}`}>
+              <div>
+                <h3 className="text-lg font-extrabold flex items-center gap-2">
+                  <Wand2 className="w-5 h-5 text-violet-700" />
+                  Instant Turnaround &amp; Deliverables Estimator
+                </h3>
+                <p className={`text-xs mt-1 ${mutedText}`}>
+                  Configure your project scope to preview estimated turnaround and deliverables.
+                </p>
+              </div>
 
-                <button
-                  onClick={() => copyText(PROFILE.phone, 'phone')}
-                  className="w-full flex items-center justify-between p-3.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-emerald-500/50 transition-colors"
-                >
-                  <span className="flex items-center gap-3 text-sm font-medium">
-                    <Phone className="w-4 h-4 text-emerald-400 shrink-0" />
-                    {PROFILE.phone}
-                  </span>
-                  {copiedField === 'phone' ? (
-                    <Check className="w-4 h-4 text-emerald-400" />
-                  ) : (
-                    <Copy className="w-4 h-4 text-slate-400" />
-                  )}
-                </button>
-
-                <div className="flex items-center gap-3 p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 text-sm text-slate-300">
-                  <MapPin className="w-4 h-4 text-emerald-400 shrink-0" />
-                  {PROFILE.location}
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-violet-700 mb-2">
+                  1. Project Type
+                </p>
+                <div className="grid grid-cols-3 gap-2">
+                  {[
+                    { id: 'social', label: 'Social Reels' },
+                    { id: 'commercial', label: 'Commercial' },
+                    { id: 'campaign', label: 'Full Campaign' },
+                  ].map((opt) => (
+                    <button
+                      key={opt.id}
+                      onClick={() => setEstType(opt.id)}
+                      className={`py-2.5 px-3 rounded-xl text-xs font-semibold border transition-colors ${
+                        estType === opt.id
+                          ? 'bg-violet-700 text-white border-violet-700'
+                          : isDark
+                          ? 'bg-slate-800 border-slate-700 text-slate-300'
+                          : 'bg-gray-50 border-gray-200 text-gray-700 hover:bg-gray-100'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
                 </div>
               </div>
-            </div>
 
-            <div className="lg:col-span-6">
-              {interviewSent ? (
-                <div className="p-8 rounded-2xl bg-slate-950 border border-emerald-500/40 text-center space-y-3">
-                  <CheckCircle2 className="w-12 h-12 text-emerald-400 mx-auto" />
-                  <h3 className="text-2xl font-extrabold">Interview Brief Received!</h3>
-                  <p className="text-sm text-slate-400">
-                    Thanks, {interviewForm.name}. Surafiel will reply to{' '}
-                    <span className="text-emerald-400">{interviewForm.email}</span> shortly.
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-violet-700 mb-2">
+                  2. Turnaround Speed
+                </p>
+                <div className="grid grid-cols-2 gap-2">
+                  {[
+                    { id: 'standard', label: 'Standard Studio Pace' },
+                    { id: 'rush', label: 'Priority Rush Delivery' },
+                  ].map((opt) => (
+                    <button
+                      key={opt.id}
+                      onClick={() => setEstSpeed(opt.id)}
+                      className={`py-2.5 px-3 rounded-xl text-xs font-semibold border transition-colors ${
+                        estSpeed === opt.id
+                          ? 'bg-violet-700 text-white border-violet-700'
+                          : isDark
+                          ? 'bg-slate-800 border-slate-700 text-slate-300'
+                          : 'bg-gray-50 border-gray-200 text-gray-700 hover:bg-gray-100'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-violet-700 mb-2">
+                  3. Post-Production Add-Ons
+                </p>
+                <div className="space-y-2">
+                  {[
+                    { key: 'color', label: 'DaVinci Resolve Studio Color Grade & LUT' },
+                    { key: 'motion3d', label: 'After Effects 3D Motion Graphics' },
+                    { key: 'aiPreProd', label: 'AI-Accelerated Pre-Prod (-40% Time)' },
+                  ].map((addon) => (
+                    <label
+                      key={addon.key}
+                      className={`flex items-center justify-between p-3 rounded-xl border cursor-pointer text-xs sm:text-sm font-semibold ${
+                        estAddons[addon.key]
+                          ? isDark
+                            ? 'border-violet-500/60 bg-violet-950/30'
+                            : 'border-violet-300 bg-violet-50/70'
+                          : isDark
+                          ? 'border-slate-800 bg-slate-950/60'
+                          : 'border-gray-200 bg-gray-50'
+                      }`}
+                    >
+                      <span>{addon.label}</span>
+                      <input
+                        type="checkbox"
+                        checked={estAddons[addon.key]}
+                        onChange={() =>
+                          setEstAddons((prev) => ({ ...prev, [addon.key]: !prev[addon.key] }))
+                        }
+                        className="w-4 h-4 accent-violet-700 rounded"
+                      />
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              <div
+                className={`rounded-2xl p-4 border ${
+                  isDark
+                    ? 'bg-slate-950 border-violet-500/40'
+                    : 'bg-violet-50/80 border-violet-200'
+                }`}
+              >
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-xs font-bold uppercase tracking-wider text-violet-700 flex items-center gap-1.5">
+                    <Clock className="w-3.5 h-3.5" /> Estimated Turnaround
+                  </span>
+                  <span className="text-xl font-black text-violet-700">
+                    ~{estimatorSummary.days} {estimatorSummary.days === 1 ? 'Day' : 'Days'}
+                  </span>
+                </div>
+                <ul className="space-y-1">
+                  {estimatorSummary.deliverables.map((d) => (
+                    <li key={d} className="text-xs flex items-center gap-1.5 font-medium">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                      <span>{d}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </GlideReveal>
+
+            {/* Book Interview / Send Brief Form */}
+            <GlideReveal
+              delay={100}
+              className={`lg:col-span-6 rounded-3xl border p-6 sm:p-8 space-y-6 ${cardSurface}`}
+            >
+              <div className="flex flex-wrap gap-2">
+                <button
+                  onClick={() => copyToClipboard(PROFILE.email, 'email')}
+                  className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-semibold ${
+                    isDark ? 'bg-slate-950 border-slate-800' : 'bg-gray-50 border-gray-200'
+                  }`}
+                >
+                  <Mail className="w-3.5 h-3.5 text-violet-700" />
+                  {PROFILE.email}
+                  {copiedField === 'email' ? (
+                    <Check className="w-3.5 h-3.5 text-emerald-500" />
+                  ) : (
+                    <Copy className="w-3.5 h-3.5 opacity-60" />
+                  )}
+                </button>
+                <button
+                  onClick={() => copyToClipboard(PROFILE.phone, 'phone')}
+                  className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-semibold ${
+                    isDark ? 'bg-slate-950 border-slate-800' : 'bg-gray-50 border-gray-200'
+                  }`}
+                >
+                  <Phone className="w-3.5 h-3.5 text-violet-700" />
+                  {PROFILE.phone}
+                  {copiedField === 'phone' ? (
+                    <Check className="w-3.5 h-3.5 text-emerald-500" />
+                  ) : (
+                    <Copy className="w-3.5 h-3.5 opacity-60" />
+                  )}
+                </button>
+              </div>
+
+              {formSubmitted ? (
+                <div className="p-8 rounded-2xl border border-violet-300 bg-violet-50/70 text-center space-y-3 text-gray-900">
+                  <CheckCircle2 className="w-12 h-12 text-violet-700 mx-auto" />
+                  <h3 className="text-2xl font-extrabold">Brief &amp; Interview Sent!</h3>
+                  <p className="text-sm text-gray-600">
+                    Thanks, {contactForm.name}. Surafiel will follow up at{' '}
+                    <strong className="text-violet-700">{contactForm.email}</strong> shortly.
                   </p>
                   <button
                     onClick={() => {
-                      setInterviewSent(false);
-                      setInterviewForm({ name: '', company: '', email: '', message: '' });
+                      setFormSubmitted(false);
+                      setContactForm({ name: '', company: '', email: '', message: '' });
                     }}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-800 text-xs font-bold hover:bg-slate-700"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-gray-200 text-xs font-bold hover:bg-gray-50"
                   >
                     <RefreshCw className="w-3.5 h-3.5" /> Send Another Brief
                   </button>
@@ -1561,191 +2401,452 @@ Answer the hiring manager's question concisely (2-4 crisp sentences), confidentl
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
-                    if (!interviewForm.name || !interviewForm.email) return;
-                    setInterviewSent(true);
+                    if (!contactForm.name || !contactForm.email) return;
+                    setFormSubmitted(true);
                   }}
                   className="space-y-3.5"
                 >
-                  <h3 className="text-lg font-extrabold">Schedule an Interview / Send Brief</h3>
+                  <h3 className="text-lg font-extrabold flex items-center gap-2">
+                    <Calendar className="w-5 h-5 text-violet-700" />
+                    Book an Interview / Send Brief
+                  </h3>
                   <div className="grid sm:grid-cols-2 gap-3.5">
                     <input
                       type="text"
                       required
                       placeholder="Your Name *"
-                      value={interviewForm.name}
-                      onChange={(e) =>
-                        setInterviewForm({ ...interviewForm, name: e.target.value })
-                      }
-                      className="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm focus:outline-none focus:border-emerald-500"
+                      value={contactForm.name}
+                      onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
+                      className={`w-full px-4 py-3 rounded-xl text-sm border focus:outline-none focus:border-violet-600 ${
+                        isDark
+                          ? 'bg-slate-950 border-slate-800 text-white'
+                          : 'bg-gray-50 border-gray-200 text-gray-900'
+                      }`}
                     />
                     <input
                       type="text"
                       placeholder="Company / Studio"
-                      value={interviewForm.company}
-                      onChange={(e) =>
-                        setInterviewForm({ ...interviewForm, company: e.target.value })
-                      }
-                      className="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm focus:outline-none focus:border-emerald-500"
+                      value={contactForm.company}
+                      onChange={(e) => setContactForm({ ...contactForm, company: e.target.value })}
+                      className={`w-full px-4 py-3 rounded-xl text-sm border focus:outline-none focus:border-violet-600 ${
+                        isDark
+                          ? 'bg-slate-950 border-slate-800 text-white'
+                          : 'bg-gray-50 border-gray-200 text-gray-900'
+                      }`}
                     />
                   </div>
                   <input
                     type="email"
                     required
                     placeholder="Work Email *"
-                    value={interviewForm.email}
-                    onChange={(e) =>
-                      setInterviewForm({ ...interviewForm, email: e.target.value })
-                    }
-                    className="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm focus:outline-none focus:border-emerald-500"
+                    value={contactForm.email}
+                    onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
+                    className={`w-full px-4 py-3 rounded-xl text-sm border focus:outline-none focus:border-violet-600 ${
+                      isDark
+                        ? 'bg-slate-950 border-slate-800 text-white'
+                        : 'bg-gray-50 border-gray-200 text-gray-900'
+                    }`}
                   />
                   <textarea
-                    rows={3}
-                    placeholder="Role details, test edit link, or preferred interview slot..."
-                    value={interviewForm.message}
-                    onChange={(e) =>
-                      setInterviewForm({ ...interviewForm, message: e.target.value })
-                    }
-                    className="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm focus:outline-none focus:border-emerald-500"
+                    rows={4}
+                    placeholder="Share role details, test edit link, or preferred interview time..."
+                    value={contactForm.message}
+                    onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
+                    className={`w-full px-4 py-3 rounded-xl text-sm border focus:outline-none focus:border-violet-600 ${
+                      isDark
+                        ? 'bg-slate-950 border-slate-800 text-white'
+                        : 'bg-gray-50 border-gray-200 text-gray-900'
+                    }`}
                   />
                   <button
                     type="submit"
-                    className="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 transition-colors"
+                    className="w-full py-3.5 rounded-xl bg-violet-700 hover:bg-violet-800 text-white font-semibold text-sm shadow-sm flex items-center justify-center gap-2 transition-colors"
                   >
-                    Schedule Interview with Surafiel
+                    Send Interview Request
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </form>
               )}
-            </div>
+
+              <div className={`pt-2 flex items-center gap-2 text-xs ${mutedText}`}>
+                <MapPin className="w-3.5 h-3.5 text-violet-700 shrink-0" />
+                <span>
+                  {PROFILE.location} • {PROFILE.education}
+                </span>
+              </div>
+            </GlideReveal>
           </div>
         </div>
       </section>
 
       {/* ====================================================================
-          PERSISTENT CINEMA NLE PLAYHEAD HUD (BOTTOM EDGE)
+          PERSISTENT, SECTION-AWARE FLOATING AI INTERVIEW TWIN WIDGET
+          Positioned cleanly ABOVE the bottom NLE scrubber (bottom-20 sm:bottom-24)
       ==================================================================== */}
-      <div
-        className={`fixed bottom-0 inset-x-0 z-40 border-t backdrop-blur-xl px-4 py-2 ${
-          darkMode ? 'bg-[#06090F]/85 border-slate-800' : 'bg-white/90 border-slate-200'
-        }`}
-      >
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4 text-[11px] font-mono">
-          <div className="flex items-center gap-2.5 shrink-0">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="font-bold text-emerald-400">{formatSMPTE(pageProgress)}</span>
-            <span className={`hidden sm:inline ${muted}`}>| {scrollState.activeChapter}</span>
-          </div>
-
-          {/* Live Scrubbing Playhead Bar */}
-          <div className="flex-1 h-1.5 rounded-full bg-slate-800 overflow-hidden max-w-md">
+      <div className="fixed bottom-20 sm:bottom-24 right-4 sm:right-6 z-50 flex flex-col items-end">
+        {aiOpen ? (
+          <div
+            className={`w-[calc(100vw-2rem)] sm:w-[400px] h-[520px] max-h-[72vh] rounded-3xl border backdrop-blur-xl shadow-2xl flex flex-col overflow-hidden transition-all ${
+              isDark
+                ? 'bg-slate-900/95 border-slate-700 text-slate-100'
+                : 'bg-white/95 border-gray-200/90 text-gray-900'
+            }`}
+          >
+            {/* Floating Chat Header */}
             <div
-              className="h-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-amber-400"
-              style={{ width: `${Math.round(pageProgress * 100)}%` }}
-            />
-          </div>
+              className={`px-4 py-3.5 border-b flex items-center justify-between gap-2 shrink-0 ${subtleBorder}`}
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="relative w-9 h-9 rounded-full bg-violet-700 text-white flex items-center justify-center shrink-0 shadow-sm">
+                  <Bot className="w-5 h-5" />
+                  <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-white dark:border-slate-900 animate-pulse" />
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <h3 className="text-sm font-extrabold truncate">Surafiel&apos;s AI Twin</h3>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-violet-700 dark:text-violet-400">
+                      <Sparkles className="w-2.5 h-2.5" /> Powered by Gemini AI
+                    </span>
+                  </div>
+                </div>
+              </div>
 
-          <div className="hidden md:flex items-center gap-1.5 text-slate-400 shrink-0">
-            <Activity className="w-3.5 h-3.5 text-emerald-400" />
-            <span>VEL: {Math.abs(velocity).toFixed(1)}</span>
+              <div className="flex items-center gap-1 shrink-0">
+                <button
+                  onClick={handleResetChat}
+                  title="Reset Chat"
+                  aria-label="Reset Chat"
+                  className={`p-1.5 rounded-full transition-colors ${
+                    isDark ? 'hover:bg-slate-800 text-slate-400' : 'hover:bg-gray-100 text-gray-500'
+                  }`}
+                >
+                  <RefreshCw className="w-4 h-4" />
+                </button>
+                <button
+                  onClick={() => setAiOpen(false)}
+                  title="Minimize AI Twin"
+                  aria-label="Minimize AI Twin"
+                  className={`p-1.5 rounded-full transition-colors ${
+                    isDark ? 'hover:bg-slate-800 text-slate-300' : 'hover:bg-gray-100 text-gray-600'
+                  }`}
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            {/* Section-Aware Quick Prompt Chips */}
+            <div className={`px-3.5 py-2.5 border-b shrink-0 ${subtleBorder}`}>
+              <div className="flex items-center justify-between mb-1.5">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-violet-700">
+                  {SECTION_AI_CONTEXT[activeSection]?.badge || 'Ask AI Twin'}
+                </span>
+                <span className={`text-[10px] ${mutedText}`}>Section-aware</span>
+              </div>
+              <div className="flex gap-1.5 overflow-x-auto pb-1">
+                {(
+                  SECTION_AI_CONTEXT[activeSection]?.prompts || SECTION_AI_CONTEXT.hero.prompts
+                ).map((chip) => (
+                  <button
+                    key={chip}
+                    onClick={() => handleAskQuestion(chip)}
+                    disabled={isAiThinking}
+                    className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border whitespace-nowrap transition-colors disabled:opacity-50 ${
+                      isDark
+                        ? 'bg-slate-800 border-slate-700 text-slate-200 hover:border-violet-500'
+                        : 'bg-gray-50 border-gray-200 text-gray-700 hover:border-violet-400 hover:text-violet-700'
+                    }`}
+                  >
+                    {chip}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Internal-Only Scrollable Message Feed */}
+            <div
+              ref={chatContainerRef}
+              className="flex-1 overflow-y-auto p-3.5 space-y-3.5 scroll-smooth"
+            >
+              {qaMessages.map((msg, idx) => (
+                <div
+                  key={idx}
+                  className={`flex items-end gap-2 ${
+                    msg.role === 'user' ? 'justify-end' : 'justify-start'
+                  }`}
+                >
+                  {msg.role === 'assistant' && (
+                    <div className="w-7 h-7 rounded-full bg-violet-100 text-violet-700 flex items-center justify-center shrink-0">
+                      <Bot className="w-3.5 h-3.5" />
+                    </div>
+                  )}
+                  <div
+                    className={`max-w-[82%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed ${
+                      msg.role === 'user'
+                        ? 'bg-violet-700 text-white font-medium rounded-br-sm'
+                        : isDark
+                        ? 'bg-slate-800 text-slate-200 rounded-bl-sm'
+                        : 'bg-gray-100 text-gray-800 rounded-bl-sm'
+                    }`}
+                  >
+                    <p>{msg.text}</p>
+                    {msg.followUps && (
+                      <div className="mt-2 pt-2 border-t border-gray-300/30 flex flex-wrap gap-1.5">
+                        {msg.followUps.map((f) => (
+                          <button
+                            key={f}
+                            onClick={() => handleAskQuestion(f)}
+                            disabled={isAiThinking}
+                            className="inline-flex items-center gap-0.5 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-violet-700/10 text-violet-700 dark:text-violet-300 hover:bg-violet-700/20"
+                          >
+                            {f} <ChevronRight className="w-2.5 h-2.5" />
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                    {msg.time && (
+                      <span
+                        className={`block mt-1 text-[9px] text-right ${
+                          msg.role === 'user' ? 'text-violet-200' : mutedText
+                        }`}
+                      >
+                        {msg.time}
+                      </span>
+                    )}
+                  </div>
+                  {msg.role === 'user' && (
+                    <div className="w-7 h-7 rounded-full bg-gray-200 text-gray-700 flex items-center justify-center shrink-0">
+                      <User className="w-3.5 h-3.5" />
+                    </div>
+                  )}
+                </div>
+              ))}
+
+              {isAiThinking && (
+                <div className="flex items-end gap-2 justify-start">
+                  <div className="w-7 h-7 rounded-full bg-violet-100 text-violet-700 flex items-center justify-center shrink-0">
+                    <Bot className="w-3.5 h-3.5" />
+                  </div>
+                  <div
+                    className={`rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-xs flex items-center gap-1.5 ${
+                      isDark ? 'bg-slate-800 text-slate-300' : 'bg-gray-100 text-gray-600'
+                    }`}
+                  >
+                    <span>Thinking</span>
+                    <span className="inline-flex gap-0.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-violet-600 animate-bounce" />
+                      <span
+                        className="w-1.5 h-1.5 rounded-full bg-violet-600 animate-bounce"
+                        style={{ animationDelay: '150ms' }}
+                      />
+                      <span
+                        className="w-1.5 h-1.5 rounded-full bg-violet-600 animate-bounce"
+                        style={{ animationDelay: '300ms' }}
+                      />
+                    </span>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Chat Input Bar */}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                handleAskQuestion(qaInput);
+              }}
+              className={`p-3 border-t flex items-center gap-2 shrink-0 ${subtleBorder}`}
+            >
+              <input
+                type="text"
+                value={qaInput}
+                onChange={(e) => setQaInput(e.target.value)}
+                placeholder="Ask Surafiel's AI Twin..."
+                className={`flex-1 px-3.5 py-2 rounded-xl text-xs sm:text-sm border focus:outline-none focus:border-violet-600 ${
+                  isDark
+                    ? 'bg-slate-950 border-slate-700 text-white placeholder-slate-500'
+                    : 'bg-gray-50 border-gray-200 text-gray-900 placeholder-gray-400'
+                }`}
+              />
+              <button
+                type="submit"
+                disabled={!qaInput.trim() || isAiThinking}
+                className="p-2.5 rounded-xl bg-violet-700 hover:bg-violet-800 disabled:opacity-50 text-white transition-colors"
+                aria-label="Send message"
+              >
+                <Send className="w-4 h-4" />
+              </button>
+            </form>
           </div>
-        </div>
+        ) : (
+          <div className="flex flex-col items-end gap-2">
+            {/* Subtle Section-Aware Tooltip Pill */}
+            <div
+              className={`hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-[11px] font-semibold shadow-md backdrop-blur-md ${
+                isDark
+                  ? 'bg-slate-900/90 border-slate-700 text-slate-200'
+                  : 'bg-white/95 border-gray-200/90 text-gray-700'
+              }`}
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+              {SECTION_AI_CONTEXT[activeSection]?.badge || 'Ask AI Twin'}
+            </div>
+
+            {/* Floating Royal-Purple FAB */}
+            <button
+              onClick={() => setAiOpen(true)}
+              className="group inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-violet-700 hover:bg-violet-800 text-white font-bold text-xs sm:text-sm shadow-xl shadow-violet-700/30 transition-all hover:-translate-y-0.5"
+              aria-label="Open Surafiel's AI Interview Twin"
+            >
+              <span className="relative flex items-center justify-center">
+                <Sparkles className="w-4 h-4" />
+                <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-violet-700 animate-pulse" />
+              </span>
+              <span>Ask AI Twin</span>
+            </button>
+          </div>
+        )}
       </div>
 
       {/* ====================================================================
-          SHOWREEL MODAL
+          SAFE SHOWREEL LIGHTBOX MODAL (YOUTUBE ERROR 153 FIXED + FALLBACK)
       ==================================================================== */}
       {showreelOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setShowreelOpen(false)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-3xl rounded-3xl bg-slate-900 border border-slate-700 text-white overflow-hidden shadow-2xl"
+            className="w-full max-w-4xl rounded-3xl bg-slate-950 border border-slate-800 text-white overflow-hidden shadow-2xl"
           >
-            <div className="p-5 border-b border-slate-800 flex items-center justify-between">
+            <div className="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Film className="w-5 h-5 text-emerald-400" />
-                <span className="font-extrabold">Surafiel Ganamo — 2026 Studio Showreel</span>
+                <Film className="w-5 h-5 text-violet-400" />
+                <span className="font-bold text-sm sm:text-base">
+                  Surafiel Ganamo — 2026 Studio Showreel
+                </span>
               </div>
               <button
                 onClick={() => setShowreelOpen(false)}
-                className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700"
+                className="p-1.5 rounded-full bg-slate-800 hover:bg-slate-700"
+                aria-label="Close Showreel"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="aspect-video bg-gradient-to-br from-slate-950 via-emerald-950 to-slate-950 flex flex-col items-center justify-center p-8 text-center">
-              <Sparkles className="w-10 h-10 text-emerald-400 mb-3" />
-              <h3 className="text-xl sm:text-2xl font-black">
-                Ambalay Maps 3D • DaVinci Resolve HDR • Creator Reels
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-400 max-w-md mt-2">
-                Replace this preview frame with your YouTube, Vimeo, or Google Drive showreel
-                embed URL to stream your master 4K cut directly.
-              </p>
+
+            <div className="relative w-full aspect-video bg-black">
+              <iframe
+                src={`${SHOWREEL_VIDEO_URL}?autoplay=1&rel=0`}
+                title="Surafiel Ganamo Studio Showreel"
+                className="w-full h-full"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+              />
+            </div>
+            <div className="p-4 border-t border-slate-800 flex items-center justify-end">
+              <a
+                href={SHOWREEL_WATCH_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-violet-700 hover:bg-violet-800 text-white text-xs font-semibold transition-colors"
+              >
+                Watch on YouTube <ArrowRight className="w-3.5 h-3.5" />
+              </a>
             </div>
           </div>
         </div>
       )}
 
       {/* ====================================================================
-          PROJECT BREAKDOWN LIGHTBOX MODAL
+          SAFE PROJECT BREAKDOWN MODAL (STRICT OPTIONAL CHAINING)
       ==================================================================== */}
-      {selectedProject && (
+      {activeProject && (
         <div
-          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
-          onClick={() => setSelectedProject(null)}
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+          onClick={() => setActiveProject(null)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl rounded-3xl bg-slate-900 border border-slate-700 text-white overflow-hidden shadow-2xl"
+            className={`w-full max-w-3xl rounded-3xl border overflow-hidden shadow-2xl my-auto ${
+              isDark
+                ? 'bg-slate-900 border-slate-800 text-white'
+                : 'bg-white border-gray-200 text-gray-900'
+            }`}
           >
-            <div
-              className={`p-6 bg-gradient-to-br ${selectedProject.gradient} flex items-start justify-between gap-4`}
-            >
+            <div className="p-5 border-b border-gray-200/20 flex items-start justify-between gap-4">
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-emerald-300">
-                  {selectedProject.category} • {selectedProject.duration}
+                <span className="text-xs font-bold uppercase tracking-wider text-violet-600">
+                  {activeProject?.category} • {activeProject?.duration}
+                  {activeProject?.isShort ? ' • 9:16 SHORT' : ''}
                 </span>
-                <h3 className="text-2xl font-extrabold mt-1">{selectedProject.title}</h3>
+                <h3 className="text-xl sm:text-2xl font-extrabold mt-0.5">
+                  {activeProject?.title}
+                </h3>
               </div>
               <button
-                onClick={() => setSelectedProject(null)}
-                className="p-2 rounded-xl bg-black/40 hover:bg-black/60"
+                onClick={() => setActiveProject(null)}
+                className={`p-2 rounded-full ${
+                  isDark ? 'bg-slate-800 hover:bg-slate-700' : 'bg-gray-100 hover:bg-gray-200'
+                }`}
+                aria-label="Close Project Modal"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="p-6 space-y-5">
-              <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                  Challenge
-                </h4>
-                <p className="text-sm text-slate-200 mt-1">{selectedProject.challenge}</p>
+
+            {activeProject?.videoUrl && (
+              <div className="w-full bg-black flex items-center justify-center">
+                <div
+                  className={
+                    activeProject?.isShort
+                      ? 'relative aspect-[9/16] max-h-[70vh] w-auto'
+                      : 'relative w-full aspect-video'
+                  }
+                >
+                  <iframe
+                    src={`${activeProject?.videoUrl}?autoplay=1&rel=0`}
+                    title={activeProject?.title || 'Project Video'}
+                    className="w-full h-full"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                  />
+                </div>
               </div>
+            )}
+
+            <div className="p-6 space-y-4">
+              <p className={`text-sm leading-relaxed ${mutedText}`}>{activeProject?.brief}</p>
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                  Workflow
+                <h4 className="text-xs font-bold uppercase tracking-wider text-violet-700 mb-2">
+                  Key Results
                 </h4>
-                <p className="text-sm text-slate-200 mt-1">{selectedProject.workflow}</p>
-              </div>
-              <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
-                  Impact &amp; Results
-                </h4>
-                <ul className="space-y-2">
-                  {selectedProject.impact.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2 text-sm text-emerald-400 font-semibold"
-                    >
-                      <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
+                <ul className="space-y-1.5">
+                  {activeProject?.results?.map((item) => (
+                    <li key={item} className="flex items-start gap-2 text-sm font-medium">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
+              {activeProject?.watchUrl && (
+                <div className={`pt-4 border-t flex justify-end ${subtleBorder}`}>
+                  <a
+                    href={activeProject?.watchUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-violet-700 hover:bg-violet-800 text-white text-xs font-semibold transition-colors"
+                  >
+                    Watch on YouTube <ArrowRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              )}
             </div>
           </div>
         </div>
