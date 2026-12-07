@@ -106,6 +106,7 @@ const SHOWCASE_PROJECTS = [
     title: 'Ambalay Maps — 3D Navigation & Logistics Motion Campaign',
     category: '3D & Motion Graphics',
     duration: '01:15',
+    videoUrl: 'https://youtu.be/5de-l__Nbmo',
     gradient: 'from-emerald-950 via-teal-900 to-slate-950',
     accent: 'text-emerald-400',
     tools: ['After Effects', 'DaVinci Resolve', '3D Motion Graphics'],
@@ -316,7 +317,7 @@ function getLocalCvAnswer(question) {
 
 export default function App() {
   // Theme & Navigation
-  const [darkMode, setDarkMode] = useState(true);
+  const [darkMode, setDarkMode] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Scroll Choreography State (driven by requestAnimationFrame)
@@ -783,14 +784,14 @@ Answer the hiring manager's question concisely (2-4 crisp sentences), confidentl
             </button>
           </div>
 
-          {/* Centerpiece 3D-Tilting Showreel Preview + Multi-Depth Parallax Badges */}
-          <div className="relative max-w-4xl mx-auto mt-12">
-            <div
-              onClick={() => setShowreelOpen(true)}
-              className="cursor-pointer rounded-3xl border border-slate-700/80 bg-slate-900/90 p-3 sm:p-4 shadow-2xl will-change-transform"
-              style={{
-                transform: `perspective(1200px) rotateX(${heroCardTilt}deg) scale(${heroCardScale})`,
-              }}
+         {/* Centerpiece 3D-Tilting Showreel Preview + Multi-Depth Parallax Badges */}
+<div className="relative">
+  <div
+    onClick={() => setShowreelOpen(true)}
+    className="cursor-pointer rounded-3xl border border-slate-700/80 bg-slate-900/90 p-3 sm:p-4 shadow-2xl will-change-transform"
+    style={{
+      transform: `perspective(1200px) rotateX(${heroCardTilt}deg) scale(${heroCardScale})`,
+    }}
             >
               <div className="relative aspect-video rounded-2xl overflow-hidden bg-gradient-to-br from-slate-950 via-emerald-950/90 to-cyan-950 flex flex-col justify-between p-5 sm:p-7">
                 <div className="flex items-center justify-between text-[11px] font-mono text-emerald-300">
