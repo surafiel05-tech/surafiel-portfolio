@@ -32,460 +32,536 @@ import {
 } from 'lucide-react';
 
 // ============================================================================
-// EDITABLE VIDEO & PROFILE CONFIGURATION — SURAFIEL GEJETE GANAMO
-// Replace "dQw4w9WgXcQ" with your real unlisted YouTube video IDs.
-// Always keep the "https://www.youtube.com/embed/" prefix for iframe playback.
+// CORE PORTFOLIO DATA & VERIFIED LINKS
 // ============================================================================
+
+const PROFILE = {
+  name: 'Surafiel Gejete Ganamo',
+  role: 'Video Editor, Colorist & 3D Motion Designer',
+  location: 'Addis Ababa, Ethiopia (UTC+3)',
+  email: 'surafielgejete05@gmail.com',
+  phone: '+251926427302',
+  education: "BSc Electrical Engineering, AASTU (Expected '27)",
+  summary:
+    'a Video Editor, Colorist & 3D Motion Designer with 4+ years of experience crafting commercial spots, DaVinci Resolve color grades, 3D motion promos, and AI-accelerated visual stories.',
+};
 
 const SHOWREEL_VIDEO_URL = 'https://www.youtube.com/embed/5de-l__Nbmo';
 const SHOWREEL_WATCH_URL = 'https://youtu.be/5de-l__Nbmo';
 
-const PROFILE = {
-  name: 'Surafiel Gejete Ganamo',
-  shortName: 'Surafiel',
-  title: 'Video Editor, Colorist & 3D Motion Graphics Designer',
-  location: 'Addis Ababa, Ethiopia',
-  email: 'surafielgejete05@gmail.com',
-  phone: '+251926427302',
-  education:
-    "BSc in Electrical Engineering (Expected '27) — Addis Ababa Science and Technology University (AASTU)",
-  summary:
-    'With 4+ years of hands-on multimedia production experience, I transform raw footage into high-retention visual stories—combining DaVinci Resolve Studio color science, 3D motion graphics, and AI-driven workflows that cut pre-production by 40%+.',
-};
-
 const TIMELINE_SECTIONS = [
-  { id: 'hero', code: '01', label: 'Reel', tc: '00:00:00:00' },
-  { id: 'journey', code: '02', label: 'Journey', tc: '00:00:24:00' },
-  { id: 'color-lab', code: '03', label: 'Color Lab', tc: '00:00:48:00' },
-  { id: 'showcase', code: '04', label: 'Showcase', tc: '00:01:12:00' },
-  { id: 'role-fit', code: '05', label: 'Role-Fit', tc: '00:01:36:00' },
-  { id: 'hire', code: '06', label: 'Hire', tc: '00:02:00:00' },
+  { id: 'hero', code: '01', label: 'Showreel' },
+  { id: 'clients', code: '02', label: 'Clients' },
+  { id: 'journey', code: '03', label: 'Journey' },
+  { id: 'color-lab', code: '04', label: 'Color Lab' },
+  { id: 'showcase', code: '05', label: 'Showcase' },
+  { id: 'role-fit', code: '06', label: 'Role Fit' },
+  { id: 'hire', code: '07', label: 'Hire' },
 ];
 
-const SECTION_AI_CONTEXT = {
-  hero: {
-    badge: 'Ask about Showreel',
-    prompts: [
-      "What's in your 2026 showreel?",
-      'Tell me about AmbaLay Maps 3D',
-      'What is your availability & turnaround?',
-    ],
+const COLLABORATORS = [
+  {
+    id: 'yonas-moh',
+    name: 'Yonas Moh',
+    role: 'High-Retention YouTube & Shorts Editing',
+    summary: 'Long-form storytelling, 9:16 Reels/Shorts hooks & kinetic captions for 579K+ subscribers',
+    badge: 'Creator & Educator',
+    badgeStyle: 'bg-amber-100 text-amber-800',
+    imageUrl: 'https://i.ytimg.com/vi/Z-octK4qABs/hqdefault.jpg',
+    fallbackUrl: 'https://www.google.com/s2/favicons?domain=khilx.academy&sz=128',
+    initials: 'YM',
+    accentBg: 'from-amber-500 to-orange-600',
+    profileUrl: 'https://www.youtube.com/@yonasmoh',
+    aiPrompt: 'What kind of videos did you edit for Yonas Moh?',
   },
-  clients: {
-    badge: 'Ask about Collaborations',
-    prompts: [
-      'What did you edit for Yonas Moh?',
-      'Tell me about Arif Studios Production',
-      'What did you create for Janderebaw Media?',
-    ],
+  {
+    id: 'arif-studios',
+    name: 'Arif Studios Production',
+    role: 'Commercial Post-Production & Color Grading',
+    summary: 'DaVinci Resolve Studio color grading, broadcast audio mixing & campaign delivery',
+    badge: 'Production House',
+    badgeStyle: 'bg-emerald-100 text-emerald-800',
+    customLogo: 'arif-studios',
+    initials: 'AS',
+    accentBg: 'from-indigo-700 to-violet-900',
+    profileUrl: 'https://arifstudios.cloud',
+    aiPrompt: 'Tell me about your work with Arif Studios Production.',
   },
-  journey: {
-    badge: 'Ask about Journey',
-    prompts: [
-      'Why hire an Electrical Engineering student?',
-      'How did you build 4+ years of editing experience?',
-      'How do you handle tight studio deadlines?',
-    ],
+  {
+    id: 'ambalay-maps',
+    name: 'AmbaLay Maps',
+    role: '3D Motion Graphics & Promo Direction',
+    summary: '3D landmark navigation animations & real-time logistics tracking promos',
+    badge: 'Mapping & Tech Platform',
+    badgeStyle: 'bg-violet-100 text-violet-800',
+    imageUrl: 'https://i.ytimg.com/vi/5de-l__Nbmo/hqdefault.jpg',
+    fallbackUrl: 'https://i.ytimg.com/vi/1XGS6LSpyno/hqdefault.jpg',
+    initials: 'AM',
+    accentBg: 'from-violet-600 to-indigo-700',
+    profileUrl: 'https://launch.et/product/ambalay-maps',
+    aiPrompt: 'Tell me about the 3D motion graphics promo you built for AmbaLay Maps.',
   },
-  'color-lab': {
-    badge: 'Ask about Color Lab',
-    prompts: [
-      'Walk me through your DaVinci Resolve node tree',
-      'Do you create custom brand LUTs & HDR deliveries?',
-      'How do you grade RAW LOG skin tones?',
-    ],
+  {
+    id: 'janderebaw-media',
+    name: 'Janderebaw Media',
+    role: 'Visual Storytelling & Media Post-Production',
+    summary: 'Broadcast-ready pacing, motion packages & social cutdowns for 380K+ subscribers',
+    badge: 'Digital Media Network',
+    badgeStyle: 'bg-fuchsia-100 text-fuchsia-800',
+    imageUrl: 'https://i.ytimg.com/vi/cuUCqkAbByY/hqdefault.jpg',
+    fallbackUrl: 'https://i.ytimg.com/vi/MAhmkNu2X0g/hqdefault.jpg',
+    initials: 'JM',
+    accentBg: 'from-fuchsia-600 to-purple-700',
+    profileUrl: 'https://www.youtube.com/@janderebaw_media',
+    aiPrompt: 'What did you create for Janderebaw Media?',
   },
-  showcase: {
-    badge: 'Ask about AmbaLay Maps',
-    prompts: [
-      'Tell me about AmbaLay Maps 3D',
-      'How do you edit high-retention 9:16 Shorts?',
-      'Walk me through your Commercial Color Reel',
-    ],
-  },
-  arsenal: {
-    badge: 'Ask about Tech Stack',
-    prompts: [
-      'How do you cut pre-production by 40%?',
-      'How does GPU pipeline optimization help clients?',
-      'Which NLE & motion tools do you use daily?',
-    ],
-  },
-  'role-fit': {
-    badge: 'Ask about Role-Fit',
-    prompts: [
-      'Why are you a strong fit for our team?',
-      'Can you handle both 3D motion & color grading?',
-      'What is your availability & turnaround?',
-    ],
-  },
-  hire: {
-    badge: 'Ask about Availability',
-    prompts: [
-      'What is your availability & turnaround?',
-      'Are you open to remote full-time or retainer roles?',
-      'How do we start a test edit or project brief?',
-    ],
-  },
-};
+];
 
 const JOURNEY_MILESTONES = [
   {
     id: 'm1',
     year: '2022',
-    badge: 'Phase 01',
-    title: 'Foundations & Editing Craft',
-    subtitle: 'Story Structure, Retention Pacing & Sound Design',
+    title: 'Foundations in Editing & Visual Storytelling',
+    subtitle: 'Freelance Social & Commercial Cuts',
     summary:
-      'Built a rock-solid foundation in narrative pacing, multi-track NLE editing, and audio mixing across Premiere Pro and CapCut Pro.',
+      'Launched hands-on multimedia production delivering crisp narrative edits, sound design, and social cutdowns.',
     workflow:
-      'Mastered J/L cuts, rhythmic visual hooks within the first 2 seconds, and clean -14 LUFS broadcast audio sweetening for creators and local brands.',
-    tools: ['Adobe Premiere Pro', 'CapCut Pro', 'Sound Design & Mixing'],
-    impact: 'Delivered 60+ polished edits with consistent repeat client retention.',
+      'Built repeatable Premiere Pro & CapCut Pro templates with rhythmic cuts, kinetic typography, and -14 LUFS loudness mastering.',
+    tools: ['Premiere Pro', 'CapCut Pro', 'Photoshop', 'Sound Design'],
+    impact: 'Delivered 50+ rapid-turnaround social and promo edits with consistent visual polish.',
   },
   {
     id: 'm2',
     year: '2023',
-    badge: 'Phase 02',
-    title: 'Commercial & Social Scaling',
-    subtitle: 'High-Retention Campaigns, Thumbnails & Brand Visuals',
+    title: 'DaVinci Resolve Studio & Color Science Mastery',
+    subtitle: 'Arif Studios Production & Commercial Grading',
     summary:
-      'Scaled into fast-turnaround agency and commercial social pipelines—delivering 16:9 YouTube stories, 9:16 Reels/TikToks, and campaign graphics.',
+      'Transitioned into node-based color grading, skin-tone isolation, and custom brand LUT creation for studio campaigns.',
     workflow:
-      'Engineered cohesive visual identities across motion and print, including conceptual mockups and high-CTR thumbnail systems.',
-    tools: ['Premiere Pro', 'Photoshop', 'Illustrator', 'Canva'],
-    impact: 'Boosted audience retention and click-through rates across multi-platform launches.',
+      'Engineered clean DaVinci Wide Gamut node trees combining CST transforms, halation/film grain, and Fusion compositing.',
+    tools: ['DaVinci Resolve Studio', 'Fusion VFX', 'Custom LUTs', 'HDR Finishing'],
+    impact: 'Elevated flat RAW LOG camera footage into repeatable, broadcast-ready cinema looks.',
   },
   {
     id: 'm3',
     year: '2024 – 2025',
-    badge: 'Phase 03',
-    title: 'AI-Driven Pre-Prod & DaVinci Color Science',
-    subtitle: 'Node-Based Grading, Custom LUTs & Generative Storyboards',
+    title: '3D Motion Graphics & High-Retention Creator Growth',
+    subtitle: 'AmbaLay Maps · Yonas Moh · Janderebaw Media',
     summary:
-      'Integrated DaVinci Resolve Studio color pipelines with AI prompt engineering to align creative directors before a single frame is rendered.',
+      'Spearheaded 3D promotional motion graphics for tech startups and high-retention YouTube/Shorts ecosystems.',
     workflow:
-      'Built structured node trees for skin-tone isolation, HDR delivery, and reusable brand LUTs—paired with AI-generated storyboards and supplemental B-roll.',
-    tools: ['DaVinci Resolve Studio', 'Fusion', 'AI Prompt Engineering', 'HDR Workflows'],
-    impact: 'Cut pre-production storyboarding & concept alignment time by 40%+.',
+      'Combined After Effects 3D camera tracking and map animations with 2-second visual hooks and punchy SFX risers.',
+    tools: ['After Effects 3D', 'Premiere Pro', 'Motion Packages', 'Retention Pacing'],
+    impact: 'Supported channels and platforms reaching 950K+ combined subscribers and tech users.',
   },
   {
     id: 'm4',
-    year: '2025 – 2026',
-    badge: 'Phase 04',
-    title: 'AmbaLay Maps 3D Motion & AASTU Hardware Pipeline',
-    subtitle: '3D Landmark Navigation & Zero-Bottleneck GPU Rendering',
+    year: '2026 – Present',
+    title: 'AI-Accelerated Post-Production & Engineering Pipeline',
+    subtitle: "AASTU Electrical Engineering ('27) · AI Workflow Lead",
     summary:
-      "Spearheaded 3D promotional motion graphics for AmbaLay Maps while applying BSc Electrical Engineering (AASTU '27) fluency to GPU & codec optimization.",
+      'Merged generative AI storyboarding with GPU-optimized rendering pipelines for remote global agencies and studios.',
     workflow:
-      'Designed 3D isometric landmark navigation and logistics tracking scenes in After Effects, backed by tuned hardware-accelerated render queues.',
-    tools: ['Adobe After Effects', '3D Motion Graphics', 'GPU & Rendering Optimization'],
-    impact: 'Elevated AmbaLay Maps visual marketing with crisp 60fps 3D product storytelling.',
+      'Integrated text-to-image/video pre-visualization to align creative directors before locking timelines, eliminating rework.',
+    tools: ['AI Storyboarding', 'GPU Pipeline Optimization', 'DaVinci Resolve', 'After Effects'],
+    impact: 'Cut pre-production alignment time by 40%+ with zero render bottlenecks under tight deadlines.',
   },
 ];
 
 const LUT_PRESETS = {
   crisp: {
     label: 'Commercial Crisp',
-    desc: 'Clean neutral whites, calibrated skin tones, and punchy micro-contrast for brand spots.',
-    filter: 'contrast(1.12) saturate(1.14) brightness(1.03)',
-    scopes: { r: [62, 68, 74, 66, 72, 64], g: [66, 72, 78, 70, 76, 68], b: [72, 78, 84, 76, 80, 74] },
+    desc: 'Clean, neutral commercial contrast with lifted highlights, balanced terracotta rock warmth, and broadcast-safe saturation.',
+    filter: 'contrast(1.18) saturate(1.22) brightness(1.04)',
+    scopes: {
+      r: [68, 76, 82, 74, 70, 64],
+      g: [60, 66, 72, 68, 62, 58],
+      b: [54, 60, 64, 58, 56, 52],
+    },
   },
   teal: {
     label: 'Cinema Teal & Amber',
-    desc: 'Rich golden highlights and deep velvet reds separated against cool cinematic shadows.',
-    filter: 'contrast(1.18) saturate(1.25) sepia(0.14) hue-rotate(-6deg)',
-    scopes: { r: [84, 90, 78, 86, 92, 74], g: [58, 64, 60, 62, 66, 56], b: [48, 56, 70, 64, 52, 72] },
+    desc: 'Golden-hour blockbuster color separation—rich amber highlights across Lalibela stonework paired with deep shadow contrast.',
+    filter: 'contrast(1.28) saturate(1.38) sepia(0.14) hue-rotate(-6deg) brightness(1.02)',
+    scopes: {
+      r: [78, 86, 92, 84, 76, 72],
+      g: [58, 64, 70, 62, 58, 54],
+      b: [64, 72, 78, 70, 66, 60],
+    },
   },
   violet: {
     label: 'Editorial Violet',
-    desc: 'Stylized royal purple & soft editorial roll-off tailored for tech launches and music visuals.',
-    filter: 'contrast(1.15) saturate(1.2) hue-rotate(12deg) brightness(0.98)',
-    scopes: { r: [76, 82, 70, 80, 86, 72], g: [46, 52, 48, 50, 56, 44], b: [86, 92, 88, 90, 94, 84] },
+    desc: 'Stylized luxury & tech-brand grade with cool twilight shadows, velvety midtones, and luminous sunset rim light.',
+    filter: 'contrast(1.24) saturate(1.3) hue-rotate(12deg) brightness(0.98)',
+    scopes: {
+      r: [72, 78, 84, 76, 72, 68],
+      g: [48, 54, 58, 52, 50, 46],
+      b: [80, 86, 90, 84, 78, 74],
+    },
   },
 };
 
-const PORTFOLIO_CATEGORIES = ['All', 'Motion Graphics', 'Color Grading', 'Commercial & Social'];
-
-const COLLABORATORS = [
-  {
-    id: 'yonas-moh',
-    name: 'Yonas Moh',
-    badge: 'Creator & Educator',
-    badgeStyle: 'bg-amber-100/90 text-amber-800',
-    role: 'High-Retention YouTube & Shorts Editing',
-    summary: 'Long-form storytelling, 9:16 Reels/Shorts hooks & kinetic captions',
-    imageUrl: 'https://i.ytimg.com/vi/Z-octK4qABs/hqdefault.jpg',
-    fallbackUrl: 'https://www.google.com/s2/favicons?domain=khilx.academy&sz=128',
-    profileUrl: 'https://www.youtube.com/@yonasmoh',
-    initials: 'YM',
-    accentBg: 'from-orange-500 to-amber-600',
-    aiPrompt: 'Tell me about your video editing collaboration with Yonas Moh.',
-  },
-  {
-    id: 'arif-studios',
-    name: 'Arif Studios Production',
-    badge: 'Production House',
-    badgeStyle: 'bg-emerald-100/90 text-emerald-800',
-    role: 'Commercial Post-Production & Color Grading',
-    summary: 'DaVinci Resolve studio grading, sound mixing & campaign delivery',
-    customLogo: 'arif-studios',
-    imageUrl: 'https://i.ytimg.com/vi/GqF7fSBL04A/hqdefault.jpg',
-    fallbackUrl: 'https://www.google.com/s2/favicons?domain=arifstudios.com&sz=128',
-    profileUrl: 'https://www.youtube.com/@arifcinematicunivers2050',
-    initials: 'AS',
-    accentBg: 'from-emerald-600 to-teal-700',
-    aiPrompt: 'What kind of post-production and color grading work did you do with Arif Studios Production?',
-  },
-  {
-    id: 'ambalay-maps',
-    name: 'AmbaLay Maps',
-    badge: 'Mapping & Tech Platform',
-    badgeStyle: 'bg-violet-100/90 text-violet-800',
-    role: '3D Motion Graphics & Promo Direction',
-    summary: '3D landmark navigation animations & logistics tracking promos',
-    imageUrl: 'https://i.ytimg.com/vi/5de-l__Nbmo/hqdefault.jpg',
-    fallbackUrl: 'https://i.ytimg.com/vi/1XGS6LSpyno/hqdefault.jpg',
-    profileUrl: 'https://launch.et/product/ambalay-maps',
-    initials: 'AM',
-    accentBg: 'from-violet-600 to-indigo-700',
-    aiPrompt: 'Tell me about the 3D motion graphics promos you created for AmbaLay Maps.',
-  },
-  {
-    id: 'janderebaw-media',
-    name: 'Janderebaw Media',
-    badge: 'Digital Media Network',
-    badgeStyle: 'bg-fuchsia-100/90 text-fuchsia-800',
-    role: 'Visual Storytelling & Media Post-Production',
-    summary: 'Broadcast-ready pacing, motion packages & social cutdowns',
-    imageUrl: 'https://i.ytimg.com/vi/cuUCqkAbByY/hqdefault.jpg',
-    fallbackUrl: 'https://www.google.com/s2/favicons?domain=janderebaw.com&sz=128',
-    profileUrl: 'https://www.youtube.com/@janderebaw_media',
-    initials: 'JM',
-    accentBg: 'from-purple-600 to-fuchsia-700',
-    aiPrompt: 'What media post-production work did you deliver for Janderebaw Media?',
-  },
-];
+const PORTFOLIO_CATEGORIES = ['All', 'Motion Graphics', 'Color Grading', 'Commercial & Social', 'AI Production'];
 
 const PORTFOLIO_PROJECTS = [
   {
-    id: 'ambalay-maps',
+    id: 'ambalay-3d',
     title: 'AmbaLay Maps 3D Promo',
     category: 'Motion Graphics',
     duration: '01:15',
-    videoUrl: 'https://www.youtube.com/embed/1XGS6LSpyno',
-    watchUrl: 'https://youtu.be/1XGS6LSpyno',
-    gradient: 'from-violet-600 via-indigo-600 to-purple-900',
-    accent: 'violet',
-    tools: ['After Effects', '3D Motion Graphics', 'DaVinci Resolve'],
+    gradient: 'from-violet-600 via-indigo-700 to-purple-900',
     brief:
       'Spearheaded promotional motion graphics scripts and 3D animation scenes illustrating landmark navigation and real-time logistics tracking for AmbaLay Maps.',
+    tools: ['After Effects', '3D Motion Graphics', 'DaVinci Resolve'],
     results: [
-      'Elevated brand visual marketing with dynamic 3D landmark flythroughs',
-      'Delivered crisp 60fps assets optimized for web, pitch decks, and social',
-      'Built modular After Effects templates for rapid future feature launches',
+      'Designed 3D map camera flythroughs and landmark callouts tailored for Ethiopian urban routing.',
+      'Delivered synchronized SFX transitions and clean brand typography for product launch.',
     ],
+    videoUrl: 'https://www.youtube.com/embed/1XGS6LSpyno',
+    watchUrl: 'https://youtu.be/1XGS6LSpyno',
+    isShort: false,
   },
   {
     id: 'commercial-color',
     title: 'Commercial Color Reel',
     category: 'Color Grading',
     duration: '00:54',
-    videoUrl: 'https://www.youtube.com/embed/Z-octK4qABs',
-    watchUrl: 'https://youtu.be/Z-octK4qABs',
-    gradient: 'from-teal-600 via-emerald-600 to-cyan-900',
-    accent: 'emerald',
-    tools: ['DaVinci Resolve Studio', 'Custom LUTs', 'HDR Workflows'],
+    gradient: 'from-emerald-600 via-teal-700 to-slate-900',
     brief:
       'Node-based commercial color grading transforming flat RAW LOG camera footage into distinct, brand-aligned cinematic visuals with calibrated skin tones.',
+    tools: ['DaVinci Resolve Studio', 'Custom LUTs', 'HDR Workflows'],
     results: [
-      'Consistent broadcast-grade color across multi-camera studio shoots',
-      'Custom reusable brand LUTs for rapid repeat client deliveries',
-      'GPU-optimized render pipelines with zero export bottlenecks',
+      'Built reusable studio show-LUTs to keep multi-camera shoots visually unified.',
+      'Delivered Rec.709 and web-optimized HDR masters with clean highlight roll-off.',
     ],
+    videoUrl: 'https://www.youtube.com/embed/Z-octK4qABs',
+    watchUrl: 'https://youtu.be/Z-octK4qABs',
+    isShort: false,
   },
   {
     id: 'social-cuts',
     title: 'High-Retention Social Cuts',
     category: 'Commercial & Social',
     duration: '00:45',
-    isShort: true,
-    videoUrl: 'https://www.youtube.com/embed/-641EpcA1us',
-    watchUrl: 'https://youtube.com/shorts/-641EpcA1us',
-    gradient: 'from-fuchsia-600 via-violet-700 to-slate-900',
-    accent: 'fuchsia',
-    tools: ['Premiere Pro', 'CapCut Pro', 'Sound Design'],
+    gradient: 'from-fuchsia-600 via-purple-700 to-indigo-950',
     brief:
       'Rapid-turnaround 9:16 Reels/TikToks and 16:9 YouTube edits engineered with 2-second visual hooks, kinetic captions, and punchy SFX risers.',
+    tools: ['Premiere Pro', 'CapCut Pro', 'Sound Design'],
     results: [
-      'Significantly improved 3-second hook hold and average watch duration',
-      'Cohesive kinetic typography and broadcast-ready -14 LUFS audio mix',
-      'Reliable agency-speed turnaround for weekly content calendars',
+      'Engineered fast visual pattern interrupts to maximize viewer watch-through rate.',
+      'Mastered dialogue clarity and music ducking at -14 LUFS for mobile playback.',
     ],
+    videoUrl: 'https://www.youtube.com/embed/-641EpcA1us',
+    watchUrl: 'https://youtube.com/shorts/-641EpcA1us',
+    isShort: true,
   },
   {
     id: 'ai-concept-spot',
     title: 'AI-Assisted Concept Spot',
-    category: 'Motion Graphics',
+    category: 'AI Production',
     duration: '01:02',
+    gradient: 'from-amber-500 via-orange-600 to-rose-900',
+    brief:
+      'Hybrid AI-assisted commercial concept combining prompt-engineered storyboards, generative B-roll, and studio compositing to cut pre-production time by 40%+.',
+    tools: ['AI Storyboarding', 'After Effects', 'DaVinci Resolve'],
+    results: [
+      'Aligned stakeholders with visual pre-viz scenes before committing to final animation.',
+      'Seamlessly blended generative shots with custom motion graphics and unified color grading.',
+    ],
     videoUrl: 'https://www.youtube.com/embed/WEkWTGnO9yY',
     watchUrl: 'https://youtu.be/WEkWTGnO9yY',
-    gradient: 'from-amber-500 via-orange-600 to-rose-800',
-    accent: 'amber',
-    tools: ['AI Prompt Engineering', 'After Effects', 'Premiere Pro'],
-    brief:
-      'End-to-end commercial concept spot combining AI-generated storyboards and supplemental B-roll with After Effects compositing and Resolve grading.',
-    results: [
-      'Cut pre-production concept & storyboard turnaround by 40%+',
-      'Aligned creative stakeholders visually before committing shoot budgets',
-      'Blended generative frames seamlessly with live-action color science',
-    ],
+    isShort: false,
   },
 ];
 
 const ARSENAL_ROW_1 = [
-  { name: 'DaVinci Resolve Studio', note: 'Node-based commercial color grading, custom LUTs & HDR finishing.' },
-  { name: 'Fusion', note: 'Node-based VFX compositing, clean-ups, and 3D camera tracking inside Resolve.' },
-  { name: 'Adobe After Effects', note: '3D landmark motion graphics, kinetic typography & UI animations.' },
-  { name: 'Premiere Pro', note: '4+ years of multi-track commercial, YouTube, and documentary editing.' },
-  { name: 'CapCut Pro', note: 'High-velocity 9:16 social cuts, auto-captions & trend-ready pacing.' },
+  { name: 'DaVinci Resolve Studio', note: 'Primary node-based color grading, Fusion VFX & HDR delivery.' },
+  { name: 'Adobe After Effects', note: '3D motion graphics, camera tracking, UI/map promos & kinetic type.' },
+  { name: 'Adobe Premiere Pro', note: 'Commercial & long-form narrative editing with proxy workflows.' },
+  { name: 'CapCut Pro', note: 'High-velocity 9:16 social cuts, dynamic captions & retention hooks.' },
+  { name: 'Fusion VFX', note: 'Cleanups, sky replacements, screen inserts & node compositing.' },
 ];
 
 const ARSENAL_ROW_2 = [
-  { name: 'AI Prompt Engineering', note: 'Generative storyboards, concept mockups & B-roll cutting pre-prod by 40%+.' },
-  { name: 'HDR Workflows', note: 'Calibrated wide-gamut delivery for modern OLED, YouTube HDR & broadcast.' },
-  { name: 'GPU & Rendering Pipeline Optimization', note: 'AASTU Electrical Engineering fluency—zero codec or export bottlenecks.' },
-  { name: 'Sound Design', note: 'SFX risers, dialogue cleanup, and -14 LUFS loudness-normalized mixes.' },
-  { name: 'Canva', note: 'Rapid social templates, pitch decks, and collaborative brand kits.' },
+  { name: 'AI Prompt Engineering', note: 'Text-to-image/video storyboards & B-roll cutting pre-prod by 40%+.' },
+  { name: 'Custom Brand LUTs', note: 'Consistent color science across multi-cam studio & outdoor shoots.' },
+  { name: '-14 LUFS Sound Design', note: 'Broadcast dialogue EQ, SFX risers & clean loudness normalization.' },
+  { name: 'Photoshop & Illustrator', note: 'Custom thumbnails, vector assets & motion-ready layered art.' },
+  { name: 'GPU Codec Pipelines', note: 'Hardware-accelerated rendering & zero-crash delivery under deadlines.' },
 ];
 
 const ROLE_FIT_SKILLS = [
   {
     id: 'resolve',
-    label: 'DaVinci Resolve Studio (Color & Fusion)',
-    weight: 18,
-    proof: 'Node-based commercial grading, custom LUT creation, and HDR workflows.',
+    label: 'DaVinci Resolve Studio Color Grading',
+    weight: 25,
+    proof: 'Node-based RAW LOG grading, skin-tone isolation, custom brand LUTs & HDR finishing.',
   },
   {
     id: 'ae3d',
-    label: 'Adobe After Effects & 3D Motion Graphics',
-    weight: 18,
-    proof: 'Spearheaded AmbaLay Maps 3D landmark navigation & logistics animations.',
+    label: 'After Effects 3D Motion Graphics',
+    weight: 20,
+    proof: 'Spearheaded 3D landmark navigation & logistics promos for AmbaLay Maps.',
   },
   {
     id: 'premiere',
-    label: 'Premiere Pro & High-Retention Pacing',
-    weight: 17,
-    proof: '4+ years editing long-form YouTube and commercial stories with sound design.',
+    label: 'Premiere Pro & High-Retention Social Cuts',
+    weight: 20,
+    proof: 'Edited long-form YouTube & 9:16 Shorts for 579K+ & 380K+ subscriber channels.',
   },
   {
     id: 'ai',
-    label: 'AI-Accelerated Pre-Production (-40% Time)',
-    weight: 16,
-    proof: 'Pioneered AI storyboards, mockups, and B-roll to align teams faster.',
-  },
-  {
-    id: 'social',
-    label: 'Rapid Social Turnaround (CapCut Pro / Canva)',
-    weight: 16,
-    proof: 'Fast-turnaround agency delivery for TikTok, Instagram Reels & thumbnails.',
-  },
-  {
-    id: 'gpu',
-    label: 'Hardware / GPU Pipeline Optimization',
+    label: 'AI-Accelerated Pre-Production',
     weight: 15,
-    proof: "BSc Electrical Engineering (AASTU '27) background—zero rendering bottlenecks.",
+    proof: 'Prompt-engineered storyboards & supplemental B-roll cutting alignment time by 40%+.',
+  },
+  {
+    id: 'audio',
+    label: 'Broadcast Sound Design (-14 LUFS)',
+    weight: 10,
+    proof: 'Dialogue cleanup, punchy SFX risers & platform-calibrated loudness mastering.',
+  },
+  {
+    id: 'pipeline',
+    label: 'GPU / Engineering Render Reliability',
+    weight: 10,
+    proof: "AASTU BSc Electrical Engineering ('27) systems rigor for crash-free delivery.",
   },
 ];
 
+const SECTION_AI_CONTEXT = {
+  hero: {
+    badge: 'Ask about Showreel',
+    prompts: ["What's in your 2026 showreel?", 'Tell me about AmbaLay Maps 3D'],
+  },
+  clients: {
+    badge: 'Ask about Collaborations',
+    prompts: ['What did you edit for Yonas Moh?', 'Tell me about Arif Studios Production'],
+  },
+  journey: {
+    badge: 'Ask about Experience',
+    prompts: ['Why hire an Electrical Engineering student?', 'How do you cut pre-prod by 40%?'],
+  },
+  'color-lab': {
+    badge: 'Ask about Color Lab',
+    prompts: ['Walk me through your DaVinci Resolve node tree', 'Do you build custom brand LUTs?'],
+  },
+  showcase: {
+    badge: 'Ask about Case Studies',
+    prompts: ['Tell me about AmbaLay Maps 3D', 'How do you pace high-retention Shorts?'],
+  },
+  arsenal: {
+    badge: 'Ask about Tools & Pipeline',
+    prompts: ['What is your primary editing stack?', 'How do you optimize GPU rendering?'],
+  },
+  'role-fit': {
+    badge: 'Ask about Role Fit',
+    prompts: ['Are you open to a short test edit?', 'What is your availability & turnaround?'],
+  },
+  hire: {
+    badge: 'Ask about Hiring & Rates',
+    prompts: ['What are your rates?', 'What is your availability & turnaround?'],
+  },
+};
+
 // ============================================================================
-// CV-GROUNDED AI TWIN RESPONSE ENGINE (GEMINI API + SEAMLESS LOCAL FALLBACK)
+// LIVE OPEN-SOURCE AI TWIN ENGINE (POLLINATIONS AI + GEMINI + SMART FALLBACK)
 // ============================================================================
 
-const AI_SYSTEM_INSTRUCTION = `You are the AI Interview Twin for Surafiel Gejete Ganamo, a Video Editor, Colorist, and 3D Motion Graphics Designer based in Addis Ababa, Ethiopia (available for remote and studio roles worldwide).
-Ground every answer in his real background:
-- 4+ years of hands-on commercial, social, and brand multimedia production.
-- Key clients & collaborators include Yonas Moh (high-retention YouTube & 9:16 Shorts editing), Arif Studios Production (commercial post-production & DaVinci Resolve grading), AmbaLay Maps (3D landmark navigation & logistics promo animations), and Janderebaw Media (digital media storytelling & broadcast-ready post-production).
-- DaVinci Resolve Studio (node-based commercial color grading, custom brand LUTs, skin-tone isolation, HDR workflows, Fusion compositing).
-- Adobe After Effects & 3D Motion Graphics (spearheaded promotional motion scripts and 3D landmark navigation & logistics tracking animations for AmbaLay Maps).
-- Premiere Pro & CapCut Pro (high-retention 16:9 YouTube and 9:16 Reels/TikTok edits with 2-second hooks, kinetic captions, and -14 LUFS sound design).
-- AI-Driven Pre-Production (text-to-image/video storyboards, conceptual mockups, and supplemental B-roll cutting pre-production time by 40%+).
-- 4th-year BSc Electrical Engineering student at Addis Ababa Science and Technology University (AASTU, Expected '27) — giving him deep GPU, codec, and rendering pipeline optimization fluency with zero export bottlenecks.
-- Contact: surafielgejete05@gmail.com | +251926427302.
-Keep responses concise (2-4 sentences), confident, friendly, and tailored for recruiters and creative directors. Speak in first person as Surafiel's AI Twin.`;
+const AI_SYSTEM_INSTRUCTION = `You are Surafiel Gejete Ganamo's live AI Interview Twin on his portfolio website. Speak naturally in FIRST PERSON ("I", "my", "me") directly from Surafiel's perspective when talking to employers, creative directors, agencies, and clients.
+
+Here is your verified real-world background (stay accurate and never invent fake clients or fake credentials):
+- Identity: Surafiel Gejete Ganamo, Video Editor, Colorist & 3D Motion Graphics Designer based in Addis Ababa, Ethiopia (EAT / UTC+3), available for remote work worldwide and studio roles.
+- Experience: 4+ years of hands-on multimedia production (since 2022) across commercial spots, high-retention YouTube/Shorts, 3D motion graphics, and studio color grading.
+- Key Collaborations & Clients:
+  1. Yonas Moh (579K+ YouTube subscribers & Khilx Academy founder) — high-retention long-form YouTube edits, 9:16 Reels/Shorts with 2-second visual hooks, kinetic captions, and punchy SFX.
+  2. Arif Studios Production — commercial post-production, DaVinci Resolve Studio color grading, broadcast audio mixing, and campaign delivery.
+  3. AmbaLay Maps — spearheaded promotional motion graphics scripts and 3D landmark navigation & real-time logistics tracking animations in Adobe After Effects.
+  4. Janderebaw Media (380K+ subscriber digital media network) — visual storytelling, broadcast-ready pacing, motion packages, and social cutdowns.
+- Core Toolstack: DaVinci Resolve Studio (node-based color science, skin-tone isolation, custom brand LUTs, HDR finishing, Fusion VFX), Adobe After Effects (3D motion graphics, kinetic typography), Adobe Premiere Pro, CapCut Pro, Photoshop, Illustrator, Canva, and -14 LUFS sound design.
+- AI Workflow Advantage: I integrate AI prompt engineering (text-to-image/video) for visual storyboards, concept mockups, and supplemental B-roll—cutting pre-production alignment time by 40%+.
+- Engineering Edge: I am a 4th-year BSc Electrical Engineering student at Addis Ababa Science and Technology University (AASTU, Expected '27). This gives me strong systems thinking and GPU/codec/rendering pipeline optimization skills—meaning zero export crashes or bottlenecks under tight deadlines.
+- Availability & Turnaround: Open to remote full-time/part-time roles, monthly agency retainers, and project-based work. Typical turnaround is 1–2 days for high-retention social cuts and 3–5 days for commercial spots or 3D motion promos. Happy to do a paid or short test edit to prove fit.
+- Direct Contact: surafielgejete05@gmail.com | +251926427302.
+
+Rules:
+1. Answer the employer's SPECIFIC question directly—never give a generic copy-paste bio unless they ask for an overview.
+2. Keep replies conversational, confident, helpful, and concise (2–4 sentences, unless they ask for a detailed breakdown).
+3. If asked about pricing/rates, explain that rates depend on scope/volume (per-video, retainer, or role) and invite them to share their brief or email surafielgejete05@gmail.com for a tailored quote.`;
 
 function getCurrentTimeLabel() {
   return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 }
 
-function getCvAnswer(question) {
+function getContextualFollowUps(question) {
   const q = question.toLowerCase();
+  if (q.includes('yonas') || q.includes('khilx') || q.includes('short') || q.includes('social')) {
+    return ['Tell me about AmbaLay Maps 3D', 'What is your availability & turnaround?'];
+  }
+  if (q.includes('ambalay') || q.includes('3d') || q.includes('motion')) {
+    return ['How do you cut pre-prod by 40%?', 'Walk me through your DaVinci Resolve node tree'];
+  }
+  if (q.includes('resolve') || q.includes('color') || q.includes('lut') || q.includes('grade')) {
+    return ['Tell me about Arif Studios Production', 'What is your availability & turnaround?'];
+  }
+  if (q.includes('rate') || q.includes('price') || q.includes('availab') || q.includes('hire')) {
+    return ['Are you open to a short test edit?', "What's in your 2026 showreel?"];
+  }
+  return ['Tell me about AmbaLay Maps 3D', 'What is your availability & turnaround?'];
+}
+
+function getSmartFallbackAnswer(question, previousAssistantText = '') {
+  const q = question.toLowerCase().trim();
+
+  if (/^(hi|hello|hey|yo|greetings|good morning|good afternoon|good evening|who are you)\b/.test(q)) {
+    return {
+      text: "Hey! Great to meet you — I'm Surafiel's AI Twin. I have 4+ years of experience editing commercial promos, 3D motion graphics, and DaVinci Resolve color grades for brands like AmbaLay Maps, Arif Studios, and Yonas Moh. What kind of role or video project are you hiring for?",
+      followUps: ["What's in your 2026 showreel?", 'What is your availability & turnaround?'],
+    };
+  }
   if (q.includes('yonas') || q.includes('khilx')) {
     return {
-      text: 'For Yonas Moh (579K+ YouTube subscribers & Khilx Academy founder), I delivered high-retention long-form YouTube edits and fast-paced 9:16 Shorts engineered with 2-second visual hooks, kinetic captions, and punchy sound design.',
-      followUps: ['Tell me about AmbaLay Maps 3D', 'What is your availability & turnaround?'],
+      text: 'For Yonas Moh (579K+ YouTube subscribers & Khilx Academy founder), I edited high-retention long-form YouTube videos and fast-paced 9:16 Shorts built around 2-second visual hooks, kinetic captions, and punchy SFX risers to keep viewers watching.',
+      followUps: ['Tell me about AmbaLay Maps 3D', 'What did you create for Janderebaw Media?'],
     };
   }
   if (q.includes('arif')) {
     return {
-      text: 'With Arif Studios Production, I contributed commercial post-production, DaVinci Resolve Studio color grading, broadcast-ready audio mixing, and fast-turnaround campaign deliverables.',
-      followUps: ['Walk me through your DaVinci Resolve node tree', 'What did you create for Janderebaw Media?'],
+      text: 'With Arif Studios Production, I handled commercial post-production, DaVinci Resolve Studio color grading, clean broadcast audio mixing, and fast-turnaround campaign deliverables.',
+      followUps: ['Walk me through your DaVinci Resolve node tree', 'What did you edit for Yonas Moh?'],
     };
   }
   if (q.includes('janderebaw')) {
     return {
-      text: 'For Janderebaw Media (380K+ subscriber digital media network), I handled visual storytelling, broadcast-ready pacing, motion graphics packaging, and multi-platform social cutdowns.',
+      text: 'For Janderebaw Media (380K+ subscriber digital media network), I delivered visual storytelling, broadcast-ready pacing, motion graphics packaging, and multi-platform social cutdowns.',
       followUps: ['What did you edit for Yonas Moh?', 'Tell me about AmbaLay Maps 3D'],
     };
   }
-  if (q.includes('showreel') || q.includes('2026')) {
+  if (q.includes('client') || q.includes('worked with') || q.includes('brands') || q.includes('portfolio')) {
     return {
-      text: 'My 2026 Studio Showreel highlights my best commercial edits, AmbaLay Maps 3D landmark motion graphics in After Effects, node-based DaVinci Resolve color grading transformations, and high-retention 9:16 social cuts—all mastered in 4K HDR.',
+      text: "I've worked with creators, tech startups, and studios including Yonas Moh (579K+ YouTube), AmbaLay Maps (3D motion promos), Arif Studios Production (commercial grading), and Janderebaw Media (380K+ digital media network).",
+      followUps: ['Tell me about AmbaLay Maps 3D', 'What did you edit for Yonas Moh?'],
+    };
+  }
+  if (q.includes('showreel') || q.includes('2026') || q.includes('best work')) {
+    return {
+      text: 'My 2026 Studio Showreel showcases my strongest commercial edits, AmbaLay Maps 3D landmark motion graphics in After Effects, DaVinci Resolve node-based color transformations, and high-retention 9:16 social cuts—mastered in 4K HDR.',
       followUps: ['Tell me about AmbaLay Maps 3D', 'Walk me through your DaVinci Resolve node tree'],
     };
   }
-  if (q.includes('ambalay') || q.includes('3d') || q.includes('motion')) {
+  if (q.includes('ambalay') || q.includes('3d') || q.includes('after effects') || q.includes('motion')) {
     return {
-      text: 'For AmbaLay Maps, I spearheaded promotional motion graphics scripts and 3D animation concepts in After Effects—designing dynamic 3D landmark navigation and logistics tracking scenes that significantly elevated their visual marketing.',
+      text: 'For AmbaLay Maps, I spearheaded promotional motion graphics scripts and 3D animation scenes in After Effects—creating 3D landmark navigation and real-time logistics tracking visuals that elevated their product marketing.',
       followUps: ['How do you cut pre-production by 40%?', 'Walk me through your DaVinci Resolve node tree'],
     };
   }
-  if (q.includes('40%') || q.includes('ai') || q.includes('pre-prod')) {
+  if (q.includes('40%') || q.includes('ai') || q.includes('pre-prod') || q.includes('storyboard')) {
     return {
-      text: 'I use AI prompt engineering (text-to-image and text-to-video) to build visual storyboards, conceptual mockups, and supplemental B-roll before heavy editing begins—aligning creative directors immediately and cutting pre-production time by 40%+.',
+      text: 'I use AI prompt engineering (text-to-image and text-to-video) to create visual storyboards, concept mockups, and supplemental B-roll before heavy editing starts—aligning creative directors early and cutting pre-production time by 40%+.',
       followUps: ['Tell me about AmbaLay Maps 3D', 'Why hire an Electrical Engineering student?'],
     };
   }
-  if (q.includes('resolve') || q.includes('color') || q.includes('grade') || q.includes('lut') || q.includes('node')) {
+  if (q.includes('resolve') || q.includes('color') || q.includes('grade') || q.includes('lut') || q.includes('hdr') || q.includes('fusion')) {
     return {
-      text: 'I grade in DaVinci Resolve Studio using structured node trees for primary balancing, skin-tone isolation, custom brand LUTs, and HDR finishing—turning flat RAW LOG camera footage into consistent, broadcast-ready cinema.',
-      followUps: ['Tell me about AmbaLay Maps 3D', 'What is your availability & turnaround?'],
+      text: 'In DaVinci Resolve Studio, I build clean node trees for primary balancing, skin-tone isolation, custom reusable brand LUTs, Fusion compositing, and HDR finishing—turning flat RAW LOG footage into consistent cinema.',
+      followUps: ['Tell me about Arif Studios Production', 'What is your availability & turnaround?'],
     };
   }
-  if (q.includes('electrical') || q.includes('engineering') || q.includes('gpu') || q.includes('aastu')) {
+  if (q.includes('social') || q.includes('reel') || q.includes('tiktok') || q.includes('short') || q.includes('capcut') || q.includes('premiere') || q.includes('retention')) {
     return {
-      text: "Pursuing my BSc in Electrical Engineering at AASTU (Expected '27) gives me deep fluency in GPU acceleration, codecs, and rendering pipelines—meaning zero export crashes or workflow bottlenecks under tight deadlines.",
-      followUps: ['How do you cut pre-production by 40%?', 'Walk me through your DaVinci Resolve node tree'],
+      text: 'For high-retention 9:16 Reels/Shorts and 16:9 YouTube edits, I work in Premiere Pro and CapCut Pro—combining 2-second visual hooks, dynamic kinetic captions, rhythmic pacing, and -14 LUFS loudness-normalized sound design.',
+      followUps: ['What did you edit for Yonas Moh?', 'What is your availability & turnaround?'],
     };
   }
-  if (q.includes('availab') || q.includes('turnaround') || q.includes('hire') || q.includes('rate') || q.includes('retainer')) {
+  if (q.includes('electrical') || q.includes('engineering') || q.includes('gpu') || q.includes('aastu') || q.includes('university') || q.includes('degree')) {
     return {
-      text: 'I am currently available for remote full-time roles, agency retainers, and project-based commercial edits. Typical turnaround is 1–2 days for high-retention social cuts and 3–5 days for full 3D motion or commercial spots. Reach me at surafielgejete05@gmail.com!',
-      followUps: ["What's in your 2026 showreel?", 'Why are you a strong fit for our team?'],
+      text: "Studying BSc Electrical Engineering at AASTU (Expected '27) gives me strong systems thinking and deep fluency in GPU acceleration, codecs, and proxy/rendering pipelines—meaning zero export crashes or bottlenecks under tight deadlines.",
+      followUps: ['How do you cut pre-production by 40%?', 'What is your availability & turnaround?'],
     };
   }
-  if (q.includes('fit') || q.includes('selected skills') || q.includes('team')) {
+  if (q.includes('price') || q.includes('rate') || q.includes('cost') || q.includes('budget') || q.includes('salary') || q.includes('charge')) {
     return {
-      text: 'I bring an end-to-end post-production pipeline under one roof: Premiere Pro & CapCut Pro retention pacing, After Effects 3D motion graphics, DaVinci Resolve Studio color science, AI-accelerated pre-production (-40% time), and AASTU Electrical Engineering hardware reliability.',
-      followUps: ['What is your availability & turnaround?', 'Tell me about AmbaLay Maps 3D'],
+      text: 'My rates are flexible depending on whether you need per-video edits, a monthly retainer, or a remote team role. Share your video volume and deliverables via surafielgejete05@gmail.com or the brief form below and I will send a clear quote right away.',
+      followUps: ['Are you open to a short test edit?', 'What is your availability & turnaround?'],
     };
   }
+  if (q.includes('test') || q.includes('trial') || q.includes('sample')) {
+    return {
+      text: "Yes, I'm happy to complete a short test edit or sample cut so your team can evaluate my pacing, motion graphics, and color grading firsthand before committing. Send your raw footage link to surafielgejete05@gmail.com!",
+      followUps: ['What is your availability & turnaround?', 'Walk me through your DaVinci Resolve node tree'],
+    };
+  }
+  if (q.includes('availab') || q.includes('turnaround') || q.includes('deadline') || q.includes('remote') || q.includes('time zone') || q.includes('location') || q.includes('hire')) {
+    return {
+      text: "I'm based in Addis Ababa (UTC+3) and available for remote roles, agency retainers, and project-based work worldwide. Standard turnaround is 1–2 days for social cuts and 3–5 days for commercial spots or 3D motion promos.",
+      followUps: ['Are you open to a short test edit?', 'What are your rates?'],
+    };
+  }
+  if (q.includes('process') || q.includes('workflow') || q.includes('revision') || q.includes('feedback') || q.includes('sound') || q.includes('audio')) {
+    return {
+      text: 'My workflow starts with a quick brief & AI storyboard alignment, followed by a rough cut for pacing approval, then After Effects motion graphics, DaVinci Resolve color grading, and -14 LUFS sound design—with clear revision rounds included.',
+      followUps: ['How do you cut pre-production by 40%?', 'What is your availability & turnaround?'],
+    };
+  }
+  if (q.includes('email') || q.includes('phone') || q.includes('contact') || q.includes('call') || q.includes('interview')) {
+    return {
+      text: 'You can reach me directly at surafielgejete05@gmail.com or +251926427302, or use the "Book an Interview" form at the bottom of the page. I typically respond within a few hours!',
+      followUps: ['What is your availability & turnaround?', 'Are you open to a short test edit?'],
+    };
+  }
+
+  const altResponses = [
+    `Great question about "${question.slice(0, 60)}"! From my perspective as a video editor, colorist, and 3D motion designer, I focus on combining clean storytelling in Premiere Pro, After Effects 3D motion, and DaVinci Resolve grading to hit your exact campaign goals. Feel free to share what type of project or role you have in mind!`,
+    `To answer your question on "${question.slice(0, 60)}": across my 4+ years working with studios and creators like AmbaLay Maps, Yonas Moh, and Arif Studios, I adapt my editing, color, and AI pre-production workflow to match each team's style and deadline. Want to discuss a specific role or test edit?`,
+  ];
+  const chosen = altResponses[0] === previousAssistantText ? altResponses[1] : altResponses[0];
   return {
-    text: 'Across 4+ years of production in Addis Ababa & remote studio work, I handle end-to-end editing in Premiere Pro & CapCut Pro, 3D motion in After Effects (AmbaLay Maps), cinematic grading in DaVinci Resolve Studio, and AI-accelerated pre-production.',
-    followUps: ['Tell me about AmbaLay Maps 3D', 'How do you cut pre-production by 40%?'],
+    text: chosen,
+    followUps: ['What is your availability & turnaround?', 'Tell me about AmbaLay Maps 3D'],
   };
 }
 
+// Live Open-Source Pollinations AI (Free, Keyless, CORS-enabled for Vercel)
+async function fetchOpenSourcePollinationsReply(historyMessages, userQuestion) {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 14000);
+
+  try {
+    const messages = [
+      { role: 'system', content: AI_SYSTEM_INSTRUCTION },
+      ...historyMessages.slice(-8).map((m) => ({
+        role: m.role === 'user' ? 'user' : 'assistant',
+        content: m.text,
+      })),
+      { role: 'user', content: userQuestion },
+    ];
+
+    const response = await fetch('https://text.pollinations.ai/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        messages,
+        model: 'openai',
+        private: true,
+        seed: Math.floor(Math.random() * 1000000),
+      }),
+      signal: controller.signal,
+    });
+
+    if (!response.ok) return null;
+    const rawText = (await response.text()).trim();
+    if (!rawText || rawText.startsWith('<!DOCTYPE') || rawText.startsWith('<html')) {
+      return null;
+    }
+    return rawText;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
+// Secondary Live Engine: Gemini API (works in Canvas runtime or with VITE_GEMINI_API_KEY)
 async function fetchGeminiTwinReply(historyMessages, userQuestion) {
   const apiKey = '';
   const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
@@ -505,151 +581,19 @@ async function fetchGeminiTwinReply(historyMessages, userQuestion) {
     },
   };
 
-  const delays = [1000, 2000];
-  for (let attempt = 0; attempt <= delays.length; attempt++) {
-    try {
-      const response = await fetch(apiUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      if (!response.ok) {
-        if (attempt < delays.length && (response.status === 429 || response.status >= 500)) {
-          await new Promise((r) => setTimeout(r, delays[attempt]));
-          continue;
-        }
-        return null;
-      }
-      const result = await response.json();
-      const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (text && text.trim()) {
-        return text.trim();
-      }
-      return null;
-    } catch {
-      if (attempt < delays.length) {
-        await new Promise((r) => setTimeout(r, delays[attempt]));
-        continue;
-      }
-      return null;
-    }
+  try {
+    const response = await fetch(apiUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    if (!response.ok) return null;
+    const result = await response.json();
+    const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+    return text && text.trim() ? text.trim() : null;
+  } catch {
+    return null;
   }
-  return null;
-}
-
-function getSmartFallbackAnswer(question) {
-  const q = question.toLowerCase();
-
-  if (/^(hi|hello|hey|yo|greetings|good morning|good afternoon|good evening)\b/.test(q.trim())) {
-    return {
-      text: "Hey there! Welcome to Surafiel's portfolio. I'm his AI Interview Twin — feel free to ask me anything about his 4+ years of video editing, DaVinci Resolve color grading, AmbaLay Maps 3D motion graphics, or availability for your next project.",
-      followUps: ['Tell me about AmbaLay Maps', 'What is your availability & turnaround?'],
-    };
-  }
-  if (q.includes('ambalay') || q.includes('3d') || q.includes('after effects') || q.includes('motion')) {
-    return {
-      text: 'For AmbaLay Maps, Surafiel spearheaded promotional motion graphics scripts and 3D animation scenes in Adobe After Effects — designing dynamic 3D landmark navigation and real-time logistics tracking visuals that elevated their brand marketing. You can watch the breakdown in the Showcase section above!',
-      followUps: ['How do you cut pre-prod by 40%?', "What's your DaVinci Resolve workflow?"],
-    };
-  }
-  if (q.includes('40%') || q.includes('ai') || q.includes('pre-prod') || q.includes('storyboard')) {
-    return {
-      text: 'Surafiel integrates AI prompt engineering (text-to-image and text-to-video) into pre-production to build visual storyboards, concept mockups, and supplemental B-roll before heavy editing begins — aligning creative directors early and cutting pre-production time by 40%+.',
-      followUps: ['Tell me about AmbaLay Maps', 'Why does Electrical Engineering help?'],
-    };
-  }
-  if (q.includes('resolve') || q.includes('color') || q.includes('grade') || q.includes('lut') || q.includes('hdr') || q.includes('fusion')) {
-    return {
-      text: 'Surafiel grades in DaVinci Resolve Studio using structured node trees for primary balancing, skin-tone isolation, custom reusable brand LUTs, Fusion compositing, and HDR finishing — transforming flat RAW LOG footage into broadcast-ready cinema. Try scrolling through the Color Lab above to see it live!',
-      followUps: ['Tell me about AmbaLay Maps', 'What is your availability & turnaround?'],
-    };
-  }
-  if (q.includes('social') || q.includes('reel') || q.includes('tiktok') || q.includes('short') || q.includes('capcut') || q.includes('premiere')) {
-    return {
-      text: 'For social and YouTube creators, Surafiel edits high-retention 9:16 Reels/TikToks and 16:9 videos in Premiere Pro and CapCut Pro — engineered with 2-second visual hooks, kinetic captions, punchy SFX risers, and -14 LUFS loudness-normalized audio.',
-      followUps: ['What is your availability & turnaround?', "What's your DaVinci Resolve workflow?"],
-    };
-  }
-  if (q.includes('electrical') || q.includes('engineering') || q.includes('gpu') || q.includes('aastu') || q.includes('university')) {
-    return {
-      text: 'As a 4th-year Electrical Engineering undergraduate at AASTU, Surafiel brings systems thinking and deep fluency in GPU acceleration, codecs, and rendering pipelines — meaning clean proxy workflows, technical precision, and zero export bottlenecks under tight deadlines.',
-      followUps: ['What is your availability & turnaround?', 'How do you cut pre-prod by 40%?'],
-    };
-  }
-  if (q.includes('price') || q.includes('rate') || q.includes('cost') || q.includes('turnaround') || q.includes('availab') || q.includes('schedule') || q.includes('hire') || q.includes('book') || q.includes('contact')) {
-    return {
-      text: 'Surafiel is available for remote freelance projects, monthly retainers, and flexible part-time/project-based roles that respect his AASTU university schedule. Standard turnaround is ~2 days for Social Reels and ~4–6 days for Commercial/3D campaigns — you can test exact timelines in the Estimator below or reach him at surafielgejete05@gmail.com.',
-      followUps: ['Tell me about AmbaLay Maps', "What's your DaVinci Resolve workflow?"],
-    };
-  }
-  if (q.includes('experience') || q.includes('year') || q.includes('background') || q.includes('stack') || q.includes('skill')) {
-    return {
-      text: 'Surafiel has 4+ years of multimedia production experience (since 2022) across DaVinci Resolve Studio, Adobe After Effects (3D motion), Premiere Pro, CapCut Pro, Photoshop, Illustrator, and AI-assisted pre-production — delivering commercial promos, color reels, and high-retention social cuts.',
-      followUps: ['Tell me about AmbaLay Maps', 'How do you cut pre-prod by 40%?'],
-    };
-  }
-
-  return {
-    text: "Great question! Across 4+ years of production, Surafiel combines Premiere Pro & CapCut Pro storytelling, DaVinci Resolve Studio color science, After Effects 3D motion (like AmbaLay Maps), and AI-accelerated pre-production (-40% time). He's available for remote freelance, retainers, and flexible project-based roles — feel free to ask about any specific workflow or project!",
-    followUps: ['Tell me about AmbaLay Maps', 'What is your availability & turnaround?'],
-  };
-}
-
-async function askGeminiTwin(historyMessages, userQuestion) {
-  const apiKey = '';
-  const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-
-  const recentHistory = historyMessages.slice(-8).map((msg) => ({
-    role: msg.role === 'user' ? 'user' : 'model',
-    parts: [{ text: msg.text }],
-  }));
-
-  const payload = {
-    contents: [
-      ...recentHistory,
-      { role: 'user', parts: [{ text: userQuestion }] },
-    ],
-    systemInstruction: {
-      parts: [{ text: AI_SYSTEM_INSTRUCTION }],
-    },
-    generationConfig: {
-      temperature: 0.7,
-      maxOutputTokens: 320,
-    },
-  };
-
-  const delays = [1000, 2000];
-  for (let attempt = 0; attempt <= delays.length; attempt++) {
-    try {
-      const response = await fetch(apiUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-
-      if (response.ok) {
-        const result = await response.json();
-        const replyText = result?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-        if (replyText) {
-          const fallbackMeta = getSmartFallbackAnswer(userQuestion);
-          return { text: replyText, followUps: fallbackMeta.followUps, viaGemini: true };
-        }
-      }
-
-      if (response.status !== 429 && response.status < 500) {
-        break;
-      }
-    } catch {
-      // Network or key-free production fallback handled cleanly below
-    }
-
-    if (attempt < delays.length) {
-      await new Promise((resolve) => setTimeout(resolve, delays[attempt]));
-    }
-  }
-
-  const fallback = getSmartFallbackAnswer(userQuestion);
-  return { ...fallback, viaGemini: false };
 }
 
 // ============================================================================
@@ -988,10 +932,11 @@ export default function App() {
   const [aiOpen, setAiOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
   const [isAiThinking, setIsAiThinking] = useState(false);
+  const [aiEngineLabel, setAiEngineLabel] = useState('Open-Source Live AI');
   const [qaMessages, setQaMessages] = useState([
     {
       role: 'assistant',
-      text: "Hi! I'm Surafiel's AI Interview Twin. Ask me anything about his 4+ years in video editing, DaVinci Resolve grading, AmbaLay Maps 3D motion, or availability—I adapt to whichever section you're viewing!",
+      text: "Hi! I'm Surafiel's live AI Twin. Ask me anything as an employer or client—about my 4+ years of video editing, DaVinci Resolve grading, AmbaLay Maps 3D motion, rates, or availability—and I'll answer directly from my perspective!",
       time: getCurrentTimeLabel(),
       followUps: ["What's in your 2026 showreel?", 'Tell me about AmbaLay Maps 3D'],
     },
@@ -1006,6 +951,8 @@ export default function App() {
   const [copiedField, setCopiedField] = useState('');
   const [contactForm, setContactForm] = useState({ name: '', company: '', email: '', message: '' });
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [isSubmittingForm, setIsSubmittingForm] = useState(false);
+  const [formError, setFormError] = useState('');
 
   // Helper: Apply Color Lab Wipe & Live RGB Scope Bars via Direct DOM Refs
   const applyColorLabWipe = useCallback(
@@ -1229,21 +1176,37 @@ export default function App() {
     if (!trimmed || isAiThinking) return;
 
     const userMsg = { role: 'user', text: trimmed, time: getCurrentTimeLabel() };
-    const updatedHistory = [...qaMessages, userMsg];
-    setQaMessages(updatedHistory);
+    const lastAssistantMsg =
+      [...qaMessages].reverse().find((m) => m.role === 'assistant')?.text || '';
+
+    setQaMessages((prev) => [...prev, userMsg]);
     setQaInput('');
     setIsAiThinking(true);
 
-    const fallback = getCvAnswer(trimmed);
-    const geminiText = await fetchGeminiTwinReply(qaMessages, trimmed);
+    let replyText = await fetchOpenSourcePollinationsReply(qaMessages, trimmed);
+    let engineUsed = 'Open-Source Live AI';
 
+    if (!replyText) {
+      replyText = await fetchGeminiTwinReply(qaMessages, trimmed);
+      if (replyText) engineUsed = 'Gemini Live AI';
+    }
+
+    let followUps = getContextualFollowUps(trimmed);
+    if (!replyText) {
+      const smartFallback = getSmartFallbackAnswer(trimmed, lastAssistantMsg);
+      replyText = smartFallback.text;
+      followUps = smartFallback.followUps;
+      engineUsed = 'Instant CV Engine';
+    }
+
+    setAiEngineLabel(engineUsed);
     setQaMessages((prev) => [
       ...prev,
       {
         role: 'assistant',
-        text: geminiText || fallback.text,
+        text: replyText,
         time: getCurrentTimeLabel(),
-        followUps: fallback.followUps,
+        followUps,
       },
     ]);
     setIsAiThinking(false);
@@ -1253,7 +1216,7 @@ export default function App() {
     setQaMessages([
       {
         role: 'assistant',
-        text: "Chat reset! I'm Surafiel's AI Interview Twin. Ask me anything about his showreel, DaVinci Resolve color grading, AmbaLay Maps 3D work, or availability.",
+        text: "Chat reset! Ask me anything about my showreel, DaVinci Resolve color grading, AmbaLay Maps 3D work, client collaborations, or availability.",
         time: getCurrentTimeLabel(),
         followUps: SECTION_AI_CONTEXT[activeSection]?.prompts?.slice(0, 2) || [
           "What's in your 2026 showreel?",
@@ -1319,6 +1282,77 @@ export default function App() {
 
     return { days, deliverables };
   })();
+
+  // Build Pre-Filled Mailto Fallback Link (Never Lose a Lead)
+  const buildInterviewMailto = () => {
+    const subject = encodeURIComponent(
+      `Interview Invitation from ${contactForm.name || 'Employer'}${
+        contactForm.company ? ` (${contactForm.company})` : ''
+      }`
+    );
+    const body = encodeURIComponent(
+      `Hi Surafiel,\n\n${contactForm.name || 'A visitor'} would like to book an interview with you.\n\n` +
+        `Name: ${contactForm.name}\n` +
+        `Company / Studio: ${contactForm.company || 'Not specified'}\n` +
+        `Work Email: ${contactForm.email}\n` +
+        `Selected Scope Estimate: ${estType.toUpperCase()} (${estSpeed}) — ~${estimatorSummary.days} day(s)\n` +
+        `Deliverables: ${estimatorSummary.deliverables.join(', ')}\n\n` +
+        `Message / Interview Details:\n${contactForm.message || 'Please reply with your availability.'}`
+    );
+    return `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
+  };
+
+  // Send Interview Request Directly to Surafiel's Gmail via FormSubmit AJAX
+  const handleInterviewSubmit = async (e) => {
+    e.preventDefault();
+    if (!contactForm.name.trim() || !contactForm.email.trim() || isSubmittingForm) return;
+
+    setIsSubmittingForm(true);
+    setFormError('');
+
+    const payload = {
+      _subject: `New Interview Request: ${contactForm.name}${
+        contactForm.company ? ` (${contactForm.company})` : ''
+      } wants to interview you!`,
+      _replyto: contactForm.email,
+      _template: 'table',
+      _captcha: 'false',
+      Notice: `${contactForm.name} filled out the Book an Interview form on your portfolio and needs you for an interview.`,
+      Name: contactForm.name,
+      Company_or_Studio: contactForm.company || 'Not specified',
+      Work_Email: contactForm.email,
+      Message_and_Interview_Details:
+        contactForm.message || 'No additional message provided — please reach out to schedule.',
+      Selected_Scope_Estimate: `${estType.toUpperCase()} (${estSpeed}) — Est. ~${
+        estimatorSummary.days
+      } day(s)`,
+      Requested_Deliverables: estimatorSummary.deliverables.join(' • '),
+    };
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${PROFILE.email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await response.json().catch(() => ({}));
+      if (response.ok && (data.success === 'true' || data.success === true)) {
+        setFormSubmitted(true);
+      } else {
+        throw new Error(data.message || 'Email delivery service returned an error.');
+      }
+    } catch {
+      setFormError(
+        'Automatic email delivery was blocked by the network. Click below to send your interview request directly via your email app.'
+      );
+    } finally {
+      setIsSubmittingForm(false);
+    }
+  };
 
   // Theme Surfaces
   const cardSurface = isDark
@@ -2594,14 +2628,17 @@ export default function App() {
               {formSubmitted ? (
                 <div className="p-8 rounded-2xl border border-violet-300 bg-violet-50/70 text-center space-y-3 text-gray-900">
                   <CheckCircle2 className="w-12 h-12 text-violet-700 mx-auto" />
-                  <h3 className="text-2xl font-extrabold">Brief &amp; Interview Sent!</h3>
+                  <h3 className="text-2xl font-extrabold">Interview Request Delivered!</h3>
                   <p className="text-sm text-gray-600">
-                    Thanks, {contactForm.name}. Surafiel will follow up at{' '}
+                    Thanks, <strong>{contactForm.name}</strong>. Your interview details have been
+                    sent directly to <strong className="text-violet-700">{PROFILE.email}</strong>,
+                    and Surafiel will reply to{' '}
                     <strong className="text-violet-700">{contactForm.email}</strong> shortly.
                   </p>
                   <button
                     onClick={() => {
                       setFormSubmitted(false);
+                      setFormError('');
                       setContactForm({ name: '', company: '', email: '', message: '' });
                     }}
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-gray-200 text-xs font-bold hover:bg-gray-50"
@@ -2610,14 +2647,7 @@ export default function App() {
                   </button>
                 </div>
               ) : (
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    if (!contactForm.name || !contactForm.email) return;
-                    setFormSubmitted(true);
-                  }}
-                  className="space-y-3.5"
-                >
+                <form onSubmit={handleInterviewSubmit} className="space-y-3.5">
                   <h3 className="text-lg font-extrabold flex items-center gap-2">
                     <Calendar className="w-5 h-5 text-violet-700" />
                     Book an Interview / Send Brief
@@ -2670,12 +2700,35 @@ export default function App() {
                         : 'bg-gray-50 border-gray-200 text-gray-900'
                     }`}
                   />
+
+                  {formError && (
+                    <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs space-y-2">
+                      <p className="font-medium">{formError}</p>
+                      <a
+                        href={buildInterviewMailto()}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-violet-700 text-white font-semibold hover:bg-violet-800 transition-colors"
+                      >
+                        <Mail className="w-3.5 h-3.5" /> Open Pre-Filled Email to {PROFILE.email}
+                      </a>
+                    </div>
+                  )}
+
                   <button
                     type="submit"
-                    className="w-full py-3.5 rounded-xl bg-violet-700 hover:bg-violet-800 text-white font-semibold text-sm shadow-sm flex items-center justify-center gap-2 transition-colors"
+                    disabled={isSubmittingForm}
+                    className="w-full py-3.5 rounded-xl bg-violet-700 hover:bg-violet-800 disabled:opacity-60 text-white font-semibold text-sm shadow-sm flex items-center justify-center gap-2 transition-colors"
                   >
-                    Send Interview Request
-                    <ArrowRight className="w-4 h-4" />
+                    {isSubmittingForm ? (
+                      <>
+                        <RefreshCw className="w-4 h-4 animate-spin" />
+                        Sending Interview Request...
+                      </>
+                    ) : (
+                      <>
+                        Send Interview Request
+                        <ArrowRight className="w-4 h-4" />
+                      </>
+                    )}
                   </button>
                 </form>
               )}
@@ -2719,7 +2772,7 @@ export default function App() {
                   </div>
                   <div className="flex items-center gap-1.5">
                     <span className="inline-flex items-center gap-1 text-[10px] font-bold text-violet-700 dark:text-violet-400">
-                      <Sparkles className="w-2.5 h-2.5" /> Powered by Gemini AI
+                      <Sparkles className="w-2.5 h-2.5" /> {aiEngineLabel}
                     </span>
                   </div>
                 </div>
@@ -2757,7 +2810,7 @@ export default function App() {
                 </span>
                 <span className={`text-[10px] ${mutedText}`}>Section-aware</span>
               </div>
-              <div className="flex gap-1.5 overflow-x-auto pb-1">
+              <div className="flex flex-wrap gap-1.5">
                 {(
                   SECTION_AI_CONTEXT[activeSection]?.prompts || SECTION_AI_CONTEXT.hero.prompts
                 ).map((chip) => (
@@ -2765,7 +2818,7 @@ export default function App() {
                     key={chip}
                     onClick={() => handleAskQuestion(chip)}
                     disabled={isAiThinking}
-                    className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border whitespace-nowrap transition-colors disabled:opacity-50 ${
+                    className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors disabled:opacity-50 ${
                       isDark
                         ? 'bg-slate-800 border-slate-700 text-slate-200 hover:border-violet-500'
                         : 'bg-gray-50 border-gray-200 text-gray-700 hover:border-violet-400 hover:text-violet-700'
