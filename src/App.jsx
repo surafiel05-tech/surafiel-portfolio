@@ -1261,48 +1261,58 @@ export default function App() {
     0
   );
 
-  // Instant Project Scope Estimator Calculation
+  // Compute Live Project Estimator Summary (Turnaround Days & Deliverables)
   const estimatorSummary = (() => {
-    let days = estType === 'social' ? 2 : estType === 'commercial' ? 4 : 6;
-    if (estAddons.motion3d) days += 2;
-    if (estAddons.color) days += 1;
-    if (estAddons.aiPreProd) days = Math.max(2, Math.round(days * 0.65));
-    if (estSpeed === 'rush') days = Math.max(1, Math.ceil(days * 0.6));
+    let baseDays = estType === 'social' ? 2 : estType === 'commercial' ? 4 : 7;
+    if (estAddons.color) baseDays += 1;
+    if (estAddons.motion3d) baseDays += 2;
+    if (estAddons.aiPreProd) baseDays = Math.max(1, Math.round(baseDays * 0.65));
+    if (estSpeed === 'rush') baseDays = Math.max(1, Math.ceil(baseDays * 0.6));
 
     const deliverables = [
       estType === 'social'
-        ? '9:16 Reels/TikTok Master + Kinetic Captions'
+        ? '9:16 Reels/Shorts + 2-sec visual hooks & captions'
         : estType === 'commercial'
-        ? '4K 16:9 Commercial Master + 9:16 Cutdown'
-        : 'Full Campaign Suite (16:9 + 9:16 + Stills)',
-      estAddons.color ? 'DaVinci Resolve Studio Color Grade & Custom LUT' : 'Clean Rec.709 Color Balance',
-      estAddons.motion3d ? 'After Effects 3D Motion Graphics & Titles' : 'Clean 2D Lower Thirds',
-      estAddons.aiPreProd ? 'AI Storyboard & Concept Pre-Viz (-40% Pre-Prod)' : null,
-    ].filter(Boolean);
+        ? '4K Master Commercial Spot + 9:16 Social Cutdown'
+        : 'Multi-Format Campaign Suite (16:9, 9:16 & 1:1)',
+      'Broadcast -14 LUFS Sound Design & SFX Mix',
+    ];
+    if (estAddons.color) deliverables.push('DaVinci Resolve Studio Color Grade & Custom LUT');
+    if (estAddons.motion3d) deliverables.push('After Effects 3D Motion Graphics Package');
+    if (estAddons.aiPreProd) deliverables.push('AI Visual Storyboards & Pre-Viz Alignment');
 
-    return { days, deliverables };
+    return { days: baseDays, deliverables };
   })();
 
-  // Build Pre-Filled Mailto Fallback Link (Never Lose a Lead)
-  const buildInterviewMailto = () => {
-    const subject = encodeURIComponent(
-      `Interview Invitation from ${contactForm.name || 'Employer'}${
-        contactForm.company ? ` (${contactForm.company})` : ''
-      }`
-    );
-    const body = encodeURIComponent(
+  // Build Pre-Filled Email Subject & Body (Used for Gmail & Mailto Fallbacks)
+  const getInterviewEmailParts = () => {
+    const subject = `Interview Invitation from ${contactForm.name || 'Employer'}${
+      contactForm.company ? ` (${contactForm.company})` : ''
+    }`;
+    const body =
       `Hi Surafiel,\n\n${contactForm.name || 'A visitor'} would like to book an interview with you.\n\n` +
-        `Name: ${contactForm.name}\n` +
-        `Company / Studio: ${contactForm.company || 'Not specified'}\n` +
-        `Work Email: ${contactForm.email}\n` +
-        `Selected Scope Estimate: ${estType.toUpperCase()} (${estSpeed}) — ~${estimatorSummary.days} day(s)\n` +
-        `Deliverables: ${estimatorSummary.deliverables.join(', ')}\n\n` +
-        `Message / Interview Details:\n${contactForm.message || 'Please reply with your availability.'}`
-    );
-    return `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
+      `Name: ${contactForm.name}\n` +
+      `Company / Studio: ${contactForm.company || 'Not specified'}\n` +
+      `Work Email: ${contactForm.email}\n` +
+      `Selected Scope Estimate: ${estType.toUpperCase()} (${estSpeed}) — ~${estimatorSummary.days} day(s)\n` +
+      `Deliverables: ${estimatorSummary.deliverables.join(', ')}\n\n` +
+      `Message / Interview Details:\n${contactForm.message || 'Please reply with your availability.'}`;
+    return { subject, body };
   };
 
-  // Send Interview Request Directly to Surafiel's Gmail via FormSubmit AJAX
+  const buildInterviewMailto = () => {
+    const { subject, body } = getInterviewEmailParts();
+    return `mailto:${PROFILE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
+  const buildGmailComposeUrl = () => {
+    const { subject, body } = getInterviewEmailParts();
+    return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+      PROFILE.email
+    )}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
+  // Send Interview Request Directly to Surafiel's Gmail via FormSubmit (FormData avoids CORS preflight)
   const handleInterviewSubmit = async (e) => {
     e.preventDefault();
     if (!contactForm.name.trim() || !contactForm.email.trim() || isSubmittingForm) return;
@@ -1310,44 +1320,60 @@ export default function App() {
     setIsSubmittingForm(true);
     setFormError('');
 
-    const payload = {
-      _subject: `New Interview Request: ${contactForm.name}${
+    const formData = new FormData();
+    formData.append(
+      '_subject',
+      `New Interview Request: ${contactForm.name}${
         contactForm.company ? ` (${contactForm.company})` : ''
-      } wants to interview you!`,
-      _replyto: contactForm.email,
-      _template: 'table',
-      _captcha: 'false',
-      Notice: `${contactForm.name} filled out the Book an Interview form on your portfolio and needs you for an interview.`,
-      Name: contactForm.name,
-      Company_or_Studio: contactForm.company || 'Not specified',
-      Work_Email: contactForm.email,
-      Message_and_Interview_Details:
-        contactForm.message || 'No additional message provided — please reach out to schedule.',
-      Selected_Scope_Estimate: `${estType.toUpperCase()} (${estSpeed}) — Est. ~${
-        estimatorSummary.days
-      } day(s)`,
-      Requested_Deliverables: estimatorSummary.deliverables.join(' • '),
-    };
+      } wants to interview you!`
+    );
+    formData.append('_replyto', contactForm.email);
+    formData.append('_template', 'table');
+    formData.append('_captcha', 'false');
+    formData.append(
+      'Notice',
+      `${contactForm.name} filled out the Book an Interview form on your portfolio and needs you for an interview.`
+    );
+    formData.append('Name', contactForm.name);
+    formData.append('Company_or_Studio', contactForm.company || 'Not specified');
+    formData.append('Work_Email', contactForm.email);
+    formData.append(
+      'Message_and_Interview_Details',
+      contactForm.message || 'No additional message provided — please reach out to schedule.'
+    );
+    formData.append(
+      'Selected_Scope_Estimate',
+      `${estType.toUpperCase()} (${estSpeed}) — Est. ~${estimatorSummary.days} day(s)`
+    );
+    formData.append('Requested_Deliverables', estimatorSummary.deliverables.join(' • '));
 
     try {
       const response = await fetch(`https://formsubmit.co/ajax/${PROFILE.email}`, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify(payload),
+        body: formData,
       });
 
       const data = await response.json().catch(() => ({}));
+      const msg = String(data.message || '');
+
       if (response.ok && (data.success === 'true' || data.success === true)) {
         setFormSubmitted(true);
+      } else if (msg.toLowerCase().includes('activat')) {
+        setFormError(
+          `One-time setup required: FormSubmit just sent an activation link to ${PROFILE.email}. Open your Gmail (check Spam/Updates), click "Activate Form", and future submissions will arrive automatically!`
+        );
       } else {
-        throw new Error(data.message || 'Email delivery service returned an error.');
+        setFormError(
+          msg ||
+            'Automatic delivery could not complete (note: FormSubmit requires your live Vercel URL, not localhost or preview mode). You can send directly via Gmail below.'
+        );
       }
     } catch {
       setFormError(
-        'Automatic email delivery was blocked by the network. Click below to send your interview request directly via your email app.'
+        'Automatic email delivery was blocked by the browser/network (or ad-blocker). Send your interview request directly via Gmail or your email app below:'
       );
     } finally {
       setIsSubmittingForm(false);
@@ -2702,14 +2728,24 @@ export default function App() {
                   />
 
                   {formError && (
-                    <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs space-y-2">
-                      <p className="font-medium">{formError}</p>
-                      <a
-                        href={buildInterviewMailto()}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-violet-700 text-white font-semibold hover:bg-violet-800 transition-colors"
-                      >
-                        <Mail className="w-3.5 h-3.5" /> Open Pre-Filled Email to {PROFILE.email}
-                      </a>
+                    <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs space-y-2.5">
+                      <p className="font-medium leading-relaxed">{formError}</p>
+                      <div className="flex flex-wrap gap-2">
+                        <a
+                          href={buildGmailComposeUrl()}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-violet-700 text-white font-semibold hover:bg-violet-800 transition-colors"
+                        >
+                          <Mail className="w-3.5 h-3.5" /> Send via Gmail
+                        </a>
+                        <a
+                          href={buildInterviewMailto()}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-amber-300 text-amber-950 font-semibold hover:bg-amber-100 transition-colors"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" /> Default Mail App
+                        </a>
+                      </div>
                     </div>
                   )}
 
